@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Control Systems | Sanchit Acharya</title>
-  <meta name="description" content="Hydraulic redesign and final cleaned PID Simulink system.">
+  <meta name="description" content="Hydraulic redesign plus original PI vs cleaned PID Simulink and scope responses.">
   <link href="/favicon.png" rel="icon">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -64,11 +64,11 @@
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
 
 <div class="section-title"><h2>Control Systems Assignment</h2>
-<p>Critique a bang-bang hydraulic plant, propose cascaded PID, then ship a cleaned final PID loop in Simulink.</p></div>
-<div class="pj-brief">
-  <article><h3>What it is</h3><p>Two Simulink tasks: a hydraulic accumulator pressure plant held by bang-bang logic, and a broken PI plant that could not track its setpoint.</p></article>
-  <article><h3>Problem / task</h3><p>Explain why bang-bang is a poor industrial controller and propose a better architecture; then diagnose the PI bugs (actuator limits, sensor scale, integral wind-up) and leave a working final PID system.</p></article>
-  <article><h3>What I did &amp; result</h3><p>Documented bang-bang defects and proposed a dual-loop pressure/RPM PID with optional Kalman sensing. For the PI plant I matched actuator limits, removed the bogus 0.8 sensor scale, clamped anti-windup, and rebuilt the loop — the final Simulink system is below.</p></article>
+<p>Critique a bang-bang hydraulic plant, propose cascaded PID, then fix a broken PI plant and show original vs new response.</p></div>
+  <div class="pj-brief">
+  <article><h3>What it is</h3><p>Two Simulink tasks: a hydraulic accumulator pressure plant held by bang-bang logic, and a parallel-PI plant that could not track its setpoint.</p></article>
+  <article><h3>Problem / task</h3><p>Explain why bang-bang is a poor industrial controller and propose a better architecture; then diagnose the PI bugs (actuator limits, 0.8 sensor scale, integral wind-up) and leave a working PID system with before/after scopes.</p></article>
+  <article><h3>What I did &amp; result</h3><p>Documented bang-bang defects and proposed a dual-loop pressure/RPM PID with optional Kalman sensing. For Task 2 I kept the original PI diagram, rebuilt the loop (limits, unity feedback, anti-windup, slider setpoint), and show previous vs new scope responses.</p></article>
 </div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=c5a0c0n7r0l5y573m5a5519n"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
@@ -116,16 +116,39 @@
 
 <div class="pj-work">
   <span class="pj-work-label">Task 2</span>
-  <h3>Final PID system (Simulink)</h3>
-  <p>The broken PI plant could not hit the command (actuator capped at ±1 vs target 10, 0.8 sensor scale, integral wind-up). Fixes were folded into this final loop — intermediate scope dumps are omitted; this is the shipped model.</p>
-  <div class="media-grid" style="grid-template-columns:minmax(0,720px)">
-    <figure class="media-card"><p class="cap">Final system</p>
-      <a href="/images/coursework/control-systems/final-pid-system.png" class="glightbox" data-gallery="cs2" data-title="Final Simulink PID system: slider setpoint → error → PID → actuator limit → plant → scope, with feedback.">
-      <img src="/images/coursework/control-systems/final-pid-system.png" alt="Final PID Simulink system" loading="lazy"></a>
+  <h3>PI plant — original vs new implementation</h3>
+  <p>Started from the given parallel-PI model, then rebuilt the loop so the plant could actually track the command.</p>
+  <div class="media-grid">
+    <figure class="media-card"><p class="cap">Original system</p>
+      <a href="/images/coursework/control-systems/original-pi-system.png" class="glightbox" data-gallery="cs2" data-title="Original Simulink PI: step command → Error → P=12 / I=8 → Actuator_Limit → Plant → Extra_Gain_1, with Sensor_Scale 0.8 in feedback.">
+      <img src="/images/coursework/control-systems/original-pi-system.png" alt="Original PI Simulink system" loading="lazy"></a>
       <figcaption>
-        <strong>What it is:</strong> cleaned closed-loop model — slider setpoint (here 15) → error sum → <code>PID(s)</code> → <code>Actuator_Limit</code> saturation → plant TF → scope, with <code>plant_output</code> fed back.<br>
-        <span class="pj-change"><strong>What changed vs the broken PI:</strong> matched actuator limits to the command range, removed the bogus 0.8 sensor scale, clamped anti-windup on the integrator, and exposed a slider setpoint for tuning.</span><br>
-        <span class="pj-change"><strong>Result:</strong> plant tracks the slider command with a smooth rise and only mild overshoot after PID tune.</span>
+        <strong>What it is:</strong> the original exercise model — <code>Command_Start</code>/<code>Command_Reset</code> → parallel PI (<code>Proportional_Path</code> = 12, <code>Integral_Gain</code> = 8) → <code>Actuator_Limit</code> → Plant → <code>Extra_Gain_1</code>, with <code>Sensor_Scale</code> = 0.8 in the feedback path.<br>
+        <span class="pj-change"><strong>Problem:</strong> actuator saturation vs command size, the 0.8 sensor scale, and integrator wind-up stopped the output from tracking the step cleanly.</span>
+      </figcaption>
+    </figure>
+    <figure class="media-card"><p class="cap">New implemented system</p>
+      <a href="/images/coursework/control-systems/final-pid-system.png" class="glightbox" data-gallery="cs2" data-title="New Simulink PID: slider setpoint → Error → PID(s) → Actuator_Limit → Plant → Scope, unity feedback.">
+      <img src="/images/coursework/control-systems/final-pid-system.png" alt="New PID Simulink system" loading="lazy"></a>
+      <figcaption>
+        <strong>What it is:</strong> rebuilt closed loop — slider setpoint (here 15) → error → <code>PID(s)</code> → <code>Actuator_Limit</code> → Plant → Scope, with unity <code>plant_output</code> feedback.<br>
+        <span class="pj-change"><strong>What changed:</strong> matched actuator limits to the command range, removed the 0.8 sensor scale, added anti-windup on the integrator, and replaced the fixed steps with a tunable slider setpoint.</span>
+      </figcaption>
+    </figure>
+    <figure class="media-card"><p class="cap">Previous response</p>
+      <a href="/images/coursework/control-systems/scope-pi-response.png" class="glightbox" data-gallery="cs2" data-title="Original Extra_Gain_1 scope: overshoot to ~11.5, settles near 10, then undershoots hard on the reset step.">
+      <img src="/images/coursework/control-systems/scope-pi-response.png" alt="Original PI scope response" loading="lazy"></a>
+      <figcaption>
+        <strong>What the graph is:</strong> scope of <code>Extra_Gain_1</code> on the original PI plant (step up, then reset at t≈10).<br>
+        <span class="pj-change"><strong>What it shows:</strong> overshoot / ringing on the rise, then a deep undershoot past zero when the command resets — the broken baseline.</span>
+      </figcaption>
+    </figure>
+    <figure class="media-card"><p class="cap">New implemented response</p>
+      <a href="/images/coursework/control-systems/scope-tuned-pid.png" class="glightbox" data-gallery="cs2" data-title="New plant_output scope: smooth rise toward slider setpoint 15 with only mild overshoot.">
+      <img src="/images/coursework/control-systems/scope-tuned-pid.png" alt="Tuned PID scope response" loading="lazy"></a>
+      <figcaption>
+        <strong>What the graph is:</strong> scope of <code>plant_output</code> on the new PID loop with the slider at 15.<br>
+        <span class="pj-change"><strong>What changed:</strong> smooth rise that settles near the setpoint with only mild overshoot — no hard undershoot collapse like the original reset response.</span>
       </figcaption>
     </figure>
   </div>
