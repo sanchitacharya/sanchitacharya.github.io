@@ -1,1169 +1,1201 @@
 {
-  "updated": "2026-12-07",
-  "source": "portfolio",
-  "skills": [
-    {
-      "id": "250f77dca2414016ac776ef4294cd691",
-      "name": "Software",
-      "parent": null,
-      "rating": null,
-      "target": null,
-      "blurb": "Code that runs robots and tools — ROS, Python, C++, perception and planning."
-    },
-    {
-      "id": "14ed897d8b8b47f88064d2d42cbb7c75",
-      "name": "Systems",
-      "parent": null,
-      "rating": null,
-      "target": null,
-      "blurb": "Holding the stack together: requirements, integration, frames, and delivery."
-    },
-    {
-      "id": "d6eb14afe82b4168a638071e84e44f52",
-      "name": "Mechanical",
-      "parent": null,
-      "rating": null,
-      "target": null,
-      "blurb": "CAD, fabrication, and physical prototyping around robots and vehicles."
-    },
-    {
-      "id": "fcdb1d46b3b34c6d9194762b79af1fa7",
-      "name": "Electrical",
-      "parent": null,
-      "rating": null,
-      "target": null,
-      "blurb": "Sensors, embedded boards, and wiring that connect the robot to the world."
-    },
-    {
-      "id": "93e9b79ba3244a45806d021b92098267",
-      "name": "Other",
-      "parent": null,
-      "rating": null,
-      "target": null,
-      "blurb": "Supporting skills: drones, outreach, and communication."
-    },
-    {
-      "id": "dd4bb5f49d294368bb0803727130a005",
-      "name": "ROS 2",
-      "parent": "250f77dca2414016ac776ef4294cd691",
-      "rating": 4,
-      "target": null,
-      "blurb": "Humble/Jazzy nodes, TF, launch, and package structure for autonomy stacks."
-    },
-    {
-      "id": "b14073259ae14d22842769d527e36252",
-      "name": "tf2 / frames",
-      "parent": "dd4bb5f49d294368bb0803727130a005",
-      "rating": 4,
-      "target": null,
-      "blurb": "Static and dynamic transforms; base_footprint as stack origin."
-    },
-    {
-      "id": "7d00576688604a92ac5401698c4d6f5d",
-      "name": "PointCloud2",
-      "parent": "dd4bb5f49d294368bb0803727130a005",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Velodyne clouds, publishing cone centres as PointCloud2."
-    },
-    {
-      "id": "7f0d28266ff64ca8abd39dfd3d02a2b6",
-      "name": "Launch / params",
-      "parent": "dd4bb5f49d294368bb0803727130a005",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Composable launch files and runtime parameters."
-    },
-    {
-      "id": "a0cc7832bee145008eb068d9b4f84bf1",
-      "name": "Python",
-      "parent": "037ffa9a4499271ebf54c7aae5180839",
-      "rating": 4,
-      "target": null,
-      "blurb": "Primary language for perception nodes, tooling, and scripting."
-    },
-    {
-      "id": "cc2122570a4b4b3c90cb950f673a97c7",
-      "name": "NumPy / SciPy",
-      "parent": "a0cc7832bee145008eb068d9b4f84bf1",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Array maths for clustering, geometry, and filtering."
-    },
-    {
-      "id": "64fa7ac5d2c9449cbe4ce467650a66b6",
-      "name": "OpenCV",
-      "parent": "d4b6928172ae4203b8d3193ddcbbf741",
-      "rating": 3,
-      "target": null,
-      "blurb": "Image handling and vision utilities around YOLO pipelines."
-    },
-    {
-      "id": "034b920f1fdd422b87d5d6582bc315ce",
-      "name": "C++",
-      "parent": "037ffa9a4499271ebf54c7aae5180839",
-      "rating": 3,
-      "target": null,
-      "blurb": "ROS 2 nodes and performance-sensitive tracking/localization work."
-    },
-    {
-      "id": "33d0120dd7f4425f880ab1355d359a1a",
-      "name": "Eigen",
-      "parent": "034b920f1fdd422b87d5d6582bc315ce",
-      "rating": 2.5,
-      "target": null,
-      "blurb": "Linear algebra for tracking and localization prototypes."
-    },
-    {
-      "id": "d4b6928172ae4203b8d3193ddcbbf741",
-      "name": "Perception / Computer Vision",
-      "parent": "250f77dca2414016ac776ef4294cd691",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Cone detection, tracking, and camera–LiDAR fusion design."
-    },
-    {
-      "id": "a5748c1c35a24a73b32e400f24f1e332",
-      "name": "LiDAR cone detection",
-      "parent": "d4b6928172ae4203b8d3193ddcbbf741",
-      "rating": 4,
-      "target": null,
-      "blurb": "FOV crop, sector/bin ground, DBSCAN, r(h) centre estimation on VLP-16."
-    },
-    {
-      "id": "2df505fd965347ca9ca62dfa81c43dac",
-      "name": "DBSCAN clustering",
-      "parent": "a5748c1c35a24a73b32e400f24f1e332",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "XY clustering of object points for cone hypotheses."
-    },
-    {
-      "id": "35ccc0fdadec41b4b39ba4d097fbe63d",
-      "name": "YOLO / ONNX",
-      "parent": "d4b6928172ae4203b8d3193ddcbbf741",
-      "rating": 3,
-      "target": null,
-      "blurb": "Cone colour/class from camera; ONNX Runtime inference."
-    },
-    {
-      "id": "d3fcbb6b6b1a4260b52816fe4007cc33",
-      "name": "Camera–LiDAR fusion",
-      "parent": "d4b6928172ae4203b8d3193ddcbbf741",
-      "rating": 3,
-      "target": null,
-      "blurb": "Matching camera detections to LiDAR centres in base_footprint."
-    },
-    {
-      "id": "4e88496f2e0241dc90da5e895794207b",
-      "name": "Multi-object tracking",
-      "parent": "d4b6928172ae4203b8d3193ddcbbf741",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Stable IDs for robots and ball in STRIDE field coordinates."
-    },
-    {
-      "id": "91d7c03f7eaa4e20954488eee6560c63",
-      "name": "Planning & Control",
-      "parent": "250f77dca2414016ac776ef4294cd691",
-      "rating": 4,
-      "target": null,
-      "blurb": "Mission trajectories and Ackermann-style control for FS-AI."
-    },
-    {
-      "id": "11cb33e234844f49b4575cfe78c3cda6",
-      "name": "Acceleration control",
-      "parent": "a70daceda1d1f4ddd62d76e2081daffc",
-      "rating": 4,
-      "target": null,
-      "blurb": "Corridor tracking and stop logic; UHRA first acceleration point."
-    },
-    {
-      "id": "8d7ba6d101214cfab5c537528cbd3dc6",
-      "name": "Skidpad mission logic",
-      "parent": "a70daceda1d1f4ddd62d76e2081daffc",
-      "rating": 3,
-      "target": null,
-      "blurb": "Figure-eight rush build in simulation."
-    },
-    {
-      "id": "960767928632471fae75774f12efd0d6",
-      "name": "Ackermann interface",
-      "parent": "91d7c03f7eaa4e20954488eee6560c63",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Steering and speed commands for the FS car."
-    },
-    {
-      "id": "5d481f595e7644c097da99a1e85274d0",
-      "name": "Localization",
-      "parent": "250f77dca2414016ac776ef4294cd691",
-      "rating": 3,
-      "target": null,
-      "blurb": "Ego pose for racing and humanoids; lidar+IMU next."
-    },
-    {
-      "id": "c9705d4e680d4985adb7e35fe1872099",
-      "name": "Odometry + landmarks",
-      "parent": "5d481f595e7644c097da99a1e85274d0",
-      "rating": 3,
-      "target": null,
-      "blurb": "OP3 localization with goalpost anchors and IMU heading."
-    },
-    {
-      "id": "4b6f1de4eaba41c8a69a9f3b5c051f4a",
-      "name": "Kalman filtering",
-      "parent": "5d481f595e7644c097da99a1e85274d0",
-      "rating": 3,
-      "target": null,
-      "blurb": "Filtering for tracking and pose estimates."
-    },
-    {
-      "id": "93c2e6bca7cf4d6ca453821e72e10f4d",
-      "name": "SLAM / LiDAR-inertial",
-      "parent": "5d481f595e7644c097da99a1e85274d0",
-      "rating": 2.5,
-      "target": null,
-      "blurb": "Fast-LIO-class approaches as 2027 starting point."
-    },
-    {
-      "id": "83546b09289e427485a72a3c5d79a43b",
-      "name": "Simulation",
-      "parent": "250f77dca2414016ac776ef4294cd691",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Iterate missions and perception before the real car/robot."
-    },
-    {
-      "id": "94ee9aa873404b78b35d4a8b4cdf41a4",
-      "name": "Gazebo / EUFS",
-      "parent": "83546b09289e427485a72a3c5d79a43b",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "FS sim worlds and sensor plugs."
-    },
-    {
-      "id": "5fc365ccec5c47e4b0f83298de4c6f5e",
-      "name": "CarMaker / IPG",
-      "parent": "83546b09289e427485a72a3c5d79a43b",
-      "rating": 3,
-      "target": null,
-      "blurb": "Vehicle dynamics and track testing for UHRA."
-    },
-    {
-      "id": "208621ffe0f045119101f915bd50b710",
-      "name": "Webots",
-      "parent": "83546b09289e427485a72a3c5d79a43b",
-      "rating": 3,
-      "target": null,
-      "blurb": "OP3 humanoid sim for STRIDE."
-    },
-    {
-      "id": "7d3b224449b44ff0aada549c45cb1b63",
-      "name": "RViz",
-      "parent": "83546b09289e427485a72a3c5d79a43b",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Debug TF, clouds, and markers."
-    },
-    {
-      "id": "43d5254998a34d3b9815a59886b70bc4",
-      "name": "Dev Environment",
-      "parent": "250f77dca2414016ac776ef4294cd691",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Linux workflows for robotics software."
-    },
-    {
-      "id": "4c4171a4525b435781f1ce18beaff752",
-      "name": "Git",
-      "parent": "e30ca854c4bfeb32504fc5a1e0d2c426",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Branching, PRs, and team collaboration."
-    },
-    {
-      "id": "c8d25914ccba4d54a75f9c97c8494ecc",
-      "name": "Docker",
-      "parent": "e30ca854c4bfeb32504fc5a1e0d2c426",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "UHRA workspace containers and GPU bring-up."
-    },
-    {
-      "id": "3703e9ecf834418da2879264724af6c4",
-      "name": "Linux",
-      "parent": "43d5254998a34d3b9815a59886b70bc4",
-      "rating": 4,
-      "target": null,
-      "blurb": "Daily driver for ROS development."
-    },
-    {
-      "id": "15eab1b1ca914f4bb018a69c3178746a",
-      "name": "Systems Engineering",
-      "parent": "14ed897d8b8b47f88064d2d42cbb7c75",
-      "rating": 3,
-      "target": null,
-      "blurb": "Interfaces, frames, and end-to-end autonomy loop ownership."
-    },
-    {
-      "id": "6c2b59be3d2e42329f4aeb7c6370e5e7",
-      "name": "Integration & Bring-up",
-      "parent": "14ed897d8b8b47f88064d2d42cbb7c75",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Wiring sim, TF, and sensors into a runnable stack."
-    },
-    {
-      "id": "ae2af17994f641c0905e8e249debe8d2",
-      "name": "Requirements / ICDs",
-      "parent": "14ed897d8b8b47f88064d2d42cbb7c75",
-      "rating": 2.5,
-      "target": null,
-      "blurb": "Clear contracts between perception, loc, planning, control."
-    },
-    {
-      "id": "d3c6b5404158479c8c6235234dad6e6e",
-      "name": "Technical Communication",
-      "parent": "14ed897d8b8b47f88064d2d42cbb7c75",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Portfolio write-ups, team docs, and mentoring workshops."
-    },
-    {
-      "id": "73f9f9cb3bfc4627b65618b6cc91bd08",
-      "name": "Project Management",
-      "parent": "14ed897d8b8b47f88064d2d42cbb7c75",
-      "rating": 3,
-      "target": null,
-      "blurb": "Software Lead planning for FS-AI 2027 delivery."
-    },
-    {
-      "id": "ec7847cf28ce450f8199cd8b619cc0ac",
-      "name": "Verification in sim vs real",
-      "parent": "14ed897d8b8b47f88064d2d42cbb7c75",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Closing gaps between sim stop zones/cone layouts and asphalt."
-    },
-    {
-      "id": "867251f986024963b11b062a63b348d3",
-      "name": "CAD (Fusion 360)",
-      "parent": "d6eb14afe82b4168a638071e84e44f52",
-      "rating": 3,
-      "target": null,
-      "blurb": "Parts and mounts for student robotics work."
-    },
-    {
-      "id": "4e99122ad9024cddbd96b5b2c9c1d2b7",
-      "name": "3D Printing",
-      "parent": "d6eb14afe82b4168a638071e84e44f52",
-      "rating": 3,
-      "target": null,
-      "blurb": "Rapid prototypes for robots and fixtures."
-    },
-    {
-      "id": "c8fd72420158470685703caca1ad3d8a",
-      "name": "Shop & Prototyping",
-      "parent": "d6eb14afe82b4168a638071e84e44f52",
-      "rating": 2.5,
-      "target": null,
-      "blurb": "Build and iterate physical prototypes."
-    },
-    {
-      "id": "c009bb6d21904832b584147d97051255",
-      "name": "Kinematics (basic)",
-      "parent": "d6eb14afe82b4168a638071e84e44f52",
-      "rating": 2.5,
-      "target": null,
-      "blurb": "Robot motion concepts for humanoids and Ackermann vehicles."
-    },
-    {
-      "id": "e05ae57f0eb547eaac0ae383f020cecf",
-      "name": "Sensors (LiDAR / camera / IMU)",
-      "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "VLP-16, ZED, OAK-D, IMU in the autonomy loop."
-    },
-    {
-      "id": "aaad9e9bdf23421b8278bc2b9fa5ea3a",
-      "name": "Embedded / microcontrollers",
-      "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
-      "rating": 2.5,
-      "target": null,
-      "blurb": "Board-level bring-up and simple firmware where needed."
-    },
-    {
-      "id": "ea34db724b374d029ec04b67e98bd07b",
-      "name": "PCB (DesignSpark)",
-      "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
-      "rating": 2,
-      "target": null,
-      "blurb": "Basic PCB design coursework and hobby work."
-    },
-    {
-      "id": "a7b9f41caf2d421d9a7291c1442ca8cf",
-      "name": "Drone electronics",
-      "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
-      "rating": 3,
-      "target": null,
-      "blurb": "Building and configuring DIY drone stacks."
-    },
-    {
-      "id": "88751ec34a7b4681b4f452ac63075452",
-      "name": "Drones (build & fly)",
-      "parent": "93e9b79ba3244a45806d021b92098267",
-      "rating": 3,
-      "target": null,
-      "blurb": "QGroundControl / Mission Planner configuration and flight."
-    },
-    {
-      "id": "4555f0f0d55b413487ac447c5d1742fa",
-      "name": "Teaching / outreach",
-      "parent": "93e9b79ba3244a45806d021b92098267",
-      "rating": 3,
-      "target": null,
-      "blurb": "Workshops in drones, 3D printing, Girls in Robotics & AI."
-    },
-    {
-      "id": "4e0bb3791bb24f82bd7e963c6430523b",
-      "name": "Public speaking / events",
-      "parent": "93e9b79ba3244a45806d021b92098267",
-      "rating": 2.5,
-      "target": null,
-      "blurb": "Conference and programme logistics support."
-    },
-    {
-      "id": "66991076ad754343b3d569c277ce2e20",
-      "name": "Thymio / Aseba",
-      "parent": "aaad9e9bdf23421b8278bc2b9fa5ea3a",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Event-driven Thymio programming for line following and behaviours."
-    },
-    {
-      "id": "4764d4e4e8724e3a938cce1d5b81cd4d",
-      "name": "PID control",
-      "parent": "91d7c03f7eaa4e20954488eee6560c63",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "PID on Thymio line follower and Simulink cascaded pressure/RPM loops."
-    },
-    {
-      "id": "3ed8a75be3934ac8a3429dc3687ca051",
-      "name": "Proximity sensing",
-      "parent": "e05ae57f0eb547eaac0ae383f020cecf",
-      "rating": 3,
-      "target": null,
-      "blurb": "Ground and horizontal proximity for line and obstacle detection."
-    },
-    {
-      "id": "8d362a0cf2d946ff938fd96ddc9fbb69",
-      "name": "BFS",
-      "parent": "e49026b7fe624c78bfb8b45221a1074b",
-      "rating": 3,
-      "target": null,
-      "blurb": "Uninformed graph/maze search — queue expansion to the goal."
-    },
-    {
-      "id": "e49026b7fe624c78bfb8b45221a1074b",
-      "name": "Search algorithms",
-      "parent": "250f77dca2414016ac776ef4294cd691",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Classical AI search on grids and graphs."
-    },
-    {
-      "id": "48329204ad5b4604ab9651abd8756fb9",
-      "name": "A*",
-      "parent": "e49026b7fe624c78bfb8b45221a1074b",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Informed search with Manhattan heuristic; compared to BFS on mazes."
-    },
-    {
-      "id": "4ebd9b1b3bce4ba6b591d4409c1a212a",
-      "name": "Heuristics",
-      "parent": "e49026b7fe624c78bfb8b45221a1074b",
-      "rating": 3,
-      "target": null,
-      "blurb": "Designing and testing heuristics (e.g. Manhattan distance)."
-    },
-    {
-      "id": "15240683937b4f4aa6a15d5ea4791654",
-      "name": "Experiment design",
-      "parent": "14ed897d8b8b47f88064d2d42cbb7c75",
-      "rating": 3,
-      "target": null,
-      "blurb": "Fair algorithm comparisons across maze sizes and path types."
-    },
-    {
-      "id": "b7eb85d98a4847a39c34797c2b980b03",
-      "name": "STM32",
-      "parent": "aaad9e9bdf23421b8278bc2b9fa5ea3a",
-      "rating": 2.5,
-      "target": null,
-      "blurb": "STM32F411-centred schematic with SWD and peripherals."
-    },
-    {
-      "id": "7562dcd183b240ffaaebad24acb4ceb7",
-      "name": "Schematic capture",
-      "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
-      "rating": 3,
-      "target": null,
-      "blurb": "Multi-block schematics: MCU, radio, and I²C sensors."
-    },
-    {
-      "id": "61e246f5660c46268a750afe3dff249f",
-      "name": "I²C",
-      "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
-      "rating": 2.5,
-      "target": null,
-      "blurb": "Shared I²C bus for temperature, pressure, and light sensors."
-    },
-    {
-      "id": "5fc93d044a9249b3938971bb462ba0b9",
-      "name": "UART",
-      "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
-      "rating": 2.5,
-      "target": null,
-      "blurb": "UART link to XBee / wireless module."
-    },
-    {
-      "id": "1ceb803d587740f5944fd6d4c408d19c",
-      "name": "Technical drawings",
-      "parent": "867251f986024963b11b062a63b348d3",
-      "rating": 3,
-      "target": null,
-      "blurb": "Orthographic views, dimensions, and hole tables for manufacture."
-    },
-    {
-      "id": "898aa2e8e534481c976ccfcb793d22bd",
-      "name": "Chassis design",
-      "parent": "867251f986024963b11b062a63b348d3",
-      "rating": 3,
-      "target": null,
-      "blurb": "4WD chassis sized for bridges, cracks, and rock clearance."
-    },
-    {
-      "id": "9b84df5a1cfb4c64befa2ccc6a844bcf",
-      "name": "MicroPython",
-      "parent": "a0cc7832bee145008eb068d9b4f84bf1",
-      "rating": 3,
-      "target": null,
-      "blurb": "Servo + ultrasonic scanning on microcontroller Python."
-    },
-    {
-      "id": "23dc3fdf362e4658a7ab5c06e85bdbdf",
-      "name": "Arduino",
-      "parent": "aaad9e9bdf23421b8278bc2b9fa5ea3a",
-      "rating": 3,
-      "target": null,
-      "blurb": "Arduino Uno labs: digital I/O, sensors, and breadboard circuits."
-    },
-    {
-      "id": "06e15b4659eb4677ab1b3990661e3eb8",
-      "name": "MATLAB / Simulink",
-      "parent": "037ffa9a4499271ebf54c7aae5180839",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "MATLAB scripts plus Simulink block diagrams, scopes, and PID plants for control coursework."
-    },
-    {
-      "id": "a8961b916f3742d09e69de52e45a5b71",
-      "name": "Cascaded PID",
-      "parent": "4764d4e4e8724e3a938cce1d5b81cd4d",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Outer pressure / inner RPM loops with actuator limits (Simulink)."
-    },
-    {
-      "id": "9b3c49ee406443538f48ae56f4aaa45d",
-      "name": "Anti-windup",
-      "parent": "4764d4e4e8724e3a938cce1d5b81cd4d",
-      "rating": 3,
-      "target": null,
-      "blurb": "Integral clamping when the actuator saturates — shown before/after on scopes."
-    },
-    {
-      "id": "26739721623d474a8302b1df213937e1",
-      "name": "Bang-bang / FSM control",
-      "parent": "e5a025c198d6ab88e0a0eaf7dd390d07",
-      "rating": 3,
-      "target": null,
-      "blurb": "Critiqued hysteresis pump control and filter lag on a hydraulic accumulator."
-    },
-    {
-      "id": "037ffa9a4499271ebf54c7aae5180839",
-      "name": "Programming Languages",
-      "parent": "250f77dca2414016ac776ef4294cd691",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Languages I use for robots, tooling, and coursework — Python first, then C++/C and MATLAB."
-    },
-    {
-      "id": "efcf84608b8e896feaf53af4c0b939d3",
-      "name": "C",
-      "parent": "037ffa9a4499271ebf54c7aae5180839",
-      "rating": 2.5,
-      "target": null,
-      "blurb": "Embedded and low-level work — comfortable reading/writing C around microcontrollers."
-    },
-    {
-      "id": "e30ca854c4bfeb32504fc5a1e0d2c426",
-      "name": "DevOps & Build",
-      "parent": "250f77dca2414016ac776ef4294cd691",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Containers, version control, and reproducible robotics workspaces."
-    },
-    {
-      "id": "3befcbd1fdb78b3546dd60e98a0d1ac0",
-      "name": "OAK-D",
-      "parent": "e05ae57f0eb547eaac0ae383f020cecf",
-      "rating": 3.0,
-      "target": null,
-      "blurb": "Depth + RGB camera bring-up for STRIDE field tracking and RViz overlays."
-    },
-    {
-      "id": "4966f0b7d2cedb40fe51734ab39f44b2",
-      "name": "Ultrasonic",
-      "parent": "e05ae57f0eb547eaac0ae383f020cecf",
-      "rating": 3.0,
-      "target": null,
-      "blurb": "HC-SR04-style ranging for obstacle scan and MicroPython lab builds."
-    },
-    {
-      "id": "1f4771c22690fa56d798965fe7d2b83f",
-      "name": "Servos",
-      "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
-      "rating": 2.5,
-      "target": null,
-      "blurb": "Hobby servo mounts and pan/tilt scanning on microcontroller Python."
-    },
-    {
-      "id": "438835dc75da4520ed71ebcf970d6f3f",
-      "name": "Breadboarding",
-      "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
-      "rating": 3.0,
-      "target": null,
-      "blurb": "Arduino and logic-IC labs on breadboard with LEDs, switches, and sensors."
-    },
-    {
-      "id": "5afa795b4429092364092caf8f28cf48",
-      "name": "SPI",
-      "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
-      "rating": 2.0,
-      "target": null,
-      "blurb": "Aware of SPI as an embedded bus alongside I²C and UART."
-    },
-    {
-      "id": "e5a025c198d6ab88e0a0eaf7dd390d07",
-      "name": "Event-driven control",
-      "parent": "91d7c03f7eaa4e20954488eee6560c63",
-      "rating": 3.0,
-      "target": null,
-      "blurb": "Button/sensor event loops for Thymio behaviours (arm, follow, stop, recover)."
-    },
-    {
-      "id": "b93ab6af5fcfc9d510222af50f6c8442",
-      "name": "ONNX Runtime",
-      "parent": "35ccc0fdadec41b4b39ba4d097fbe63d",
-      "rating": 2.5,
-      "target": null,
-      "blurb": "Running YOLO cone classifiers with ONNX Runtime on the autonomy PC."
-    },
-    {
-      "id": "b2199a4c6877443e5e59704853c6f336",
-      "name": "VLP-16",
-      "parent": "e05ae57f0eb547eaac0ae383f020cecf",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Velodyne VLP-16 point clouds for cone detection on the FS car."
-    },
-    {
-      "id": "038622a4093d6ee73b31d3caa7379167",
-      "name": "Low-pass derivative filter",
-      "parent": "4764d4e4e8724e3a938cce1d5b81cd4d",
-      "rating": 3.0,
-      "target": null,
-      "blurb": "Filter D-term noise so derivative kicks do not thrash the actuator."
-    },
-    {
-      "id": "132d02ebbccdf6327b57d02becd3c7f5",
-      "name": "Output clamping",
-      "parent": "4764d4e4e8724e3a938cce1d5b81cd4d",
-      "rating": 3.0,
-      "target": null,
-      "blurb": "Clamp PID / cascaded commands to actuator limits before they hit the plant."
-    },
-    {
-      "id": "e391f367bd4b15c1d9ed0cd6c21d2eae",
-      "name": "Gain tuning",
-      "parent": "4764d4e4e8724e3a938cce1d5b81cd4d",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Tune P/I/D (and cascaded loops) on hardware and in Simulink until response is stable."
-    },
-    {
-      "id": "da359e954dd723bc070ec86a85b56e4c",
-      "name": "PD control",
-      "parent": "4764d4e4e8724e3a938cce1d5b81cd4d",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Proportional–derivative steering without integral — used on Thymio where Ki=0 avoided wind-up lag."
-    },
-    {
-      "id": "a70daceda1d1f4ddd62d76e2081daffc",
-      "name": "FS mission logic",
-      "parent": "91d7c03f7eaa4e20954488eee6560c63",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Competition mission behaviours for Formula Student — acceleration, skidpad, and stop logic."
-    }
-  ],
-  "projects": [
-    {
-      "id": "18e6b26fc47041deb09e471e0dabdc61",
-      "name": "Formula Student Autonomous 2027",
-      "blurb": "LiDAR cone centres, shared vehicle frames, and a new camera–LiDAR fusion design.",
-      "organization": "UHRA",
-      "start": "2026-09-01",
-      "end": null,
-      "link": null,
-      "code": null,
-      "featured": true,
-      "skills": [
-        "a5748c1c35a24a73b32e400f24f1e332",
-        "2df505fd965347ca9ca62dfa81c43dac",
-        "b14073259ae14d22842769d527e36252",
-        "7d00576688604a92ac5401698c4d6f5d",
-        "d3fcbb6b6b1a4260b52816fe4007cc33",
-        "35ccc0fdadec41b4b39ba4d097fbe63d",
-        "dd4bb5f49d294368bb0803727130a005",
-        "a0cc7832bee145008eb068d9b4f84bf1",
-        "5fc365ccec5c47e4b0f83298de4c6f5e",
-        "c8d25914ccba4d54a75f9c97c8494ecc",
-        "6c2b59be3d2e42329f4aeb7c6370e5e7",
-        "3703e9ecf834418da2879264724af6c4",
-        "4c4171a4525b435781f1ce18beaff752",
-        "cc2122570a4b4b3c90cb950f673a97c7",
-        "e05ae57f0eb547eaac0ae383f020cecf",
-        "b2199a4c6877443e5e59704853c6f336",
-        "73f9f9cb3bfc4627b65618b6cc91bd08",
-        "d3c6b5404158479c8c6235234dad6e6e",
-        "b93ab6af5fcfc9d510222af50f6c8442",
-        "5d481f595e7644c097da99a1e85274d0",
-        "7d3b224449b44ff0aada549c45cb1b63",
-        "034b920f1fdd422b87d5d6582bc315ce"
-      ],
-      "interests": [],
-      "cover": null,
-      "videos": 0,
-      "page": "projects/fs-ai-2027.html",
-      "photos": 0,
-      "docs": []
-    },
-    {
-      "id": "e072732fc1f84a259de763023a14700c",
-      "name": "Formula Student Autonomous 2026",
-      "blurb": "Acceleration planning/control (first UHRA point) and a rush skidpad build.",
-      "organization": "UHRA",
-      "start": "2026-02-01",
-      "end": "2026-08-01",
-      "link": null,
-      "code": null,
-      "featured": true,
-      "skills": [
-        "11cb33e234844f49b4575cfe78c3cda6",
-        "8d7ba6d101214cfab5c537528cbd3dc6",
-        "91d7c03f7eaa4e20954488eee6560c63",
-        "960767928632471fae75774f12efd0d6",
-        "94ee9aa873404b78b35d4a8b4cdf41a4",
-        "dd4bb5f49d294368bb0803727130a005",
-        "ec7847cf28ce450f8199cd8b619cc0ac",
-        "c8d25914ccba4d54a75f9c97c8494ecc",
-        "a0cc7832bee145008eb068d9b4f84bf1",
-        "3703e9ecf834418da2879264724af6c4",
-        "4c4171a4525b435781f1ce18beaff752",
-        "6c2b59be3d2e42329f4aeb7c6370e5e7",
-        "83546b09289e427485a72a3c5d79a43b",
-        "7d3b224449b44ff0aada549c45cb1b63",
-        "5fc365ccec5c47e4b0f83298de4c6f5e",
-        "a70daceda1d1f4ddd62d76e2081daffc"
-      ],
-      "interests": [],
-      "cover": null,
-      "videos": 3,
-      "page": "projects/fs-ai.html",
-      "photos": 0,
-      "docs": []
-    },
-    {
-      "id": "6fad761112774cf3abca4eb100613a2b",
-      "name": "STRIDE",
-      "blurb": "Multi-object tracking and odometry-based localization for OP3 humanoids.",
-      "organization": "University of Hertfordshire",
-      "start": "2025-11-01",
-      "end": null,
-      "link": null,
-      "code": null,
-      "featured": true,
-      "skills": [
-        "4e88496f2e0241dc90da5e895794207b",
-        "c9705d4e680d4985adb7e35fe1872099",
-        "4b6f1de4eaba41c8a69a9f3b5c051f4a",
-        "034b920f1fdd422b87d5d6582bc315ce",
-        "208621ffe0f045119101f915bd50b710",
-        "7d3b224449b44ff0aada549c45cb1b63",
-        "e05ae57f0eb547eaac0ae383f020cecf",
-        "dd4bb5f49d294368bb0803727130a005",
-        "5d481f595e7644c097da99a1e85274d0",
-        "33d0120dd7f4425f880ab1355d359a1a",
-        "3befcbd1fdb78b3546dd60e98a0d1ac0",
-        "a0cc7832bee145008eb068d9b4f84bf1",
-        "3703e9ecf834418da2879264724af6c4",
-        "4c4171a4525b435781f1ce18beaff752",
-        "b14073259ae14d22842769d527e36252",
-        "d4b6928172ae4203b8d3193ddcbbf741"
-      ],
-      "interests": [],
-      "cover": null,
-      "videos": 2,
-      "page": "projects/robot-football.html",
-      "photos": 2,
-      "docs": []
-    },
-    {
-      "id": "33d713fbb11c4cadb4f0758f683a8595",
-      "name": "PID Line Follower",
-      "blurb": "Thymio PID line follower with obstacle stop and line recovery.",
-      "organization": "University coursework",
-      "start": "2025-01-01",
-      "end": "2025-06-01",
-      "link": "https://github.com/sanchitacharya/pid_line_follower",
-      "code": "https://github.com/sanchitacharya/pid_line_follower",
-      "featured": true,
-      "skills": [
-        "4764d4e4e8724e3a938cce1d5b81cd4d",
-        "66991076ad754343b3d569c277ce2e20",
-        "3ed8a75be3934ac8a3429dc3687ca051",
-        "a0cc7832bee145008eb068d9b4f84bf1",
-        "e5a025c198d6ab88e0a0eaf7dd390d07",
-        "d3c6b5404158479c8c6235234dad6e6e",
-        "aaad9e9bdf23421b8278bc2b9fa5ea3a",
-        "da359e954dd723bc070ec86a85b56e4c",
-        "e391f367bd4b15c1d9ed0cd6c21d2eae",
-        "132d02ebbccdf6327b57d02becd3c7f5"
-      ],
-      "interests": [],
-      "cover": "images/coursework/line-follower/thymio-obstacle.jpg",
-      "videos": 0,
-      "page": "projects/line-follower.html",
-      "photos": 3,
-      "docs": []
-    },
-    {
-      "id": "0823b86a88c843fbbbacd8dbad23c928",
-      "name": "AI Search Coursework",
-      "blurb": "BFS vs A* maze experiments and knowledge representation.",
-      "organization": "AI Principles",
-      "start": "2026-11-01",
-      "end": "2026-12-01",
-      "link": null,
-      "code": null,
-      "featured": true,
-      "skills": [
-        "8d362a0cf2d946ff938fd96ddc9fbb69",
-        "48329204ad5b4604ab9651abd8756fb9",
-        "4ebd9b1b3bce4ba6b591d4409c1a212a",
-        "e49026b7fe624c78bfb8b45221a1074b",
-        "a0cc7832bee145008eb068d9b4f84bf1",
-        "15240683937b4f4aa6a15d5ea4791654",
-        "cc2122570a4b4b3c90cb950f673a97c7",
-        "4c4171a4525b435781f1ce18beaff752",
-        "d3c6b5404158479c8c6235234dad6e6e"
-      ],
-      "interests": [],
-      "cover": "images/coursework/ai-search/astar_path.png",
-      "videos": 0,
-      "page": "projects/ai-search.html",
-      "photos": 4,
-      "docs": []
-    },
-    {
-      "id": "3d5872303bde4595a6733517cab75513",
-      "name": "Mechanical Design Coursework",
-      "blurb": "CAD parts and swarm chassis — basic to intermediate mechanical design.",
-      "organization": "Robot Design and Build",
-      "start": "2025-10-01",
-      "end": "2026-03-01",
-      "link": null,
-      "code": null,
-      "featured": false,
-      "skills": [
-        "867251f986024963b11b062a63b348d3",
-        "1ceb803d587740f5944fd6d4c408d19c",
-        "4e99122ad9024cddbd96b5b2c9c1d2b7",
-        "898aa2e8e534481c976ccfcb793d22bd",
-        "9b84df5a1cfb4c64befa2ccc6a844bcf",
-        "c8fd72420158470685703caca1ad3d8a",
-        "4966f0b7d2cedb40fe51734ab39f44b2",
-        "1f4771c22690fa56d798965fe7d2b83f",
-        "c009bb6d21904832b584147d97051255"
-      ],
-      "interests": [],
-      "cover": "images/coursework/swarm/chassis-cad.png",
-      "videos": 0,
-      "page": "projects/mechanical-design.html",
-      "photos": 6,
-      "docs": []
-    },
-    {
-      "id": "ef45fd408df14e799add86089015062d",
-      "name": "Digital Electronics",
-      "blurb": "Arduino labs through STM32 + I²C sensor schematic.",
-      "organization": "University coursework",
-      "start": "2025-09-01",
-      "end": "2026-01-01",
-      "link": null,
-      "code": null,
-      "featured": false,
-      "skills": [
-        "23dc3fdf362e4658a7ab5c06e85bdbdf",
-        "b7eb85d98a4847a39c34797c2b980b03",
-        "7562dcd183b240ffaaebad24acb4ceb7",
-        "61e246f5660c46268a750afe3dff249f",
-        "5fc93d044a9249b3938971bb462ba0b9",
-        "aaad9e9bdf23421b8278bc2b9fa5ea3a",
-        "ea34db724b374d029ec04b67e98bd07b",
-        "438835dc75da4520ed71ebcf970d6f3f",
-        "5afa795b4429092364092caf8f28cf48",
-        "d3c6b5404158479c8c6235234dad6e6e",
-        "3ed8a75be3934ac8a3429dc3687ca051",
-        "efcf84608b8e896feaf53af4c0b939d3"
-      ],
-      "interests": [],
-      "cover": "images/coursework/digital-electronics/stm32-schematic.png",
-      "videos": 0,
-      "page": "projects/digital-electronics.html",
-      "photos": 2,
-      "docs": []
-    },
-    {
-      "id": "c5a0c0n7r0l5y573m5a5519n",
-      "name": "Control Systems Assignment",
-      "blurb": "Bang-bang critique, dual-loop PID + Kalman redesign, and PI anti-windup fixes in Simulink.",
-      "organization": "University of Hertfordshire",
-      "start": "2025-01-01",
-      "end": null,
-      "link": null,
-      "code": null,
-      "featured": false,
-      "skills": [
-        "06e15b4659eb4677ab1b3990661e3eb8",
-        "a8961b916f3742d09e69de52e45a5b71",
-        "9b3c49ee406443538f48ae56f4aaa45d",
-        "26739721623d474a8302b1df213937e1",
-        "4764d4e4e8724e3a938cce1d5b81cd4d",
-        "91d7c03f7eaa4e20954488eee6560c63",
-        "4b6f1de4eaba41c8a69a9f3b5c051f4a",
-        "15240683937b4f4aa6a15d5ea4791654",
-        "d3c6b5404158479c8c6235234dad6e6e",
-        "038622a4093d6ee73b31d3caa7379167",
-        "132d02ebbccdf6327b57d02becd3c7f5",
-        "e391f367bd4b15c1d9ed0cd6c21d2eae"
-      ],
-      "interests": [],
-      "cover": null,
-      "videos": 0,
-      "page": "projects/control-systems.html",
-      "photos": 8,
-      "docs": []
-    }
-  ],
-  "experience": [
-    {
-      "id": "b8e069f6eb4a4f758df108a4b19b8dba",
-      "name": "Software Lead",
-      "blurb": "Leading UHRA software toward FS-AI 2027.",
-      "organization": "UH Racing Autonomous (UHRA)",
-      "start": "2026-02-01",
-      "end": null,
-      "kind": "work",
-      "role": "Software Lead",
-      "location": "Hatfield, UK",
-      "skills": [
-        "a5748c1c35a24a73b32e400f24f1e332",
-        "2df505fd965347ca9ca62dfa81c43dac",
-        "b14073259ae14d22842769d527e36252",
-        "7d00576688604a92ac5401698c4d6f5d",
-        "d3fcbb6b6b1a4260b52816fe4007cc33",
-        "35ccc0fdadec41b4b39ba4d097fbe63d",
-        "dd4bb5f49d294368bb0803727130a005",
-        "a0cc7832bee145008eb068d9b4f84bf1",
-        "5fc365ccec5c47e4b0f83298de4c6f5e",
-        "c8d25914ccba4d54a75f9c97c8494ecc",
-        "6c2b59be3d2e42329f4aeb7c6370e5e7",
-        "11cb33e234844f49b4575cfe78c3cda6",
-        "8d7ba6d101214cfab5c537528cbd3dc6",
-        "91d7c03f7eaa4e20954488eee6560c63",
-        "960767928632471fae75774f12efd0d6",
-        "94ee9aa873404b78b35d4a8b4cdf41a4",
-        "ec7847cf28ce450f8199cd8b619cc0ac",
-        "037ffa9a4499271ebf54c7aae5180839",
-        "034b920f1fdd422b87d5d6582bc315ce",
-        "3703e9ecf834418da2879264724af6c4",
-        "4c4171a4525b435781f1ce18beaff752",
-        "73f9f9cb3bfc4627b65618b6cc91bd08",
-        "d3c6b5404158479c8c6235234dad6e6e",
-        "b2199a4c6877443e5e59704853c6f336",
-        "b93ab6af5fcfc9d510222af50f6c8442",
-        "5d481f595e7644c097da99a1e85274d0",
-        "83546b09289e427485a72a3c5d79a43b",
-        "e30ca854c4bfeb32504fc5a1e0d2c426"
-      ],
-      "interests": [],
-      "details": [
-        "First UHRA acceleration point",
-        "LiDAR cone detection in base_footprint",
-        "Software Lead since Sept 2026"
-      ],
-      "logo": null
-    },
-    {
-      "id": "4d89abaffdd94bc89fd357ddd6efe66e",
-      "name": "Robotics Engineer",
-      "blurb": "Tracking and localization for humanoid football research.",
-      "organization": "STRIDE",
-      "start": "2025-11-01",
-      "end": null,
-      "kind": "work",
-      "role": "Robotics Engineer",
-      "location": "Hatfield, UK",
-      "skills": [
-        "4e88496f2e0241dc90da5e895794207b",
-        "c9705d4e680d4985adb7e35fe1872099",
-        "4b6f1de4eaba41c8a69a9f3b5c051f4a",
-        "034b920f1fdd422b87d5d6582bc315ce",
-        "208621ffe0f045119101f915bd50b710",
-        "7d3b224449b44ff0aada549c45cb1b63",
-        "e05ae57f0eb547eaac0ae383f020cecf",
-        "dd4bb5f49d294368bb0803727130a005",
-        "5d481f595e7644c097da99a1e85274d0",
-        "33d0120dd7f4425f880ab1355d359a1a",
-        "3befcbd1fdb78b3546dd60e98a0d1ac0",
-        "a0cc7832bee145008eb068d9b4f84bf1",
-        "3703e9ecf834418da2879264724af6c4",
-        "4c4171a4525b435781f1ce18beaff752",
-        "b14073259ae14d22842769d527e36252",
-        "d4b6928172ae4203b8d3193ddcbbf741"
-      ],
-      "interests": [],
-      "details": [
-        "Multi-object tracking on OAK-D",
-        "Odometry-based localization in Webots"
-      ],
-      "logo": null
-    },
-    {
-      "id": "af10010953084896bff2ced41fec7987",
-      "name": "R&D Intern",
-      "blurb": "Robotics and applied AI projects plus outreach.",
-      "organization": "Robotics Association of Nepal",
-      "start": "2024-06-01",
-      "end": "2025-02-01",
-      "kind": "work",
-      "role": "R&D Intern",
-      "location": "Lalitpur, Nepal",
-      "skills": [
-        "88751ec34a7b4681b4f452ac63075452",
-        "4555f0f0d55b413487ac447c5d1742fa",
-        "4e99122ad9024cddbd96b5b2c9c1d2b7",
-        "4e0bb3791bb24f82bd7e963c6430523b",
-        "a7b9f41caf2d421d9a7291c1442ca8cf",
-        "867251f986024963b11b062a63b348d3"
-      ],
-      "interests": [],
-      "details": [
-        "Drone afforestation and object detection",
-        "Workshops and Girls in Robotics & AI"
-      ],
-      "logo": null
-    },
-    {
-      "id": "bfef797a1ccf4d0fac371d1acd3227f3",
-      "name": "BEng Robotics and AI",
-      "blurb": "University of Hertfordshire.",
-      "organization": "University of Hertfordshire",
-      "start": "2025-09-01",
-      "end": "2028-06-01",
-      "kind": "education",
-      "role": "BEng (Hons)",
-      "location": "Hatfield, UK",
-      "skills": [
-        "dd4bb5f49d294368bb0803727130a005",
-        "a0cc7832bee145008eb068d9b4f84bf1",
-        "034b920f1fdd422b87d5d6582bc315ce",
-        "867251f986024963b11b062a63b348d3",
-        "037ffa9a4499271ebf54c7aae5180839",
-        "efcf84608b8e896feaf53af4c0b939d3",
-        "06e15b4659eb4677ab1b3990661e3eb8",
-        "e49026b7fe624c78bfb8b45221a1074b",
-        "91d7c03f7eaa4e20954488eee6560c63",
-        "aaad9e9bdf23421b8278bc2b9fa5ea3a"
-      ],
-      "interests": [],
-      "details": [
-        "Seeking placement 2027–28"
-      ],
-      "logo": null
-    }
-  ],
-  "interests": [
-    {
-      "id": "cb758149234345fb80277e6473ccc066",
-      "name": "Autonomous racing",
-      "blurb": "Formula Student driverless missions.",
-      "skills": [
-        "a5748c1c35a24a73b32e400f24f1e332",
-        "2df505fd965347ca9ca62dfa81c43dac",
-        "b14073259ae14d22842769d527e36252",
-        "7d00576688604a92ac5401698c4d6f5d",
-        "d3fcbb6b6b1a4260b52816fe4007cc33"
-      ],
-      "projects": [
-        "18e6b26fc47041deb09e471e0dabdc61",
-        "e072732fc1f84a259de763023a14700c"
-      ]
-    },
-    {
-      "id": "5f3374c997214d50b87b26ca1ca59ada",
-      "name": "Humanoid robotics",
-      "blurb": "Perception and localization for OP3.",
-      "skills": [
-        "4e88496f2e0241dc90da5e895794207b",
-        "c9705d4e680d4985adb7e35fe1872099",
-        "4b6f1de4eaba41c8a69a9f3b5c051f4a",
-        "034b920f1fdd422b87d5d6582bc315ce",
-        "208621ffe0f045119101f915bd50b710",
-        "7d3b224449b44ff0aada549c45cb1b63",
-        "e05ae57f0eb547eaac0ae383f020cecf"
-      ],
-      "projects": [
-        "6fad761112774cf3abca4eb100613a2b"
-      ]
-    },
-    {
-      "id": "9e2b29a6a9274f37aa2d700929c05bb7",
-      "name": "Drones",
-      "blurb": "Build, configure, and fly.",
-      "skills": [
-        "88751ec34a7b4681b4f452ac63075452",
-        "a7b9f41caf2d421d9a7291c1442ca8cf"
-      ],
-      "projects": []
-    }
-  ]
+ "updated": "2026-12-07 20:03 UTC",
+ "source": "portfolio",
+ "skills": [
+  {
+   "id": "250f77dca2414016ac776ef4294cd691",
+   "name": "Software",
+   "parent": null,
+   "rating": null,
+   "target": null,
+   "blurb": "Code that runs robots and tools \u2014 ROS, Python, C++, perception and planning."
+  },
+  {
+   "id": "14ed897d8b8b47f88064d2d42cbb7c75",
+   "name": "Systems",
+   "parent": null,
+   "rating": null,
+   "target": null,
+   "blurb": "Holding the stack together: requirements, integration, frames, and delivery."
+  },
+  {
+   "id": "d6eb14afe82b4168a638071e84e44f52",
+   "name": "Mechanical",
+   "parent": null,
+   "rating": null,
+   "target": null,
+   "blurb": "CAD, fabrication, and physical prototyping around robots and vehicles."
+  },
+  {
+   "id": "fcdb1d46b3b34c6d9194762b79af1fa7",
+   "name": "Electrical",
+   "parent": null,
+   "rating": null,
+   "target": null,
+   "blurb": "Sensors, embedded boards, and wiring that connect the robot to the world."
+  },
+  {
+   "id": "93e9b79ba3244a45806d021b92098267",
+   "name": "Other",
+   "parent": null,
+   "rating": null,
+   "target": null,
+   "blurb": "Supporting skills: drones, outreach, and communication."
+  },
+  {
+   "id": "dd4bb5f49d294368bb0803727130a005",
+   "name": "ROS 2",
+   "parent": "250f77dca2414016ac776ef4294cd691",
+   "rating": 4,
+   "target": null,
+   "blurb": "Humble/Jazzy nodes, TF, launch, and package structure for autonomy stacks."
+  },
+  {
+   "id": "b14073259ae14d22842769d527e36252",
+   "name": "tf2 / frames",
+   "parent": "dd4bb5f49d294368bb0803727130a005",
+   "rating": 4,
+   "target": null,
+   "blurb": "Static and dynamic transforms; base_footprint as stack origin."
+  },
+  {
+   "id": "7d00576688604a92ac5401698c4d6f5d",
+   "name": "PointCloud2",
+   "parent": "dd4bb5f49d294368bb0803727130a005",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Velodyne clouds, publishing cone centres as PointCloud2."
+  },
+  {
+   "id": "7f0d28266ff64ca8abd39dfd3d02a2b6",
+   "name": "Launch / params",
+   "parent": "dd4bb5f49d294368bb0803727130a005",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Composable launch files and runtime parameters."
+  },
+  {
+   "id": "a0cc7832bee145008eb068d9b4f84bf1",
+   "name": "Python",
+   "parent": "037ffa9a4499271ebf54c7aae5180839",
+   "rating": 4,
+   "target": null,
+   "blurb": "Primary language for perception nodes, tooling, and scripting."
+  },
+  {
+   "id": "cc2122570a4b4b3c90cb950f673a97c7",
+   "name": "NumPy / SciPy",
+   "parent": "a0cc7832bee145008eb068d9b4f84bf1",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Array maths for clustering, geometry, and filtering."
+  },
+  {
+   "id": "64fa7ac5d2c9449cbe4ce467650a66b6",
+   "name": "OpenCV",
+   "parent": "d4b6928172ae4203b8d3193ddcbbf741",
+   "rating": 3,
+   "target": null,
+   "blurb": "Image handling and vision utilities around YOLO pipelines."
+  },
+  {
+   "id": "034b920f1fdd422b87d5d6582bc315ce",
+   "name": "C++",
+   "parent": "037ffa9a4499271ebf54c7aae5180839",
+   "rating": 3,
+   "target": null,
+   "blurb": "ROS 2 nodes and performance-sensitive tracking/localization work."
+  },
+  {
+   "id": "33d0120dd7f4425f880ab1355d359a1a",
+   "name": "Eigen",
+   "parent": "034b920f1fdd422b87d5d6582bc315ce",
+   "rating": 2.5,
+   "target": null,
+   "blurb": "Linear algebra for tracking and localization prototypes."
+  },
+  {
+   "id": "d4b6928172ae4203b8d3193ddcbbf741",
+   "name": "Perception / Computer Vision",
+   "parent": "250f77dca2414016ac776ef4294cd691",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Cone detection, tracking, and camera\u2013LiDAR fusion design."
+  },
+  {
+   "id": "a5748c1c35a24a73b32e400f24f1e332",
+   "name": "LiDAR cone detection",
+   "parent": "d4b6928172ae4203b8d3193ddcbbf741",
+   "rating": 4,
+   "target": null,
+   "blurb": "FOV crop, sector/bin ground, DBSCAN, r(h) centre estimation on VLP-16."
+  },
+  {
+   "id": "2df505fd965347ca9ca62dfa81c43dac",
+   "name": "DBSCAN clustering",
+   "parent": "a5748c1c35a24a73b32e400f24f1e332",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "XY clustering of object points for cone hypotheses."
+  },
+  {
+   "id": "35ccc0fdadec41b4b39ba4d097fbe63d",
+   "name": "YOLO / ONNX",
+   "parent": "d4b6928172ae4203b8d3193ddcbbf741",
+   "rating": 3,
+   "target": null,
+   "blurb": "Cone colour/class from camera; ONNX Runtime inference."
+  },
+  {
+   "id": "d3fcbb6b6b1a4260b52816fe4007cc33",
+   "name": "Camera\u2013LiDAR fusion",
+   "parent": "d4b6928172ae4203b8d3193ddcbbf741",
+   "rating": 3,
+   "target": null,
+   "blurb": "Matching camera detections to LiDAR centres in base_footprint."
+  },
+  {
+   "id": "4e88496f2e0241dc90da5e895794207b",
+   "name": "Multi-object tracking",
+   "parent": "d4b6928172ae4203b8d3193ddcbbf741",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Stable IDs for robots and ball in STRIDE field coordinates."
+  },
+  {
+   "id": "91d7c03f7eaa4e20954488eee6560c63",
+   "name": "Planning & Control",
+   "parent": "250f77dca2414016ac776ef4294cd691",
+   "rating": 4,
+   "target": null,
+   "blurb": "Mission trajectories and Ackermann-style control for FS-AI."
+  },
+  {
+   "id": "11cb33e234844f49b4575cfe78c3cda6",
+   "name": "Acceleration control",
+   "parent": "a70daceda1d1f4ddd62d76e2081daffc",
+   "rating": 4,
+   "target": null,
+   "blurb": "Corridor tracking and stop logic; UHRA first acceleration point."
+  },
+  {
+   "id": "8d7ba6d101214cfab5c537528cbd3dc6",
+   "name": "Skidpad mission logic",
+   "parent": "a70daceda1d1f4ddd62d76e2081daffc",
+   "rating": 3,
+   "target": null,
+   "blurb": "Figure-eight rush build in simulation."
+  },
+  {
+   "id": "960767928632471fae75774f12efd0d6",
+   "name": "Ackermann interface",
+   "parent": "91d7c03f7eaa4e20954488eee6560c63",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Steering and speed commands for the FS car."
+  },
+  {
+   "id": "5d481f595e7644c097da99a1e85274d0",
+   "name": "Localization",
+   "parent": "250f77dca2414016ac776ef4294cd691",
+   "rating": 3,
+   "target": null,
+   "blurb": "Ego pose for racing and humanoids; lidar+IMU next."
+  },
+  {
+   "id": "c9705d4e680d4985adb7e35fe1872099",
+   "name": "Odometry + landmarks",
+   "parent": "5d481f595e7644c097da99a1e85274d0",
+   "rating": 3,
+   "target": null,
+   "blurb": "OP3 localization with goalpost anchors and IMU heading."
+  },
+  {
+   "id": "4b6f1de4eaba41c8a69a9f3b5c051f4a",
+   "name": "Kalman filtering",
+   "parent": "5d481f595e7644c097da99a1e85274d0",
+   "rating": 3,
+   "target": null,
+   "blurb": "Filtering for tracking and pose estimates."
+  },
+  {
+   "id": "93c2e6bca7cf4d6ca453821e72e10f4d",
+   "name": "SLAM / LiDAR-inertial",
+   "parent": "5d481f595e7644c097da99a1e85274d0",
+   "rating": 2.5,
+   "target": null,
+   "blurb": "Fast-LIO-class approaches as 2027 starting point."
+  },
+  {
+   "id": "83546b09289e427485a72a3c5d79a43b",
+   "name": "Simulation",
+   "parent": "250f77dca2414016ac776ef4294cd691",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Iterate missions and perception before the real car/robot."
+  },
+  {
+   "id": "94ee9aa873404b78b35d4a8b4cdf41a4",
+   "name": "Gazebo / EUFS",
+   "parent": "83546b09289e427485a72a3c5d79a43b",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "FS sim worlds and sensor plugs."
+  },
+  {
+   "id": "5fc365ccec5c47e4b0f83298de4c6f5e",
+   "name": "CarMaker / IPG",
+   "parent": "83546b09289e427485a72a3c5d79a43b",
+   "rating": 3,
+   "target": null,
+   "blurb": "Vehicle dynamics and track testing for UHRA."
+  },
+  {
+   "id": "208621ffe0f045119101f915bd50b710",
+   "name": "Webots",
+   "parent": "83546b09289e427485a72a3c5d79a43b",
+   "rating": 3,
+   "target": null,
+   "blurb": "OP3 humanoid sim for STRIDE."
+  },
+  {
+   "id": "7d3b224449b44ff0aada549c45cb1b63",
+   "name": "RViz",
+   "parent": "83546b09289e427485a72a3c5d79a43b",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Debug TF, clouds, and markers."
+  },
+  {
+   "id": "43d5254998a34d3b9815a59886b70bc4",
+   "name": "Dev Environment",
+   "parent": "250f77dca2414016ac776ef4294cd691",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Linux workflows for robotics software."
+  },
+  {
+   "id": "4c4171a4525b435781f1ce18beaff752",
+   "name": "Git",
+   "parent": "e30ca854c4bfeb32504fc5a1e0d2c426",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Branching, PRs, and team collaboration."
+  },
+  {
+   "id": "c8d25914ccba4d54a75f9c97c8494ecc",
+   "name": "Docker",
+   "parent": "e30ca854c4bfeb32504fc5a1e0d2c426",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "UHRA workspace containers and GPU bring-up."
+  },
+  {
+   "id": "3703e9ecf834418da2879264724af6c4",
+   "name": "Linux",
+   "parent": "43d5254998a34d3b9815a59886b70bc4",
+   "rating": 4,
+   "target": null,
+   "blurb": "Daily driver for ROS development."
+  },
+  {
+   "id": "15eab1b1ca914f4bb018a69c3178746a",
+   "name": "Systems Engineering",
+   "parent": "14ed897d8b8b47f88064d2d42cbb7c75",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Architecture, bring-up, requirements, and checking sim vs hardware."
+  },
+  {
+   "id": "6c2b59be3d2e42329f4aeb7c6370e5e7",
+   "name": "Integration & Bring-up",
+   "parent": "15eab1b1ca914f4bb018a69c3178746a",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Wiring sim, TF, and sensors into a runnable stack."
+  },
+  {
+   "id": "ae2af17994f641c0905e8e249debe8d2",
+   "name": "Requirements / ICDs",
+   "parent": "15eab1b1ca914f4bb018a69c3178746a",
+   "rating": 2.5,
+   "target": null,
+   "blurb": "Clear contracts between perception, loc, planning, control."
+  },
+  {
+   "id": "d3c6b5404158479c8c6235234dad6e6e",
+   "name": "Technical Communication",
+   "parent": "14ed897d8b8b47f88064d2d42cbb7c75",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Portfolio write-ups, team docs, and mentoring workshops."
+  },
+  {
+   "id": "73f9f9cb3bfc4627b65618b6cc91bd08",
+   "name": "Project Management",
+   "parent": "14ed897d8b8b47f88064d2d42cbb7c75",
+   "rating": 3,
+   "target": null,
+   "blurb": "Software Lead planning for FS-AI 2027 delivery."
+  },
+  {
+   "id": "ec7847cf28ce450f8199cd8b619cc0ac",
+   "name": "Verification in sim vs real",
+   "parent": "15eab1b1ca914f4bb018a69c3178746a",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Closing gaps between sim stop zones/cone layouts and asphalt."
+  },
+  {
+   "id": "867251f986024963b11b062a63b348d3",
+   "name": "CAD (Fusion 360)",
+   "parent": "d6eb14afe82b4168a638071e84e44f52",
+   "rating": 3,
+   "target": null,
+   "blurb": "Parts and mounts for student robotics work."
+  },
+  {
+   "id": "4e99122ad9024cddbd96b5b2c9c1d2b7",
+   "name": "3D Printing",
+   "parent": "c8fd72420158470685703caca1ad3d8a",
+   "rating": 3,
+   "target": null,
+   "blurb": "Rapid prototypes for robots and fixtures."
+  },
+  {
+   "id": "c8fd72420158470685703caca1ad3d8a",
+   "name": "Shop & Prototyping",
+   "parent": "d6eb14afe82b4168a638071e84e44f52",
+   "rating": 3,
+   "target": null,
+   "blurb": "Build and iterate physical prototypes."
+  },
+  {
+   "id": "c009bb6d21904832b584147d97051255",
+   "name": "Kinematics (basic)",
+   "parent": "d6eb14afe82b4168a638071e84e44f52",
+   "rating": 2.5,
+   "target": null,
+   "blurb": "Robot motion concepts for humanoids and Ackermann vehicles."
+  },
+  {
+   "id": "e05ae57f0eb547eaac0ae383f020cecf",
+   "name": "Sensors (LiDAR / camera / IMU)",
+   "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "VLP-16, ZED, OAK-D, IMU in the autonomy loop."
+  },
+  {
+   "id": "aaad9e9bdf23421b8278bc2b9fa5ea3a",
+   "name": "Embedded / microcontrollers",
+   "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
+   "rating": 2.5,
+   "target": null,
+   "blurb": "Board-level bring-up and simple firmware where needed."
+  },
+  {
+   "id": "ea34db724b374d029ec04b67e98bd07b",
+   "name": "PCB (DesignSpark)",
+   "parent": "80022bf60d5b45d59252f8af32ff95e9",
+   "rating": 2,
+   "target": null,
+   "blurb": "Basic PCB design coursework and hobby work."
+  },
+  {
+   "id": "a7b9f41caf2d421d9a7291c1442ca8cf",
+   "name": "Drone electronics",
+   "parent": "80022bf60d5b45d59252f8af32ff95e9",
+   "rating": 3,
+   "target": null,
+   "blurb": "Building and configuring DIY drone stacks."
+  },
+  {
+   "id": "88751ec34a7b4681b4f452ac63075452",
+   "name": "Drones (build & fly)",
+   "parent": "93e9b79ba3244a45806d021b92098267",
+   "rating": 3,
+   "target": null,
+   "blurb": "QGroundControl / Mission Planner configuration and flight."
+  },
+  {
+   "id": "4555f0f0d55b413487ac447c5d1742fa",
+   "name": "Teaching / outreach",
+   "parent": "93e9b79ba3244a45806d021b92098267",
+   "rating": 3,
+   "target": null,
+   "blurb": "Workshops in drones, 3D printing, Girls in Robotics & AI."
+  },
+  {
+   "id": "4e0bb3791bb24f82bd7e963c6430523b",
+   "name": "Public speaking / events",
+   "parent": "93e9b79ba3244a45806d021b92098267",
+   "rating": 2.5,
+   "target": null,
+   "blurb": "Conference and programme logistics support."
+  },
+  {
+   "id": "66991076ad754343b3d569c277ce2e20",
+   "name": "Thymio / Aseba",
+   "parent": "aaad9e9bdf23421b8278bc2b9fa5ea3a",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Event-driven Thymio programming for line following and behaviours."
+  },
+  {
+   "id": "4764d4e4e8724e3a938cce1d5b81cd4d",
+   "name": "PID control",
+   "parent": "91d7c03f7eaa4e20954488eee6560c63",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "PID on Thymio line follower and Simulink cascaded pressure/RPM loops."
+  },
+  {
+   "id": "3ed8a75be3934ac8a3429dc3687ca051",
+   "name": "Proximity sensing",
+   "parent": "e05ae57f0eb547eaac0ae383f020cecf",
+   "rating": 3,
+   "target": null,
+   "blurb": "Ground and horizontal proximity for line and obstacle detection."
+  },
+  {
+   "id": "8d362a0cf2d946ff938fd96ddc9fbb69",
+   "name": "BFS",
+   "parent": "e49026b7fe624c78bfb8b45221a1074b",
+   "rating": 3,
+   "target": null,
+   "blurb": "Uninformed graph/maze search \u2014 queue expansion to the goal."
+  },
+  {
+   "id": "e49026b7fe624c78bfb8b45221a1074b",
+   "name": "Search algorithms",
+   "parent": "91d7c03f7eaa4e20954488eee6560c63",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Classical AI search on grids and graphs."
+  },
+  {
+   "id": "48329204ad5b4604ab9651abd8756fb9",
+   "name": "A*",
+   "parent": "e49026b7fe624c78bfb8b45221a1074b",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Informed search with Manhattan heuristic; compared to BFS on mazes."
+  },
+  {
+   "id": "4ebd9b1b3bce4ba6b591d4409c1a212a",
+   "name": "Heuristics",
+   "parent": "e49026b7fe624c78bfb8b45221a1074b",
+   "rating": 3,
+   "target": null,
+   "blurb": "Designing and testing heuristics (e.g. Manhattan distance)."
+  },
+  {
+   "id": "15240683937b4f4aa6a15d5ea4791654",
+   "name": "Experiment design",
+   "parent": "15eab1b1ca914f4bb018a69c3178746a",
+   "rating": 3,
+   "target": null,
+   "blurb": "Fair algorithm comparisons across maze sizes and path types."
+  },
+  {
+   "id": "b7eb85d98a4847a39c34797c2b980b03",
+   "name": "STM32",
+   "parent": "aaad9e9bdf23421b8278bc2b9fa5ea3a",
+   "rating": 2.5,
+   "target": null,
+   "blurb": "STM32F411-centred schematic with SWD and peripherals."
+  },
+  {
+   "id": "7562dcd183b240ffaaebad24acb4ceb7",
+   "name": "Schematic capture",
+   "parent": "80022bf60d5b45d59252f8af32ff95e9",
+   "rating": 3,
+   "target": null,
+   "blurb": "Multi-block schematics: MCU, radio, and I\u00b2C sensors."
+  },
+  {
+   "id": "61e246f5660c46268a750afe3dff249f",
+   "name": "I\u00b2C",
+   "parent": "c1f0868b3c6a4753aab24c80fbbfed98",
+   "rating": 2.5,
+   "target": null,
+   "blurb": "Shared I\u00b2C bus for temperature, pressure, and light sensors."
+  },
+  {
+   "id": "5fc93d044a9249b3938971bb462ba0b9",
+   "name": "UART",
+   "parent": "c1f0868b3c6a4753aab24c80fbbfed98",
+   "rating": 2.5,
+   "target": null,
+   "blurb": "UART link to XBee / wireless module."
+  },
+  {
+   "id": "1ceb803d587740f5944fd6d4c408d19c",
+   "name": "Technical drawings",
+   "parent": "867251f986024963b11b062a63b348d3",
+   "rating": 3,
+   "target": null,
+   "blurb": "Orthographic views, dimensions, and hole tables for manufacture."
+  },
+  {
+   "id": "898aa2e8e534481c976ccfcb793d22bd",
+   "name": "Chassis design",
+   "parent": "867251f986024963b11b062a63b348d3",
+   "rating": 3,
+   "target": null,
+   "blurb": "4WD chassis sized for bridges, cracks, and rock clearance."
+  },
+  {
+   "id": "9b84df5a1cfb4c64befa2ccc6a844bcf",
+   "name": "MicroPython",
+   "parent": "a0cc7832bee145008eb068d9b4f84bf1",
+   "rating": 3,
+   "target": null,
+   "blurb": "Servo + ultrasonic scanning on microcontroller Python."
+  },
+  {
+   "id": "23dc3fdf362e4658a7ab5c06e85bdbdf",
+   "name": "Arduino",
+   "parent": "aaad9e9bdf23421b8278bc2b9fa5ea3a",
+   "rating": 3,
+   "target": null,
+   "blurb": "Arduino Uno labs: digital I/O, sensors, and breadboard circuits."
+  },
+  {
+   "id": "06e15b4659eb4677ab1b3990661e3eb8",
+   "name": "MATLAB / Simulink",
+   "parent": "037ffa9a4499271ebf54c7aae5180839",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "MATLAB scripts plus Simulink block diagrams, scopes, and PID plants for control coursework."
+  },
+  {
+   "id": "a8961b916f3742d09e69de52e45a5b71",
+   "name": "Cascaded PID",
+   "parent": "4764d4e4e8724e3a938cce1d5b81cd4d",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Outer pressure / inner RPM loops with actuator limits (Simulink)."
+  },
+  {
+   "id": "9b3c49ee406443538f48ae56f4aaa45d",
+   "name": "Anti-windup",
+   "parent": "4764d4e4e8724e3a938cce1d5b81cd4d",
+   "rating": 3,
+   "target": null,
+   "blurb": "Integral clamping when the actuator saturates \u2014 shown before/after on scopes."
+  },
+  {
+   "id": "26739721623d474a8302b1df213937e1",
+   "name": "Bang-bang / FSM control",
+   "parent": "e5a025c198d6ab88e0a0eaf7dd390d07",
+   "rating": 3,
+   "target": null,
+   "blurb": "Critiqued hysteresis pump control and filter lag on a hydraulic accumulator."
+  },
+  {
+   "id": "037ffa9a4499271ebf54c7aae5180839",
+   "name": "Programming Languages",
+   "parent": "250f77dca2414016ac776ef4294cd691",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Languages I use for robots, tooling, and coursework \u2014 Python first, then C++/C and MATLAB."
+  },
+  {
+   "id": "efcf84608b8e896feaf53af4c0b939d3",
+   "name": "C",
+   "parent": "037ffa9a4499271ebf54c7aae5180839",
+   "rating": 2.5,
+   "target": null,
+   "blurb": "Embedded and low-level work \u2014 comfortable reading/writing C around microcontrollers."
+  },
+  {
+   "id": "e30ca854c4bfeb32504fc5a1e0d2c426",
+   "name": "DevOps & Build",
+   "parent": "250f77dca2414016ac776ef4294cd691",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Containers, version control, and reproducible robotics workspaces."
+  },
+  {
+   "id": "3befcbd1fdb78b3546dd60e98a0d1ac0",
+   "name": "OAK-D",
+   "parent": "e05ae57f0eb547eaac0ae383f020cecf",
+   "rating": 3.0,
+   "target": null,
+   "blurb": "Depth + RGB camera bring-up for STRIDE field tracking and RViz overlays."
+  },
+  {
+   "id": "4966f0b7d2cedb40fe51734ab39f44b2",
+   "name": "Ultrasonic",
+   "parent": "e05ae57f0eb547eaac0ae383f020cecf",
+   "rating": 3.0,
+   "target": null,
+   "blurb": "HC-SR04-style ranging for obstacle scan and MicroPython lab builds."
+  },
+  {
+   "id": "1f4771c22690fa56d798965fe7d2b83f",
+   "name": "Servos",
+   "parent": "20565ad9ba9d49689ee11cc1565e35af",
+   "rating": 2.5,
+   "target": null,
+   "blurb": "Hobby servo mounts and pan/tilt scanning on microcontroller Python."
+  },
+  {
+   "id": "438835dc75da4520ed71ebcf970d6f3f",
+   "name": "Breadboarding",
+   "parent": "80022bf60d5b45d59252f8af32ff95e9",
+   "rating": 3.0,
+   "target": null,
+   "blurb": "Arduino and logic-IC labs on breadboard with LEDs, switches, and sensors."
+  },
+  {
+   "id": "5afa795b4429092364092caf8f28cf48",
+   "name": "SPI",
+   "parent": "c1f0868b3c6a4753aab24c80fbbfed98",
+   "rating": 2.0,
+   "target": null,
+   "blurb": "Aware of SPI as an embedded bus alongside I\u00b2C and UART."
+  },
+  {
+   "id": "e5a025c198d6ab88e0a0eaf7dd390d07",
+   "name": "Event-driven control",
+   "parent": "91d7c03f7eaa4e20954488eee6560c63",
+   "rating": 3.0,
+   "target": null,
+   "blurb": "Button/sensor event loops for Thymio behaviours (arm, follow, stop, recover)."
+  },
+  {
+   "id": "b93ab6af5fcfc9d510222af50f6c8442",
+   "name": "ONNX Runtime",
+   "parent": "35ccc0fdadec41b4b39ba4d097fbe63d",
+   "rating": 2.5,
+   "target": null,
+   "blurb": "Running YOLO cone classifiers with ONNX Runtime on the autonomy PC."
+  },
+  {
+   "id": "b2199a4c6877443e5e59704853c6f336",
+   "name": "VLP-16",
+   "parent": "e05ae57f0eb547eaac0ae383f020cecf",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Velodyne VLP-16 point clouds for cone detection on the FS car."
+  },
+  {
+   "id": "038622a4093d6ee73b31d3caa7379167",
+   "name": "Low-pass derivative filter",
+   "parent": "4764d4e4e8724e3a938cce1d5b81cd4d",
+   "rating": 3.0,
+   "target": null,
+   "blurb": "Filter D-term noise so derivative kicks do not thrash the actuator."
+  },
+  {
+   "id": "132d02ebbccdf6327b57d02becd3c7f5",
+   "name": "Output clamping",
+   "parent": "4764d4e4e8724e3a938cce1d5b81cd4d",
+   "rating": 3.0,
+   "target": null,
+   "blurb": "Clamp PID / cascaded commands to actuator limits before they hit the plant."
+  },
+  {
+   "id": "e391f367bd4b15c1d9ed0cd6c21d2eae",
+   "name": "Gain tuning",
+   "parent": "4764d4e4e8724e3a938cce1d5b81cd4d",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Tune P/I/D (and cascaded loops) on hardware and in Simulink until response is stable."
+  },
+  {
+   "id": "da359e954dd723bc070ec86a85b56e4c",
+   "name": "PD control",
+   "parent": "4764d4e4e8724e3a938cce1d5b81cd4d",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Proportional\u2013derivative steering without integral \u2014 used on Thymio where Ki=0 avoided wind-up lag."
+  },
+  {
+   "id": "a70daceda1d1f4ddd62d76e2081daffc",
+   "name": "FS mission logic",
+   "parent": "91d7c03f7eaa4e20954488eee6560c63",
+   "rating": 3.5,
+   "target": null,
+   "blurb": "Competition mission behaviours for Formula Student \u2014 acceleration, skidpad, and stop logic."
+  },
+  {
+   "id": "070b4c514c7745b8af980330492bbee1",
+   "name": "Communication Protocols",
+   "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
+   "rating": 2.5,
+   "target": null,
+   "blurb": "Buses and links used to talk between MCUs, sensors, and boards."
+  },
+  {
+   "id": "c1f0868b3c6a4753aab24c80fbbfed98",
+   "name": "Serial Protocols",
+   "parent": "070b4c514c7745b8af980330492bbee1",
+   "rating": 2.5,
+   "target": null,
+   "blurb": "On-board serial buses \u2014 I\u00b2C, SPI, and UART for MCU \u2194 peripheral I/O."
+  },
+  {
+   "id": "80022bf60d5b45d59252f8af32ff95e9",
+   "name": "Circuits",
+   "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
+   "rating": 3.0,
+   "target": null,
+   "blurb": "Schematics, breadboard bring-up, and board layout for robot electronics."
+  },
+  {
+   "id": "20565ad9ba9d49689ee11cc1565e35af",
+   "name": "Motors",
+   "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
+   "rating": 2.5,
+   "target": null,
+   "blurb": "Actuators and drive \u2014 servos and related motor I/O on robot builds."
+  }
+ ],
+ "projects": [
+  {
+   "id": "18e6b26fc47041deb09e471e0dabdc61",
+   "name": "Formula Student Autonomous 2027",
+   "blurb": "LiDAR cone centres, shared vehicle frames, and a new camera\u2013LiDAR fusion design.",
+   "organization": "UHRA",
+   "start": "2026-09-01",
+   "end": null,
+   "link": null,
+   "code": null,
+   "featured": true,
+   "skills": [
+    "a5748c1c35a24a73b32e400f24f1e332",
+    "2df505fd965347ca9ca62dfa81c43dac",
+    "b14073259ae14d22842769d527e36252",
+    "7d00576688604a92ac5401698c4d6f5d",
+    "d3fcbb6b6b1a4260b52816fe4007cc33",
+    "35ccc0fdadec41b4b39ba4d097fbe63d",
+    "dd4bb5f49d294368bb0803727130a005",
+    "a0cc7832bee145008eb068d9b4f84bf1",
+    "5fc365ccec5c47e4b0f83298de4c6f5e",
+    "c8d25914ccba4d54a75f9c97c8494ecc",
+    "6c2b59be3d2e42329f4aeb7c6370e5e7",
+    "3703e9ecf834418da2879264724af6c4",
+    "4c4171a4525b435781f1ce18beaff752",
+    "cc2122570a4b4b3c90cb950f673a97c7",
+    "e05ae57f0eb547eaac0ae383f020cecf",
+    "b2199a4c6877443e5e59704853c6f336",
+    "73f9f9cb3bfc4627b65618b6cc91bd08",
+    "d3c6b5404158479c8c6235234dad6e6e",
+    "b93ab6af5fcfc9d510222af50f6c8442",
+    "5d481f595e7644c097da99a1e85274d0",
+    "7d3b224449b44ff0aada549c45cb1b63",
+    "034b920f1fdd422b87d5d6582bc315ce"
+   ],
+   "interests": [],
+   "cover": null,
+   "videos": 0,
+   "page": "projects/fs-ai-2027.html",
+   "photos": 0,
+   "docs": []
+  },
+  {
+   "id": "e072732fc1f84a259de763023a14700c",
+   "name": "Formula Student Autonomous 2026",
+   "blurb": "Acceleration planning/control (first UHRA point) and a rush skidpad build.",
+   "organization": "UHRA",
+   "start": "2026-02-01",
+   "end": "2026-08-01",
+   "link": null,
+   "code": null,
+   "featured": true,
+   "skills": [
+    "11cb33e234844f49b4575cfe78c3cda6",
+    "8d7ba6d101214cfab5c537528cbd3dc6",
+    "91d7c03f7eaa4e20954488eee6560c63",
+    "960767928632471fae75774f12efd0d6",
+    "94ee9aa873404b78b35d4a8b4cdf41a4",
+    "dd4bb5f49d294368bb0803727130a005",
+    "ec7847cf28ce450f8199cd8b619cc0ac",
+    "c8d25914ccba4d54a75f9c97c8494ecc",
+    "a0cc7832bee145008eb068d9b4f84bf1",
+    "3703e9ecf834418da2879264724af6c4",
+    "4c4171a4525b435781f1ce18beaff752",
+    "6c2b59be3d2e42329f4aeb7c6370e5e7",
+    "83546b09289e427485a72a3c5d79a43b",
+    "7d3b224449b44ff0aada549c45cb1b63",
+    "5fc365ccec5c47e4b0f83298de4c6f5e",
+    "a70daceda1d1f4ddd62d76e2081daffc"
+   ],
+   "interests": [],
+   "cover": null,
+   "videos": 3,
+   "page": "projects/fs-ai.html",
+   "photos": 0,
+   "docs": []
+  },
+  {
+   "id": "6fad761112774cf3abca4eb100613a2b",
+   "name": "STRIDE",
+   "blurb": "Multi-object tracking and odometry-based localization for OP3 humanoids.",
+   "organization": "University of Hertfordshire",
+   "start": "2025-11-01",
+   "end": null,
+   "link": null,
+   "code": null,
+   "featured": true,
+   "skills": [
+    "4e88496f2e0241dc90da5e895794207b",
+    "c9705d4e680d4985adb7e35fe1872099",
+    "4b6f1de4eaba41c8a69a9f3b5c051f4a",
+    "034b920f1fdd422b87d5d6582bc315ce",
+    "208621ffe0f045119101f915bd50b710",
+    "7d3b224449b44ff0aada549c45cb1b63",
+    "e05ae57f0eb547eaac0ae383f020cecf",
+    "dd4bb5f49d294368bb0803727130a005",
+    "5d481f595e7644c097da99a1e85274d0",
+    "33d0120dd7f4425f880ab1355d359a1a",
+    "3befcbd1fdb78b3546dd60e98a0d1ac0",
+    "a0cc7832bee145008eb068d9b4f84bf1",
+    "3703e9ecf834418da2879264724af6c4",
+    "4c4171a4525b435781f1ce18beaff752",
+    "b14073259ae14d22842769d527e36252",
+    "d4b6928172ae4203b8d3193ddcbbf741"
+   ],
+   "interests": [],
+   "cover": null,
+   "videos": 2,
+   "page": "projects/robot-football.html",
+   "photos": 2,
+   "docs": []
+  },
+  {
+   "id": "33d713fbb11c4cadb4f0758f683a8595",
+   "name": "PID Line Follower",
+   "blurb": "Thymio PID line follower with obstacle stop and line recovery.",
+   "organization": "University coursework",
+   "start": "2025-01-01",
+   "end": "2025-06-01",
+   "link": "https://github.com/sanchitacharya/pid_line_follower",
+   "code": "https://github.com/sanchitacharya/pid_line_follower",
+   "featured": true,
+   "skills": [
+    "4764d4e4e8724e3a938cce1d5b81cd4d",
+    "66991076ad754343b3d569c277ce2e20",
+    "3ed8a75be3934ac8a3429dc3687ca051",
+    "a0cc7832bee145008eb068d9b4f84bf1",
+    "e5a025c198d6ab88e0a0eaf7dd390d07",
+    "d3c6b5404158479c8c6235234dad6e6e",
+    "aaad9e9bdf23421b8278bc2b9fa5ea3a",
+    "da359e954dd723bc070ec86a85b56e4c",
+    "e391f367bd4b15c1d9ed0cd6c21d2eae",
+    "132d02ebbccdf6327b57d02becd3c7f5"
+   ],
+   "interests": [],
+   "cover": "images/coursework/line-follower/thymio-obstacle.jpg",
+   "videos": 0,
+   "page": "projects/line-follower.html",
+   "photos": 3,
+   "docs": []
+  },
+  {
+   "id": "0823b86a88c843fbbbacd8dbad23c928",
+   "name": "AI Search Coursework",
+   "blurb": "BFS vs A* maze experiments and knowledge representation.",
+   "organization": "AI Principles",
+   "start": "2026-11-01",
+   "end": "2026-12-01",
+   "link": null,
+   "code": null,
+   "featured": true,
+   "skills": [
+    "8d362a0cf2d946ff938fd96ddc9fbb69",
+    "48329204ad5b4604ab9651abd8756fb9",
+    "4ebd9b1b3bce4ba6b591d4409c1a212a",
+    "e49026b7fe624c78bfb8b45221a1074b",
+    "a0cc7832bee145008eb068d9b4f84bf1",
+    "15240683937b4f4aa6a15d5ea4791654",
+    "cc2122570a4b4b3c90cb950f673a97c7",
+    "4c4171a4525b435781f1ce18beaff752",
+    "d3c6b5404158479c8c6235234dad6e6e"
+   ],
+   "interests": [],
+   "cover": "images/coursework/ai-search/astar_path.png",
+   "videos": 0,
+   "page": "projects/ai-search.html",
+   "photos": 4,
+   "docs": []
+  },
+  {
+   "id": "3d5872303bde4595a6733517cab75513",
+   "name": "Mechanical Design Coursework",
+   "blurb": "CAD parts and swarm chassis \u2014 basic to intermediate mechanical design.",
+   "organization": "Robot Design and Build",
+   "start": "2025-10-01",
+   "end": "2026-03-01",
+   "link": null,
+   "code": null,
+   "featured": false,
+   "skills": [
+    "867251f986024963b11b062a63b348d3",
+    "1ceb803d587740f5944fd6d4c408d19c",
+    "4e99122ad9024cddbd96b5b2c9c1d2b7",
+    "898aa2e8e534481c976ccfcb793d22bd",
+    "9b84df5a1cfb4c64befa2ccc6a844bcf",
+    "c8fd72420158470685703caca1ad3d8a",
+    "4966f0b7d2cedb40fe51734ab39f44b2",
+    "1f4771c22690fa56d798965fe7d2b83f",
+    "c009bb6d21904832b584147d97051255"
+   ],
+   "interests": [],
+   "cover": "images/coursework/swarm/chassis-cad.png",
+   "videos": 0,
+   "page": "projects/mechanical-design.html",
+   "photos": 6,
+   "docs": []
+  },
+  {
+   "id": "ef45fd408df14e799add86089015062d",
+   "name": "Digital Electronics",
+   "blurb": "Arduino labs through STM32 + I\u00b2C sensor schematic.",
+   "organization": "University coursework",
+   "start": "2025-09-01",
+   "end": "2026-01-01",
+   "link": null,
+   "code": null,
+   "featured": false,
+   "skills": [
+    "23dc3fdf362e4658a7ab5c06e85bdbdf",
+    "b7eb85d98a4847a39c34797c2b980b03",
+    "7562dcd183b240ffaaebad24acb4ceb7",
+    "61e246f5660c46268a750afe3dff249f",
+    "5fc93d044a9249b3938971bb462ba0b9",
+    "aaad9e9bdf23421b8278bc2b9fa5ea3a",
+    "ea34db724b374d029ec04b67e98bd07b",
+    "438835dc75da4520ed71ebcf970d6f3f",
+    "5afa795b4429092364092caf8f28cf48",
+    "d3c6b5404158479c8c6235234dad6e6e",
+    "3ed8a75be3934ac8a3429dc3687ca051",
+    "efcf84608b8e896feaf53af4c0b939d3"
+   ],
+   "interests": [],
+   "cover": "images/coursework/digital-electronics/stm32-schematic.png",
+   "videos": 0,
+   "page": "projects/digital-electronics.html",
+   "photos": 2,
+   "docs": []
+  },
+  {
+   "id": "c5a0c0n7r0l5y573m5a5519n",
+   "name": "Control Systems Assignment",
+   "blurb": "Bang-bang critique, dual-loop PID + Kalman redesign, and PI anti-windup fixes in Simulink.",
+   "organization": "University of Hertfordshire",
+   "start": "2025-01-01",
+   "end": null,
+   "link": null,
+   "code": null,
+   "featured": false,
+   "skills": [
+    "06e15b4659eb4677ab1b3990661e3eb8",
+    "a8961b916f3742d09e69de52e45a5b71",
+    "9b3c49ee406443538f48ae56f4aaa45d",
+    "26739721623d474a8302b1df213937e1",
+    "4764d4e4e8724e3a938cce1d5b81cd4d",
+    "91d7c03f7eaa4e20954488eee6560c63",
+    "4b6f1de4eaba41c8a69a9f3b5c051f4a",
+    "15240683937b4f4aa6a15d5ea4791654",
+    "d3c6b5404158479c8c6235234dad6e6e",
+    "038622a4093d6ee73b31d3caa7379167",
+    "132d02ebbccdf6327b57d02becd3c7f5",
+    "e391f367bd4b15c1d9ed0cd6c21d2eae"
+   ],
+   "interests": [],
+   "cover": null,
+   "videos": 0,
+   "page": "projects/control-systems.html",
+   "photos": 8,
+   "docs": []
+  }
+ ],
+ "experience": [
+  {
+   "id": "b8e069f6eb4a4f758df108a4b19b8dba",
+   "name": "Software Lead",
+   "blurb": "Leading UHRA software toward FS-AI 2027.",
+   "organization": "UH Racing Autonomous (UHRA)",
+   "start": "2026-02-01",
+   "end": null,
+   "kind": "work",
+   "role": "Software Lead",
+   "location": "Hatfield, UK",
+   "skills": [
+    "a5748c1c35a24a73b32e400f24f1e332",
+    "2df505fd965347ca9ca62dfa81c43dac",
+    "b14073259ae14d22842769d527e36252",
+    "7d00576688604a92ac5401698c4d6f5d",
+    "d3fcbb6b6b1a4260b52816fe4007cc33",
+    "35ccc0fdadec41b4b39ba4d097fbe63d",
+    "dd4bb5f49d294368bb0803727130a005",
+    "a0cc7832bee145008eb068d9b4f84bf1",
+    "5fc365ccec5c47e4b0f83298de4c6f5e",
+    "c8d25914ccba4d54a75f9c97c8494ecc",
+    "6c2b59be3d2e42329f4aeb7c6370e5e7",
+    "11cb33e234844f49b4575cfe78c3cda6",
+    "8d7ba6d101214cfab5c537528cbd3dc6",
+    "91d7c03f7eaa4e20954488eee6560c63",
+    "960767928632471fae75774f12efd0d6",
+    "94ee9aa873404b78b35d4a8b4cdf41a4",
+    "ec7847cf28ce450f8199cd8b619cc0ac",
+    "037ffa9a4499271ebf54c7aae5180839",
+    "034b920f1fdd422b87d5d6582bc315ce",
+    "3703e9ecf834418da2879264724af6c4",
+    "4c4171a4525b435781f1ce18beaff752",
+    "73f9f9cb3bfc4627b65618b6cc91bd08",
+    "d3c6b5404158479c8c6235234dad6e6e",
+    "b2199a4c6877443e5e59704853c6f336",
+    "b93ab6af5fcfc9d510222af50f6c8442",
+    "5d481f595e7644c097da99a1e85274d0",
+    "83546b09289e427485a72a3c5d79a43b",
+    "e30ca854c4bfeb32504fc5a1e0d2c426"
+   ],
+   "interests": [],
+   "details": [
+    "First UHRA acceleration point",
+    "LiDAR cone detection in base_footprint",
+    "Software Lead since Sept 2026"
+   ],
+   "logo": null
+  },
+  {
+   "id": "4d89abaffdd94bc89fd357ddd6efe66e",
+   "name": "Robotics Engineer",
+   "blurb": "Tracking and localization for humanoid football research.",
+   "organization": "STRIDE",
+   "start": "2025-11-01",
+   "end": null,
+   "kind": "work",
+   "role": "Robotics Engineer",
+   "location": "Hatfield, UK",
+   "skills": [
+    "4e88496f2e0241dc90da5e895794207b",
+    "c9705d4e680d4985adb7e35fe1872099",
+    "4b6f1de4eaba41c8a69a9f3b5c051f4a",
+    "034b920f1fdd422b87d5d6582bc315ce",
+    "208621ffe0f045119101f915bd50b710",
+    "7d3b224449b44ff0aada549c45cb1b63",
+    "e05ae57f0eb547eaac0ae383f020cecf",
+    "dd4bb5f49d294368bb0803727130a005",
+    "5d481f595e7644c097da99a1e85274d0",
+    "33d0120dd7f4425f880ab1355d359a1a",
+    "3befcbd1fdb78b3546dd60e98a0d1ac0",
+    "a0cc7832bee145008eb068d9b4f84bf1",
+    "3703e9ecf834418da2879264724af6c4",
+    "4c4171a4525b435781f1ce18beaff752",
+    "b14073259ae14d22842769d527e36252",
+    "d4b6928172ae4203b8d3193ddcbbf741"
+   ],
+   "interests": [],
+   "details": [
+    "Multi-object tracking on OAK-D",
+    "Odometry-based localization in Webots"
+   ],
+   "logo": null
+  },
+  {
+   "id": "af10010953084896bff2ced41fec7987",
+   "name": "R&D Intern",
+   "blurb": "Robotics and applied AI projects plus outreach.",
+   "organization": "Robotics Association of Nepal",
+   "start": "2024-06-01",
+   "end": "2025-02-01",
+   "kind": "work",
+   "role": "R&D Intern",
+   "location": "Lalitpur, Nepal",
+   "skills": [
+    "88751ec34a7b4681b4f452ac63075452",
+    "4555f0f0d55b413487ac447c5d1742fa",
+    "4e99122ad9024cddbd96b5b2c9c1d2b7",
+    "4e0bb3791bb24f82bd7e963c6430523b",
+    "a7b9f41caf2d421d9a7291c1442ca8cf",
+    "867251f986024963b11b062a63b348d3"
+   ],
+   "interests": [],
+   "details": [
+    "Drone afforestation and object detection",
+    "Workshops and Girls in Robotics & AI"
+   ],
+   "logo": null
+  },
+  {
+   "id": "bfef797a1ccf4d0fac371d1acd3227f3",
+   "name": "BEng Robotics and AI",
+   "blurb": "University of Hertfordshire.",
+   "organization": "University of Hertfordshire",
+   "start": "2025-09-01",
+   "end": "2028-06-01",
+   "kind": "education",
+   "role": "BEng (Hons)",
+   "location": "Hatfield, UK",
+   "skills": [
+    "dd4bb5f49d294368bb0803727130a005",
+    "a0cc7832bee145008eb068d9b4f84bf1",
+    "034b920f1fdd422b87d5d6582bc315ce",
+    "867251f986024963b11b062a63b348d3",
+    "037ffa9a4499271ebf54c7aae5180839",
+    "efcf84608b8e896feaf53af4c0b939d3",
+    "06e15b4659eb4677ab1b3990661e3eb8",
+    "e49026b7fe624c78bfb8b45221a1074b",
+    "91d7c03f7eaa4e20954488eee6560c63",
+    "aaad9e9bdf23421b8278bc2b9fa5ea3a"
+   ],
+   "interests": [],
+   "details": [
+    "Seeking placement 2027\u201328"
+   ],
+   "logo": null
+  }
+ ],
+ "interests": [
+  {
+   "id": "cb758149234345fb80277e6473ccc066",
+   "name": "Autonomous racing",
+   "blurb": "Formula Student driverless missions.",
+   "skills": [
+    "a5748c1c35a24a73b32e400f24f1e332",
+    "2df505fd965347ca9ca62dfa81c43dac",
+    "b14073259ae14d22842769d527e36252",
+    "7d00576688604a92ac5401698c4d6f5d",
+    "d3fcbb6b6b1a4260b52816fe4007cc33"
+   ],
+   "projects": [
+    "18e6b26fc47041deb09e471e0dabdc61",
+    "e072732fc1f84a259de763023a14700c"
+   ]
+  },
+  {
+   "id": "5f3374c997214d50b87b26ca1ca59ada",
+   "name": "Humanoid robotics",
+   "blurb": "Perception and localization for OP3.",
+   "skills": [
+    "4e88496f2e0241dc90da5e895794207b",
+    "c9705d4e680d4985adb7e35fe1872099",
+    "4b6f1de4eaba41c8a69a9f3b5c051f4a",
+    "034b920f1fdd422b87d5d6582bc315ce",
+    "208621ffe0f045119101f915bd50b710",
+    "7d3b224449b44ff0aada549c45cb1b63",
+    "e05ae57f0eb547eaac0ae383f020cecf"
+   ],
+   "projects": [
+    "6fad761112774cf3abca4eb100613a2b"
+   ]
+  },
+  {
+   "id": "9e2b29a6a9274f37aa2d700929c05bb7",
+   "name": "Drones",
+   "blurb": "Build, configure, and fly.",
+   "skills": [
+    "88751ec34a7b4681b4f452ac63075452",
+    "a7b9f41caf2d421d9a7291c1442ca8cf"
+   ],
+   "projects": []
+  }
+ ]
 }
