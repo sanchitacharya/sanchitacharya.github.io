@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Control Systems | Sanchit Acharya</title>
-  <meta name="description" content="Hydraulic bang-bang critique, cascaded PID + Kalman, anti-windup in Simulink.">
+  <meta name="description" content="Hydraulic redesign and final cleaned PID Simulink system.">
   <link href="/favicon.png" rel="icon">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -21,7 +21,7 @@
   <style>
     .cw .media-grid,.project-page .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
     .cw .media-card,.project-page .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
-    .cw .media-card .cap,.project-page .media-card .cap,.project-page .media-card .caption-top{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
+    .cw .media-card .cap,.project-page .media-card .cap{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
     .cw .media-card img,.project-page .media-card img,.project-page .media-card video{width:100%;display:block;background:#111}
     .cw .media-card a.glightbox,.project-page .media-card a.glightbox{display:block;cursor:zoom-in}
     .cw .media-card figcaption,.project-page .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
@@ -31,7 +31,12 @@
     .pj-brief article{background:color-mix(in srgb,var(--accent-color),transparent 95%);border:1px solid color-mix(in srgb,var(--accent-color),transparent 86%);border-radius:12px;padding:1rem 1.15rem}
     .pj-brief h3{margin:0 0 .45rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--default-color),transparent 35%)}
     .pj-brief p{margin:0;line-height:1.65}
-    .pj-brief p+p{margin-top:.55rem}
+    .pj-work{margin:2.25rem 0 1rem;padding-top:1.25rem;border-top:1px solid color-mix(in srgb,var(--default-color),transparent 88%)}
+    .pj-work:first-of-type{border-top:0;padding-top:0;margin-top:1.25rem}
+    .pj-work-label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-color);margin-bottom:.35rem}
+    .pj-work h3{margin:.1rem 0 .55rem}
+    .pj-work > p{margin:0 0 1rem;color:color-mix(in srgb,var(--default-color),transparent 15%);max-width:72ch}
+    .pj-change{margin:.35rem 0 0;font-size:.88rem;color:color-mix(in srgb,var(--default-color),transparent 20%)}
     .project-page .badge{display:inline-block;padding:.2rem .65rem;border-radius:999px;font-size:.78rem;font-weight:700;margin-bottom:.55rem}
     .project-page .badge--ok{background:rgba(25,135,84,.12);color:#198754}
     .project-page .badge--warn{background:rgba(200,138,0,.14);color:#9a6b00}
@@ -59,11 +64,11 @@
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
 
 <div class="section-title"><h2>Control Systems Assignment</h2>
-<p>Simulink coursework — critique a bang-bang plant, redesign with cascaded PID, then fix a broken PI loop.</p></div>
+<p>Critique a bang-bang hydraulic plant, propose cascaded PID, then ship a cleaned final PID loop in Simulink.</p></div>
 <div class="pj-brief">
-  <article><h3>What it is</h3><p>Two Simulink tasks: (1) a hydraulic accumulator pressure plant held by bang-bang logic, and (2) a PI plant that could not track its setpoint because of actuator limits, sensor scaling, and integral wind-up.</p></article>
-  <article><h3>Problem / task</h3><p>Explain why the bang-bang design is a poor industrial controller, propose a better architecture, then diagnose and repair the PI model with scope evidence (anti-windup, limits, sensor scale).</p></article>
-  <article><h3>What I did &amp; result</h3><p>Documented bang-bang defects (motor thrashing, filter lag, single-sensor risk). Proposed a dual-loop pressure/RPM PID with optional Kalman estimates. Fixed the PI bugs with matched limits, removed bogus 0.8 scale, and clamped anti-windup — scopes show lower overshoot and clean settling after PID tune.</p></article>
+  <article><h3>What it is</h3><p>Two Simulink tasks: a hydraulic accumulator pressure plant held by bang-bang logic, and a broken PI plant that could not track its setpoint.</p></article>
+  <article><h3>Problem / task</h3><p>Explain why bang-bang is a poor industrial controller and propose a better architecture; then diagnose the PI bugs (actuator limits, sensor scale, integral wind-up) and leave a working final PID system.</p></article>
+  <article><h3>What I did &amp; result</h3><p>Documented bang-bang defects and proposed a dual-loop pressure/RPM PID with optional Kalman sensing. For the PI plant I matched actuator limits, removed the bogus 0.8 sensor scale, clamped anti-windup, and rebuilt the loop — the final Simulink system is below.</p></article>
 </div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=c5a0c0n7r0l5y573m5a5519n"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
@@ -82,22 +87,51 @@
     <a class="rs-chip" href="/skills.html#skill=132d02ebbccdf6327b57d02becd3c7f5"><span class="rs-dot rs-soft"></span>Output clamping</a>
     <a class="rs-chip" href="/skills.html#skill=e391f367bd4b15c1d9ed0cd6c21d2eae"><span class="rs-dot rs-soft"></span>Gain tuning</a>
   </div></div>
-<h3>Task 1 — Hydraulic pressure plant</h3>
-<div class="media-grid">
-  <figure class="media-card"><p class="cap">Plant schematic</p><a href="/images/coursework/control-systems/hydraulic-circuit.png" class="glightbox" data-gallery="cs" data-title="Hydraulic layout — pump/accumulator, 4-way valve, cylinder ports A/B, pressure taps."><img src="/images/coursework/control-systems/hydraulic-circuit.png" alt="Plant schematic" loading="lazy"></a><figcaption>Hydraulic layout — pump/accumulator, 4-way valve, cylinder ports A/B, pressure taps.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Phase 1 · dual-loop PID</p><a href="/images/coursework/control-systems/phase1-dual-loop.png" class="glightbox" data-gallery="cs" data-title="Outer pressure PID → required RPM; inner RPM PID → current, with actuator limits."><img src="/images/coursework/control-systems/phase1-dual-loop.png" alt="Phase 1 · dual-loop PID" loading="lazy"></a><figcaption>Outer pressure PID → required RPM; inner RPM PID → current, with actuator limits.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Phase 2 · + Kalman</p><a href="/images/coursework/control-systems/dual-loop-kalman.png" class="glightbox" data-gallery="cs" data-title="Same cascade with noise mimics and Kalman estimates feeding both loops."><img src="/images/coursework/control-systems/dual-loop-kalman.png" alt="Phase 2 · + Kalman" loading="lazy"></a><figcaption>Same cascade with noise mimics and Kalman estimates feeding both loops.</figcaption></figure>
+
+<div class="pj-work">
+  <span class="pj-work-label">Task 1</span>
+  <h3>Hydraulic plant — critique &amp; redesign</h3>
+  <p>Given bang-bang keeps accumulator pressure in a band. I treated it as a prototype only, then proposed a cascaded PID architecture.</p>
+  <div class="media-grid">
+    <figure class="media-card"><p class="cap">Plant schematic</p>
+      <a href="/images/coursework/control-systems/hydraulic-circuit.png" class="glightbox" data-gallery="cs1" data-title="Hydraulic layout — pump/accumulator, 4-way valve, cylinder ports, pressure taps.">
+      <img src="/images/coursework/control-systems/hydraulic-circuit.png" alt="Plant schematic" loading="lazy"></a>
+      <figcaption><strong>What it is:</strong> hydraulic layout with pump/accumulator, 4-way valve, cylinder ports A/B, and the three pressure taps.<br>
+      <span class="pj-change"><strong>Why it matters:</strong> shows the single-sensor / filter path that makes bang-bang thrash and overshoot.</span></figcaption>
+    </figure>
+    <figure class="media-card"><p class="cap">Phase 1 · dual-loop PID</p>
+      <a href="/images/coursework/control-systems/phase1-dual-loop.png" class="glightbox" data-gallery="cs1" data-title="Outer pressure PID → RPM; inner RPM PID → current, with actuator limits.">
+      <img src="/images/coursework/control-systems/phase1-dual-loop.png" alt="Phase 1 dual-loop PID" loading="lazy"></a>
+      <figcaption><strong>What changed:</strong> replaced bang-bang with cascaded PID — outer pressure loop commands RPM, inner RPM loop commands current, both with actuator limits (target 155).<br>
+      <span class="pj-change"><strong>Result:</strong> continuous control instead of on/off thrashing.</span></figcaption>
+    </figure>
+    <figure class="media-card"><p class="cap">Phase 2 · + Kalman</p>
+      <a href="/images/coursework/control-systems/dual-loop-kalman.png" class="glightbox" data-gallery="cs1" data-title="Same cascade with noise mimics and Kalman estimates feeding both loops.">
+      <img src="/images/coursework/control-systems/dual-loop-kalman.png" alt="Phase 2 with Kalman" loading="lazy"></a>
+      <figcaption><strong>What changed:</strong> added sensor-noise mimics and Kalman estimates so both loops track filtered states instead of raw taps.<br>
+      <span class="pj-change"><strong>Result:</strong> proposed sensing path that is less brittle than trusting one noisy pressure reading.</span></figcaption>
+    </figure>
+  </div>
 </div>
-<h3>Task 2 — PI bugs (scopes)</h3>
-<div class="media-grid">
-  <figure class="media-card"><p class="cap">Sensor scale bug</p><a href="/images/coursework/control-systems/scope-sensor-scale.png" class="glightbox" data-gallery="cs" data-title="With actuator ±1 (and/or mismatched scale) the plant never reaches a target of 10."><img src="/images/coursework/control-systems/scope-sensor-scale.png" alt="Sensor scale bug" loading="lazy"></a><figcaption>With actuator ±1 (and/or mismatched scale) the plant never reaches a target of 10.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Before anti-windup</p><a href="/images/coursework/control-systems/scope-before-antiwindup.png" class="glightbox" data-gallery="cs" data-title="Integral keeps integrating while saturated — large overshoot."><img src="/images/coursework/control-systems/scope-before-antiwindup.png" alt="Before anti-windup" loading="lazy"></a><figcaption>Integral keeps integrating while saturated — large overshoot.</figcaption></figure>
-  <figure class="media-card"><p class="cap">After anti-windup</p><a href="/images/coursework/control-systems/scope-after-antiwindup.png" class="glightbox" data-gallery="cs" data-title="Clamping anti-windup cuts the peak and settles cleaner."><img src="/images/coursework/control-systems/scope-after-antiwindup.png" alt="After anti-windup" loading="lazy"></a><figcaption>Clamping anti-windup cuts the peak and settles cleaner.</figcaption></figure>
-  <figure class="media-card"><p class="cap">PI step response</p><a href="/images/coursework/control-systems/scope-pi-response.png" class="glightbox" data-gallery="cs" data-title="Step to 10 for 10 s, then to 0 — edges show overshoot/undershoot."><img src="/images/coursework/control-systems/scope-pi-response.png" alt="PI step response" loading="lazy"></a><figcaption>Step to 10 for 10 s, then to 0 — edges show overshoot/undershoot.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Cleaned PID loop</p><a href="/images/coursework/control-systems/pid-loop-cleaned.png" class="glightbox" data-gallery="cs" data-title="Rebuilt layout: slider setpoint, PID, actuator limit, plant TF."><img src="/images/coursework/control-systems/pid-loop-cleaned.png" alt="Cleaned PID loop" loading="lazy"></a><figcaption>Rebuilt layout: slider setpoint, PID, actuator limit, plant TF.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Tuned response</p><a href="/images/coursework/control-systems/scope-tuned-pid.png" class="glightbox" data-gallery="cs" data-title="After PID auto-tune — smooth rise with mild overshoot."><img src="/images/coursework/control-systems/scope-tuned-pid.png" alt="Tuned response" loading="lazy"></a><figcaption>After PID auto-tune — smooth rise with mild overshoot.</figcaption></figure>
+
+<div class="pj-work">
+  <span class="pj-work-label">Task 2</span>
+  <h3>Final PID system (Simulink)</h3>
+  <p>The broken PI plant could not hit the command (actuator capped at ±1 vs target 10, 0.8 sensor scale, integral wind-up). Fixes were folded into this final loop — intermediate scope dumps are omitted; this is the shipped model.</p>
+  <div class="media-grid" style="grid-template-columns:minmax(0,720px)">
+    <figure class="media-card"><p class="cap">Final system</p>
+      <a href="/images/coursework/control-systems/final-pid-system.png" class="glightbox" data-gallery="cs2" data-title="Final Simulink PID system: slider setpoint → error → PID → actuator limit → plant → scope, with feedback.">
+      <img src="/images/coursework/control-systems/final-pid-system.png" alt="Final PID Simulink system" loading="lazy"></a>
+      <figcaption>
+        <strong>What it is:</strong> cleaned closed-loop model — slider setpoint (here 15) → error sum → <code>PID(s)</code> → <code>Actuator_Limit</code> saturation → plant TF → scope, with <code>plant_output</code> fed back.<br>
+        <span class="pj-change"><strong>What changed vs the broken PI:</strong> matched actuator limits to the command range, removed the bogus 0.8 sensor scale, clamped anti-windup on the integrator, and exposed a slider setpoint for tuning.</span><br>
+        <span class="pj-change"><strong>Result:</strong> plant tracks the slider command with a smooth rise and only mild overshoot after PID tune.</span>
+      </figcaption>
+    </figure>
+  </div>
 </div>
-<ul class="tags"><li>MATLAB / Simulink</li><li>Cascaded PID</li><li>Anti-windup</li><li>Bang-bang critique</li><li>Kalman</li></ul>
+
+<ul class="tags"><li>MATLAB / Simulink</li><li>Cascaded PID</li><li>Anti-windup</li><li>Actuator limits</li><li>Kalman (proposed)</li></ul>
 
 </div></section></main>
   <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University / team write-up — designs and results, not full reports or proprietary code.</p></div></div></footer>

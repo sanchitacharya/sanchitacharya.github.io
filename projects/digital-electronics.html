@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Digital Electronics | Sanchit Acharya</title>
-  <meta name="description" content="Logic-gate labs, then STM32 system schematic and PCB layout.">
+  <meta name="description" content="STM32 schematic + PCB layout, then logic-gate labs.">
   <link href="/favicon.png" rel="icon">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -16,16 +16,17 @@
   <link href="/assets/css/skill-graph.css" rel="stylesheet">
   <link href="/assets/css/projects.css" rel="stylesheet">
   <link href="/assets/css/site-data.css" rel="stylesheet">
+
   <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <style>
-    .cw .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
-    .cw .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
-    .cw .media-card .cap{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
-    .cw .media-card img{width:100%;display:block;background:#111}
-    .cw .media-card a.glightbox{display:block;cursor:zoom-in}
-    .cw .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
-    .cw .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
-    .cw .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
+    .cw .media-grid,.project-page .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
+    .cw .media-card,.project-page .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
+    .cw .media-card .cap,.project-page .media-card .cap{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
+    .cw .media-card img,.project-page .media-card img,.project-page .media-card video{width:100%;display:block;background:#111}
+    .cw .media-card a.glightbox,.project-page .media-card a.glightbox{display:block;cursor:zoom-in}
+    .cw .media-card figcaption,.project-page .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
+    .cw .tags,.project-page .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+    .cw .tags li,.project-page .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
     .pj-brief{display:grid;gap:1rem;margin:1.1rem 0 1.4rem}
     .pj-brief article{background:color-mix(in srgb,var(--accent-color),transparent 95%);border:1px solid color-mix(in srgb,var(--accent-color),transparent 86%);border-radius:12px;padding:1rem 1.15rem}
     .pj-brief h3{margin:0 0 .45rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--default-color),transparent 35%)}
@@ -34,7 +35,12 @@
     .pj-work:first-of-type{border-top:0;padding-top:0;margin-top:1.25rem}
     .pj-work-label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-color);margin-bottom:.35rem}
     .pj-work h3{margin:.1rem 0 .55rem}
-    .pj-work > p{margin:0 0 1rem;color:color-mix(in srgb,var(--default-color),transparent 15%);max-width:70ch}
+    .pj-work > p{margin:0 0 1rem;color:color-mix(in srgb,var(--default-color),transparent 15%);max-width:72ch}
+    .pj-change{margin:.35rem 0 0;font-size:.88rem;color:color-mix(in srgb,var(--default-color),transparent 20%)}
+    .project-page .badge{display:inline-block;padding:.2rem .65rem;border-radius:999px;font-size:.78rem;font-weight:700;margin-bottom:.55rem}
+    .project-page .badge--ok{background:rgba(25,135,84,.12);color:#198754}
+    .project-page .badge--warn{background:rgba(200,138,0,.14);color:#9a6b00}
+    .project-page .section{padding-top:20px}
   </style>
 </head>
 <body class="cw">
@@ -49,18 +55,20 @@
           <li><a href="/index.html#skills">Skills</a></li>
           <li><a href="/skills.html">Skill Graph</a></li>
           <li><a href="/index.html#projects">Projects</a></li>
+          
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
     </div>
   </header>
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
+
 <div class="section-title"><h2>Digital Electronics</h2>
-<p>Two pieces of work: breadboard logic-gate labs, then an STM32 system schematic + PCB layout.</p></div>
+<p>Main deliverable first: STM32 schematic + PCB, then the breadboard gate labs and Arduino exercises.</p></div>
 <div class="pj-brief">
-  <article><h3>What it is</h3><p>University digital electronics module split into discrete 74-series gate labs on a breadboard, Arduino sensor/LED exercises, and a DesignSpark STM32 system schematic with matching PCB layout.</p></article>
-  <article><h3>Problem / task</h3><p>Prove gate behaviour and basic embedded I/O on the bench, then design a coherent MCU system — STM32F411 with UART XBee plus pressure, temperature, and light sensors on I²C — including a PCB layout, not only a schematic.</p></article>
-  <article><h3>What I did &amp; result</h3><p>Built and tested NOT/AND/NAND/NOR/XOR gates (clean shots below), ran Arduino traffic-light and ultrasonic→LED labs, and delivered the STM32F411RET6 schematic plus PCB layout in DesignSpark.</p></article>
+  <article><h3>What it is</h3><p>University digital electronics module: a DesignSpark STM32 system schematic with matching PCB layout, plus breadboard 74-series gate labs and Arduino sensor/LED exercises.</p></article>
+  <article><h3>Problem / task</h3><p>Design a coherent MCU system (STM32F411, UART XBee, I²C sensors) including a PCB layout — not only a schematic — and prove gate / embedded I/O behaviour on the bench.</p></article>
+  <article><h3>What I did &amp; result</h3><p>Delivered the STM32F411RET6 schematic and PCB layout in DesignSpark. Also built and photographed clean NOT/AND/NAND/NOR/XOR gate circuits, plus Arduino traffic-light and ultrasonic→LED labs.</p></article>
 </div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=ef45fd408df14e799add86089015062d"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
@@ -80,14 +88,24 @@
     <a class="rs-chip" href="/skills.html#skill=efcf84608b8e896feaf53af4c0b939d3"><span class="rs-dot rs-soft"></span>C</a>
   </div></div>
 
-<div class="pj-work" id="logic-gates">
+<div class="pj-work" id="stm32-pcb">
   <span class="pj-work-label">Work 1</span>
-  <h3>Logic gates (breadboard)</h3>
-  <p>One clean photo per gate type — no finger-in-frame shots. Switch → 74-series IC → LED.</p>
+  <h3>STM32 system schematic &amp; PCB layout</h3>
+  <p>Main DesignSpark deliverable — schematic and board layout for the STM32F411 system with wireless + I²C sensors.</p>
   <div class="media-grid">
-    <figure class="media-card"><p class="cap">74HC04 NOT</p><a href="/images/coursework/digital-electronics/lab-photo-01.png" class="glightbox" data-gallery="de-gates" data-title="Best clean shot — SN74HC04N hex inverter with switch input and lit LED."><img src="/images/coursework/digital-electronics/lab-photo-01.png" alt="74HC04 NOT" loading="lazy"></a><figcaption>Best clean shot — SN74HC04N hex inverter with switch input and lit LED.</figcaption></figure>
+    <figure class="media-card"><p class="cap">System schematic</p><a href="/images/coursework/digital-electronics/stm32-schematic.png" class="glightbox" data-gallery="de-pcb" data-title="STM32F411RET6 with XBee (UART) plus pressure, temperature, and light sensors on I²C."><img src="/images/coursework/digital-electronics/stm32-schematic.png" alt="System schematic" loading="lazy"></a><figcaption>STM32F411RET6 with XBee (UART) plus pressure, temperature, and light sensors on I²C.</figcaption></figure>
+    <figure class="media-card"><p class="cap">PCB layout</p><a href="/images/coursework/digital-electronics/board-photo.png" class="glightbox" data-gallery="de-pcb" data-title="DesignSpark PCB layout — copper tracks and footprints for the STM32 system."><img src="/images/coursework/digital-electronics/board-photo.png" alt="PCB layout" loading="lazy"></a><figcaption>DesignSpark PCB layout — copper tracks and footprints for the STM32 system.</figcaption></figure>
+  </div>
+</div>
+
+<div class="pj-work" id="logic-gates">
+  <span class="pj-work-label">Work 2</span>
+  <h3>Logic gates (breadboard)</h3>
+  <p>One clean photo per gate type — no finger-in-frame shots.</p>
+  <div class="media-grid">
+    <figure class="media-card"><p class="cap">74HC04 NOT</p><a href="/images/coursework/digital-electronics/lab-photo-01.png" class="glightbox" data-gallery="de-gates" data-title="SN74HC04N hex inverter with switch input and lit LED."><img src="/images/coursework/digital-electronics/lab-photo-01.png" alt="74HC04 NOT" loading="lazy"></a><figcaption>SN74HC04N hex inverter with switch input and lit LED.</figcaption></figure>
     <figure class="media-card"><p class="cap">74HC08 AND</p><a href="/images/coursework/digital-electronics/lab-photo-06.png" class="glightbox" data-gallery="de-gates" data-title="CD74HC08E quad AND gate on a clear breadboard."><img src="/images/coursework/digital-electronics/lab-photo-06.png" alt="74HC08 AND" loading="lazy"></a><figcaption>CD74HC08E quad AND gate on a clear breadboard.</figcaption></figure>
-    <figure class="media-card"><p class="cap">74HC00 NAND</p><a href="/images/coursework/digital-electronics/lab-photo-12.png" class="glightbox" data-gallery="de-gates" data-title="74HC00 NAND with lit LED — no fingers in frame."><img src="/images/coursework/digital-electronics/lab-photo-12.png" alt="74HC00 NAND" loading="lazy"></a><figcaption>74HC00 NAND with lit LED — no fingers in frame.</figcaption></figure>
+    <figure class="media-card"><p class="cap">74HC00 NAND</p><a href="/images/coursework/digital-electronics/lab-photo-12.png" class="glightbox" data-gallery="de-gates" data-title="74HC00 NAND with lit LED."><img src="/images/coursework/digital-electronics/lab-photo-12.png" alt="74HC00 NAND" loading="lazy"></a><figcaption>74HC00 NAND with lit LED.</figcaption></figure>
     <figure class="media-card"><p class="cap">74HC02 NOR</p><a href="/images/coursework/digital-electronics/lab-photo-18.png" class="glightbox" data-gallery="de-gates" data-title="SN74HC02N NOR gate, clean bench photo."><img src="/images/coursework/digital-electronics/lab-photo-18.png" alt="74HC02 NOR" loading="lazy"></a><figcaption>SN74HC02N NOR gate, clean bench photo.</figcaption></figure>
     <figure class="media-card"><p class="cap">74HC86 XOR</p><a href="/images/coursework/digital-electronics/lab-photo-05.png" class="glightbox" data-gallery="de-gates" data-title="SN74HC86N quad XOR with lit LED."><img src="/images/coursework/digital-electronics/lab-photo-05.png" alt="74HC86 XOR" loading="lazy"></a><figcaption>SN74HC86N quad XOR with lit LED.</figcaption></figure>
     <figure class="media-card"><p class="cap">Pin orientation</p><a href="/images/coursework/digital-electronics/logic-chip-config.png" class="glightbox" data-gallery="de-gates" data-title="GND / Vcc orientation notes for the 74-series packages."><img src="/images/coursework/digital-electronics/logic-chip-config.png" alt="Pin orientation" loading="lazy"></a><figcaption>GND / Vcc orientation notes for the 74-series packages.</figcaption></figure>
@@ -95,26 +113,17 @@
 </div>
 
 <div class="pj-work" id="arduino-labs">
-  <span class="pj-work-label">Work 1b</span>
+  <span class="pj-work-label">Work 2b</span>
   <h3>Arduino labs</h3>
-  <p>Starter embedded exercises on the same module — traffic-light timing and ultrasonic distance → LED.</p>
+  <p>Traffic-light timing and ultrasonic distance → LED.</p>
   <div class="media-grid">
     <figure class="media-card"><p class="cap">Traffic-light LEDs</p><a href="/images/coursework/digital-electronics/lab-traffic-leds.png" class="glightbox" data-gallery="de-arduino" data-title="Arduino Uno + 3× LED traffic-light build."><img src="/images/coursework/digital-electronics/lab-traffic-leds.png" alt="Traffic-light LEDs" loading="lazy"></a><figcaption>Arduino Uno + 3× LED traffic-light build.</figcaption></figure>
     <figure class="media-card"><p class="cap">Ultrasonic → LED</p><a href="/images/coursework/digital-electronics/lab-photo-02.png" class="glightbox" data-gallery="de-arduino" data-title="Arduino + HC-SR04 with a distance-triggered LED."><img src="/images/coursework/digital-electronics/lab-photo-02.png" alt="Ultrasonic → LED" loading="lazy"></a><figcaption>Arduino + HC-SR04 with a distance-triggered LED.</figcaption></figure>
   </div>
 </div>
 
-<div class="pj-work" id="stm32-pcb">
-  <span class="pj-work-label">Work 2</span>
-  <h3>STM32 system schematic &amp; PCB layout</h3>
-  <p>Main deliverable in DesignSpark: the system schematic and the matching PCB layout for the STM32F411 board with wireless + I²C sensors.</p>
-  <div class="media-grid">
-    <figure class="media-card"><p class="cap">System schematic</p><a href="/images/coursework/digital-electronics/stm32-schematic.png" class="glightbox" data-gallery="de-pcb" data-title="STM32F411RET6 with XBee (UART) plus pressure, temperature, and light sensors on I²C."><img src="/images/coursework/digital-electronics/stm32-schematic.png" alt="System schematic" loading="lazy"></a><figcaption>STM32F411RET6 with XBee (UART) plus pressure, temperature, and light sensors on I²C.</figcaption></figure>
-    <figure class="media-card"><p class="cap">PCB layout</p><a href="/images/coursework/digital-electronics/board-photo.png" class="glightbox" data-gallery="de-pcb" data-title="DesignSpark PCB layout — copper tracks and footprints for the STM32 system."><img src="/images/coursework/digital-electronics/board-photo.png" alt="PCB layout" loading="lazy"></a><figcaption>DesignSpark PCB layout — copper tracks and footprints for the STM32 system.</figcaption></figure>
-  </div>
-</div>
+<ul class="tags"><li>STM32</li><li>PCB layout</li><li>Schematic capture</li><li>Logic gates</li><li>Arduino</li><li>I²C / UART</li></ul>
 
-<ul class="tags"><li>Logic gates</li><li>Arduino</li><li>STM32</li><li>Schematic capture</li><li>PCB layout</li><li>I²C / UART</li></ul>
 </div></section></main>
   <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University / team write-up — designs and results, not full reports or proprietary code.</p></div></div></footer>
   <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
