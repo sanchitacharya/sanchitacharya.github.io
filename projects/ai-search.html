@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>AI Search Coursework | Sanchit Acharya</title>
+  <meta name="description" content="BFS vs A* maze search experiments and knowledge representation.">
+  <link href="/favicon.png" rel="icon">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assets/css/main.css" rel="stylesheet">
+  <link href="/assets/css/topnav.css" rel="stylesheet">
+  <link href="/assets/css/skill-graph.css" rel="stylesheet">
+  <style>
+    .cw .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
+    .cw .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
+    .cw .media-card .cap{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
+    .cw .media-card img{width:100%;display:block;background:#111}
+    .cw .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
+    .cw .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+    .cw .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
+    .cw .lab-list{columns:2;gap:2rem}
+    @media (max-width:700px){.cw .lab-list{columns:1}}
+  </style>
+</head>
+<body class="cw">
+  <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("sg-embed");</script>
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+      <a href="/index.html" class="logo d-flex align-items-center"></a>
+      <nav id="navmenu" class="navmenu">
+        <a href="/index.html" class="logo d-flex align-items-center justify-content-center"><h1 class="sitename">Sanchit Acharya</h1></a>
+        <ul>
+          <li><a href="/index.html#about">About</a></li>
+          <li><a href="/index.html#skills">Skills</a></li>
+          <li><a href="/skills.html">Skill Graph</a></li>
+          <li><a href="/index.html#projects">Projects</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+    </div>
+  </header>
+  <main class="main"><section class="section"><div class="container" data-aos="fade-up">
+<div class="section-title"><h2>AI Principles — Search Coursework</h2>
+<p>Compared BFS and A* on random mazes (single-path and multipath), then scaled maze size to see when the heuristic actually pays off.</p></div>
+<div class="media-grid">
+  <figure class="media-card"><p class="cap">A* path</p><img src="/images/coursework/ai-search/astar_path.png" alt="A-star path through a maze"><figcaption>A* path on a generated maze (Manhattan heuristic).</figcaption></figure>
+  <figure class="media-card"><p class="cap">BFS path</p><img src="/images/coursework/ai-search/bfs_path.png" alt="BFS path through a maze"><figcaption>BFS explores broadly; still finds an optimal path on unweighted grids.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Nodes vs size</p><img src="/images/coursework/ai-search/nodes-scale.png" alt="Nodes explored vs maze size"><figcaption>As mazes grow, A* expands far fewer nodes than BFS on multipath maps.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Time vs size</p><img src="/images/coursework/ai-search/time-scale.png" alt="Runtime vs maze size"><figcaption>With deque/heapq, A* wins on time when the node gap is large enough.</figcaption></figure>
+</div>
+<h3>Takeaways</h3>
+<ul>
+  <li>On single-path mazes, A* barely saves nodes — BFS can still be faster.</li>
+  <li>On multipath mazes, the heuristic cuts exploration hard; A* pulls ahead.</li>
+  <li>Implementation cost matters: <code>list.sort</code> / <code>pop(0)</code> vs <code>heapq</code> / <code>deque</code>.</li>
+</ul>
+<p>Also covered maze knowledge representation (grid, neighbours, agent state). Code: <a href="/coursework/ai-search/search.py"><code>search.py</code></a>, <a href="/coursework/ai-search/maze.py"><code>maze.py</code></a>.</p>
+<ul class="tags"><li>BFS</li><li>A*</li><li>Heuristics</li><li>Python</li><li>Experiment design</li></ul>
+</div></section></main>
+  <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University coursework write-up — designs and results, not full reports.</p></div></div></footer>
+  <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

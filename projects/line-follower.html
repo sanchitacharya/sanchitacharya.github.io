@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>PID Line Follower | Sanchit Acharya</title>
+  <meta name="description" content="Thymio PID line follower with obstacle stop and recovery.">
+  <link href="/favicon.png" rel="icon">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assets/css/main.css" rel="stylesheet">
+  <link href="/assets/css/topnav.css" rel="stylesheet">
+  <link href="/assets/css/skill-graph.css" rel="stylesheet">
+  <style>
+    .cw .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
+    .cw .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
+    .cw .media-card .cap{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
+    .cw .media-card img{width:100%;display:block;background:#111}
+    .cw .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
+    .cw .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+    .cw .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
+    .cw .lab-list{columns:2;gap:2rem}
+    @media (max-width:700px){.cw .lab-list{columns:1}}
+  </style>
+</head>
+<body class="cw">
+  <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("sg-embed");</script>
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+      <a href="/index.html" class="logo d-flex align-items-center"></a>
+      <nav id="navmenu" class="navmenu">
+        <a href="/index.html" class="logo d-flex align-items-center justify-content-center"><h1 class="sitename">Sanchit Acharya</h1></a>
+        <ul>
+          <li><a href="/index.html#about">About</a></li>
+          <li><a href="/index.html#skills">Skills</a></li>
+          <li><a href="/skills.html">Skill Graph</a></li>
+          <li><a href="/index.html#projects">Projects</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+    </div>
+  </header>
+  <main class="main"><section class="section"><div class="container" data-aos="fade-up">
+<div class="section-title"><h2>PID Line Follower</h2>
+<p>Thymio II coursework — PID steering on ground sensors, obstacle stop, and recovery when the line is lost. Tuned over 15+ runs.</p></div>
+<div class="media-grid">
+  <figure class="media-card"><p class="cap">Hardware test</p><img src="/images/coursework/line-follower/thymio-obstacle.jpg" alt="Thymio on black line facing an obstacle"><figcaption>Thymio on the line with a front obstacle — proximity sensors stop the motors.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Control flow</p><img src="/images/coursework/line-follower/flowchart.png" alt="Line follower flowchart"><figcaption>Event loop: buttons arm the robot; sensors choose stop, spin-to-find-line, or PID.</figcaption></figure>
+  <figure class="media-card"><p class="cap">PID steering</p><img src="/images/coursework/line-follower/pid-code.png" alt="PID function screenshot"><figcaption>Error from left/right ground delta; P/I/D → differential motor targets with clamps.</figcaption></figure>
+</div>
+<h3>What it does</h3>
+<ul>
+  <li>Follow a black line with a PID controller on ground proximity sensors.</li>
+  <li>Stop for obstacles ahead; react to side proximity with LED feedback.</li>
+  <li>If both ground sensors see white (line lost), spin to reacquire the track.</li>
+</ul>
+<p><a href="https://github.com/sanchitacharya/pid_line_follower" target="_blank" rel="noopener">Code on GitHub →</a>
+ · <a href="/coursework/line-follower/main.txt">Coursework main listing</a></p>
+<p><em>Demo video:</em> not on the site yet — send me the clip and I’ll add it under <code>videos/</code>.</p>
+<ul class="tags"><li>Thymio / Aseba</li><li>PID control</li><li>Proximity sensing</li><li>Embedded robotics</li></ul>
+</div></section></main>
+  <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University coursework write-up — designs and results, not full reports.</p></div></div></footer>
+  <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

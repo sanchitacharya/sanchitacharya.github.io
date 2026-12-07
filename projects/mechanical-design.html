@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Mechanical Design Coursework | Sanchit Acharya</title>
+  <meta name="description" content="CAD parts, chassis, and swarm robot mechanical design.">
+  <link href="/favicon.png" rel="icon">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assets/css/main.css" rel="stylesheet">
+  <link href="/assets/css/topnav.css" rel="stylesheet">
+  <link href="/assets/css/skill-graph.css" rel="stylesheet">
+  <style>
+    .cw .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
+    .cw .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
+    .cw .media-card .cap{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
+    .cw .media-card img{width:100%;display:block;background:#111}
+    .cw .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
+    .cw .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+    .cw .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
+    .cw .lab-list{columns:2;gap:2rem}
+    @media (max-width:700px){.cw .lab-list{columns:1}}
+  </style>
+</head>
+<body class="cw">
+  <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("sg-embed");</script>
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+      <a href="/index.html" class="logo d-flex align-items-center"></a>
+      <nav id="navmenu" class="navmenu">
+        <a href="/index.html" class="logo d-flex align-items-center justify-content-center"><h1 class="sitename">Sanchit Acharya</h1></a>
+        <ul>
+          <li><a href="/index.html#about">About</a></li>
+          <li><a href="/index.html#skills">Skills</a></li>
+          <li><a href="/skills.html">Skill Graph</a></li>
+          <li><a href="/index.html#projects">Projects</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+    </div>
+  </header>
+  <main class="main"><section class="section"><div class="container" data-aos="fade-up">
+<div class="section-title"><h2>Mechanical Design Coursework</h2>
+<p>Robot Design &amp; Build A + Swarm Project B — CAD parts, technical drawings, and a 4WD chassis sized for bridge / boulder / rock obstacles. Shown here as design evidence (basic → intermediate mechanical work), not a full report dump.</p></div>
+<h3>Robot Design &amp; Build — parts</h3>
+<div class="media-grid">
+  <figure class="media-card"><p class="cap">Driven wheel</p><img src="/images/coursework/mechanical/wheel-drawing.png" alt="CAD drawing of back wheel"><figcaption>Back wheel sized for shaft fit, clearance, and patterned tread.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Motor mount</p><img src="/images/coursework/mechanical/motor-holder.png" alt="Motor holder drawing"><figcaption>Motor holder aligned to chassis edge holes.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Idler wheel</p><img src="/images/coursework/mechanical/front-wheels.png" alt="Front wheel drawing"><figcaption>Free-spinning front wheel on a screw pivot.</figcaption></figure>
+</div>
+<h3>Swarm robot — chassis</h3>
+<div class="media-grid">
+  <figure class="media-card"><p class="cap">4WD CAD</p><img src="/images/coursework/swarm/chassis-cad.png" alt="Four-servo chassis CAD"><figcaption>Four-motor chassis — weight centred to exit a suspension bridge without hanging.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Plate drawing</p><img src="/images/coursework/swarm/chassis-drawing.png" alt="Chassis hole table drawing"><figcaption>Orthographic plate with hole table for mounts and clearances.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Printed parts</p><img src="/images/coursework/swarm/part-cad.png" alt="3D printed mounts"><figcaption>Ultrasonic / breadboard mounts — printed as integrated features where possible.</figcaption></figure>
+</div>
+<ul>
+  <li>Designed for path constraints: bridge exit, floor crack, boulder width (~130&nbsp;mm), centre rock clearance.</li>
+  <li>Scan-and-centre idea: servo-mounted ultrasonic finds track edges, then nudges motors.</li>
+</ul>
+<ul class="tags"><li>Fusion 360 / CAD</li><li>Technical drawings</li><li>3D printing</li><li>Chassis design</li><li>DFM for student robots</li></ul>
+</div></section></main>
+  <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University coursework write-up — designs and results, not full reports.</p></div></div></footer>
+  <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
