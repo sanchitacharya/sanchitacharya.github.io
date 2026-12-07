@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>AI Search Coursework | Sanchit Acharya</title>
-  <meta name="description" content="BFS vs A* maze search experiments and knowledge representation.">
+  <meta name="description" content="BFS vs A* maze search — our method vs collections queues.">
   <link href="/favicon.png" rel="icon">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -16,14 +16,26 @@
   <link href="/assets/css/skill-graph.css" rel="stylesheet">
   <link href="/assets/css/projects.css" rel="stylesheet">
   <link href="/assets/css/site-data.css" rel="stylesheet">
+
+  <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <style>
-    .cw .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
-    .cw .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
-    .cw .media-card .cap{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
-    .cw .media-card img{width:100%;display:block;background:#111}
-    .cw .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
-    .cw .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
-    .cw .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
+    .cw .media-grid,.project-page .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
+    .cw .media-card,.project-page .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
+    .cw .media-card .cap,.project-page .media-card .cap,.project-page .media-card .caption-top{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
+    .cw .media-card img,.project-page .media-card img,.project-page .media-card video{width:100%;display:block;background:#111}
+    .cw .media-card a.glightbox,.project-page .media-card a.glightbox{display:block;cursor:zoom-in}
+    .cw .media-card figcaption,.project-page .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
+    .cw .tags,.project-page .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+    .cw .tags li,.project-page .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
+    .pj-brief{display:grid;gap:1rem;margin:1.1rem 0 1.4rem}
+    .pj-brief article{background:color-mix(in srgb,var(--accent-color),transparent 95%);border:1px solid color-mix(in srgb,var(--accent-color),transparent 86%);border-radius:12px;padding:1rem 1.15rem}
+    .pj-brief h3{margin:0 0 .45rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--default-color),transparent 35%)}
+    .pj-brief p{margin:0;line-height:1.65}
+    .pj-brief p+p{margin-top:.55rem}
+    .project-page .badge{display:inline-block;padding:.2rem .65rem;border-radius:999px;font-size:.78rem;font-weight:700;margin-bottom:.55rem}
+    .project-page .badge--ok{background:rgba(25,135,84,.12);color:#198754}
+    .project-page .badge--warn{background:rgba(200,138,0,.14);color:#9a6b00}
+    .project-page .section{padding-top:20px}
   </style>
 </head>
 <body class="cw">
@@ -38,16 +50,21 @@
           <li><a href="/index.html#skills">Skills</a></li>
           <li><a href="/skills.html">Skill Graph</a></li>
           <li><a href="/index.html#projects">Projects</a></li>
+          
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
     </div>
   </header>
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
-<div class="section-title"><h2>AI Principles — Search Coursework</h2>
-<p>AI Principles assignment — implement classical search, represent a maze as a graph, and measure when informed search actually beats blind search.</p></div>
-<p><strong>My role:</strong> wrote the maze representation and both searchers in Python, designed the experiment (single-path vs multipath, scale node/time plots), and documented where BFS stays competitive versus where A*’s heuristic wins.</p>
 
+<div class="section-title"><h2>AI Principles — Search Coursework</h2>
+<p>Classical search on mazes: BFS vs A*, and why the queue implementation changes the story.</p></div>
+<div class="pj-brief">
+  <article><h3>What it is</h3><p>An AI Principles coursework experiment comparing breadth-first search and A* on generated mazes — single-path vs multipath layouts, measuring nodes expanded and runtime as maze size grows.</p></article>
+  <article><h3>Problem / task</h3><p>Implement maze knowledge representation and two searchers in Python, then show fairly when informed search actually beats blind search. A second question: does a naive queue (<code>list.pop(0)</code> / <code>list.sort</code>, no <code>collections</code>) hide A*’s advantage compared with <code>deque</code> + <code>heapq</code>?</p></article>
+  <article><h3>What I did &amp; result</h3><p>Built the maze generator, neighbour model, BFS, and A* (Manhattan heuristic). Ran paired experiments: <strong>our method</strong> (no collections imports) vs <strong>fast queues</strong> (importing <code>collections.deque</code> / <code>heapq</code>). Result: on multipath mazes A* expands far fewer nodes either way; on time, the naive queues often make BFS look competitive until the fast structures are used.</p></article>
+</div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=0823b86a88c843fbbbacd8dbad23c928"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
 </div>
@@ -62,43 +79,56 @@
     <a class="rs-chip" href="/skills.html#skill=4c4171a4525b435781f1ce18beaff752"><span class="rs-dot rs-soft"></span>Git</a>
     <a class="rs-chip" href="/skills.html#skill=d3c6b5404158479c8c6235234dad6e6e"><span class="rs-dot rs-sys"></span>Technical Communication</a>
   </div></div>
+
 <h3>Example paths</h3>
 <div class="media-grid">
-  <figure class="media-card"><p class="cap">A* path</p><img src="/images/coursework/ai-search/astar_path.png" alt="A-star path through a maze"><figcaption>A* path on a generated maze (Manhattan heuristic).</figcaption></figure>
-  <figure class="media-card"><p class="cap">BFS path</p><img src="/images/coursework/ai-search/bfs_path.png" alt="BFS path through a maze"><figcaption>BFS explores broadly; still finds an optimal path on unweighted grids.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Fair comparison</p><img src="/images/coursework/ai-search/comparison_charts_fair.png" alt="Side-by-side comparison charts"><figcaption>Head-to-head charts used in the write-up.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Node &amp; time panels</p><img src="/images/coursework/ai-search/comparison_charts.png" alt="Node and time comparison charts"><figcaption>Node-expansion and runtime panels from the experiment suite.</figcaption></figure>
+  <figure class="media-card"><p class="cap">A* path</p><a href="/images/coursework/ai-search/astar_path.png" class="glightbox" data-gallery="ai-paths" data-title="A* path on a generated maze (Manhattan heuristic)."><img src="/images/coursework/ai-search/astar_path.png" alt="A* path" loading="lazy"></a><figcaption>A* path on a generated maze (Manhattan heuristic).</figcaption></figure>
+  <figure class="media-card"><p class="cap">BFS path</p><a href="/images/coursework/ai-search/bfs_path.png" class="glightbox" data-gallery="ai-paths" data-title="BFS explores broadly; still finds an optimal path on unweighted grids."><img src="/images/coursework/ai-search/bfs_path.png" alt="BFS path" loading="lazy"></a><figcaption>BFS explores broadly; still finds an optimal path on unweighted grids.</figcaption></figure>
 </div>
 
-<h3>Scale results — nodes expanded</h3>
+<h3>Our method — no <code>collections</code> import</h3>
+<p>Queues built with plain lists (<code>pop(0)</code> for BFS, <code>list.sort</code> for A*). Correct, but queue cost grows with maze size — A* multipath can look <em>slower</em> in time even when it expands fewer nodes.</p>
 <div class="media-grid">
-  <figure class="media-card"><p class="cap">Combined · nodes</p><img src="/images/coursework/ai-search/nodes-scale.png" alt="Nodes explored vs maze size"><figcaption>Combined single+multi nodes vs maze size (5 trials / size) — A* expands far fewer nodes on multipath maps.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Single-path nodes</p><img src="/images/coursework/ai-search/graph_nodes_single.png" alt="Nodes on single-path mazes"><figcaption>Single-path: heuristic barely helps — curves stay close.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Multipath nodes</p><img src="/images/coursework/ai-search/graph_nodes_multi.png" alt="Nodes on multipath mazes"><figcaption>Multipath: A* gap opens as branching grows.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Single · scale 100</p><img src="/images/coursework/ai-search/graph_nodes_single_scale_27pct_100sizes_fast.png" alt="Single-path nodes across 100 sizes"><figcaption>Single-path scale sweep (fast impl).</figcaption></figure>
-  <figure class="media-card"><p class="cap">Multi · scale 100</p><img src="/images/coursework/ai-search/graph_nodes_multi_scale_27pct_100sizes_fast.png" alt="Multipath nodes across 100 sizes"><figcaption>Multipath scale sweep — A* advantage compounds.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Nodes · our method</p><a href="/images/coursework/ai-search/image2.png" class="glightbox" data-gallery="ai-our" data-title="Nodes explored vs size (our method, 27.2% loops, 5-run mean)."><img src="/images/coursework/ai-search/image2.png" alt="Nodes · our method" loading="lazy"></a><figcaption>Nodes explored vs size — our method (5-run mean). A* multi stays lowest.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Time · our method</p><a href="/images/coursework/ai-search/image3.png" class="glightbox" data-gallery="ai-our" data-title="Runtime vs size (our method, 27.2% loops, 5-run mean)."><img src="/images/coursework/ai-search/image3.png" alt="Time · our method" loading="lazy"></a><figcaption>Runtime vs size — our method. List queues make A* multi spike as mazes grow.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Nodes · combined</p><a href="/images/coursework/ai-search/graph_nodes_combined_ourmethod_27pct_10sizes.png" class="glightbox" data-gallery="ai-our" data-title="Nodes vs size without the 5-trial average (our method)."><img src="/images/coursework/ai-search/graph_nodes_combined_ourmethod_27pct_10sizes.png" alt="Nodes · combined" loading="lazy"></a><figcaption>Nodes vs size without the 5-trial average (our method).</figcaption></figure>
+  <figure class="media-card"><p class="cap">Time · combined</p><a href="/images/coursework/ai-search/graph_time_combined_ourmethod_27pct_10sizes.png" class="glightbox" data-gallery="ai-our" data-title="Time vs size without the 5-trial average (our method)."><img src="/images/coursework/ai-search/graph_time_combined_ourmethod_27pct_10sizes.png" alt="Time · combined" loading="lazy"></a><figcaption>Time vs size without the 5-trial average (our method).</figcaption></figure>
 </div>
 
-<h3>Scale results — runtime</h3>
+<h3>Importing collections — fast queues (<code>deque</code> / <code>heapq</code>)</h3>
+<p>Same algorithms and mazes, but BFS uses <code>collections.deque</code> and A* uses <code>heapq</code>. Node counts stay similar; <strong>time</strong> now shows A* multi clearly ahead once the queues are cheap.</p>
 <div class="media-grid">
-  <figure class="media-card"><p class="cap">Combined · time</p><img src="/images/coursework/ai-search/time-scale.png" alt="Runtime vs maze size"><figcaption>Combined timing (5 trials / size) — with deque/heapq, A* wins when the node gap is large enough.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Single-path time</p><img src="/images/coursework/ai-search/graph_time_single.png" alt="Runtime on single-path mazes"><figcaption>Single-path timing — BFS can still be competitive.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Multipath time</p><img src="/images/coursework/ai-search/graph_time_multi.png" alt="Runtime on multipath mazes"><figcaption>Multipath timing — A* pulls ahead.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Single · scale 100</p><img src="/images/coursework/ai-search/graph_time_single_scale_27pct_100sizes_fast.png" alt="Single-path time across 100 sizes"><figcaption>Single-path time sweep (fast impl).</figcaption></figure>
-  <figure class="media-card"><p class="cap">Multi · scale 100</p><img src="/images/coursework/ai-search/graph_time_multi_scale_27pct_100sizes_fast.png" alt="Multipath time across 100 sizes"><figcaption>Multipath time sweep.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Nodes · fast queues</p><a href="/images/coursework/ai-search/image1.png" class="glightbox" data-gallery="ai-fast" data-title="Nodes explored vs size (fast queues, 27.2% loops, 5-run mean)."><img src="/images/coursework/ai-search/image1.png" alt="Nodes · fast queues" loading="lazy"></a><figcaption>Nodes explored vs size — fast queues (5-run mean).</figcaption></figure>
+  <figure class="media-card"><p class="cap">Time · fast queues</p><a href="/images/coursework/ai-search/image4.png" class="glightbox" data-gallery="ai-fast" data-title="Runtime vs size (fast queues, 27.2% loops, 5-run mean)."><img src="/images/coursework/ai-search/image4.png" alt="Time · fast queues" loading="lazy"></a><figcaption>Runtime vs size — fast queues. A* multi stays under ~0.15&nbsp;s even at size 500.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Single-path nodes</p><a href="/images/coursework/ai-search/graph_nodes_single_scale_27pct_100sizes_fast.png" class="glightbox" data-gallery="ai-fast" data-title="Single-path node sweep across sizes (fast)."><img src="/images/coursework/ai-search/graph_nodes_single_scale_27pct_100sizes_fast.png" alt="Single-path nodes" loading="lazy"></a><figcaption>Single-path node sweep across sizes (fast).</figcaption></figure>
+  <figure class="media-card"><p class="cap">Multipath nodes</p><a href="/images/coursework/ai-search/graph_nodes_multi_scale_27pct_100sizes_fast.png" class="glightbox" data-gallery="ai-fast" data-title="Multipath node sweep — A* advantage compounds (fast)."><img src="/images/coursework/ai-search/graph_nodes_multi_scale_27pct_100sizes_fast.png" alt="Multipath nodes" loading="lazy"></a><figcaption>Multipath node sweep — A* advantage compounds (fast).</figcaption></figure>
+  <figure class="media-card"><p class="cap">Single-path time</p><a href="/images/coursework/ai-search/graph_time_single_scale_27pct_100sizes_fast.png" class="glightbox" data-gallery="ai-fast" data-title="Single-path time sweep (fast)."><img src="/images/coursework/ai-search/graph_time_single_scale_27pct_100sizes_fast.png" alt="Single-path time" loading="lazy"></a><figcaption>Single-path time sweep (fast).</figcaption></figure>
+  <figure class="media-card"><p class="cap">Multipath time</p><a href="/images/coursework/ai-search/graph_time_multi_scale_27pct_100sizes_fast.png" class="glightbox" data-gallery="ai-fast" data-title="Multipath time sweep (fast)."><img src="/images/coursework/ai-search/graph_time_multi_scale_27pct_100sizes_fast.png" alt="Multipath time" loading="lazy"></a><figcaption>Multipath time sweep (fast).</figcaption></figure>
+</div>
+
+<h3>Single-path vs multipath (detail)</h3>
+<div class="media-grid">
+  <figure class="media-card"><p class="cap">Single-path nodes</p><a href="/images/coursework/ai-search/graph_nodes_single.png" class="glightbox" data-gallery="ai-detail" data-title="Single-path: heuristic barely helps — curves stay close."><img src="/images/coursework/ai-search/graph_nodes_single.png" alt="Single-path nodes" loading="lazy"></a><figcaption>Single-path: heuristic barely helps — curves stay close.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Multipath nodes</p><a href="/images/coursework/ai-search/graph_nodes_multi.png" class="glightbox" data-gallery="ai-detail" data-title="Multipath: A* gap opens as branching grows."><img src="/images/coursework/ai-search/graph_nodes_multi.png" alt="Multipath nodes" loading="lazy"></a><figcaption>Multipath: A* gap opens as branching grows.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Single-path time</p><a href="/images/coursework/ai-search/graph_time_single.png" class="glightbox" data-gallery="ai-detail" data-title="Single-path timing — BFS can still be competitive."><img src="/images/coursework/ai-search/graph_time_single.png" alt="Single-path time" loading="lazy"></a><figcaption>Single-path timing — BFS can still be competitive.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Multipath time</p><a href="/images/coursework/ai-search/graph_time_multi.png" class="glightbox" data-gallery="ai-detail" data-title="Multipath timing — A* pulls ahead once queues are cheap."><img src="/images/coursework/ai-search/graph_time_multi.png" alt="Multipath time" loading="lazy"></a><figcaption>Multipath timing — A* pulls ahead once queues are cheap.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Fair comparison</p><a href="/images/coursework/ai-search/comparison_charts_fair.png" class="glightbox" data-gallery="ai-detail" data-title="Head-to-head nodes and time panels used in the write-up."><img src="/images/coursework/ai-search/comparison_charts_fair.png" alt="Fair comparison" loading="lazy"></a><figcaption>Head-to-head nodes and time panels used in the write-up.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Node &amp; time panels</p><a href="/images/coursework/ai-search/comparison_charts.png" class="glightbox" data-gallery="ai-detail" data-title="Extra node-expansion and runtime panels from the suite."><img src="/images/coursework/ai-search/comparison_charts.png" alt="Node &amp;amp; time panels" loading="lazy"></a><figcaption>Extra node-expansion and runtime panels from the suite.</figcaption></figure>
 </div>
 
 <h3>Takeaways</h3>
 <ul>
   <li>On single-path mazes, A* barely saves nodes — BFS can still be faster.</li>
-  <li>On multipath mazes, the heuristic cuts exploration hard; A* pulls ahead.</li>
-  <li>Implementation cost matters: <code>list.sort</code> / <code>pop(0)</code> vs <code>heapq</code> / <code>deque</code>.</li>
+  <li>On multipath mazes, the heuristic cuts exploration hard; A* expands far fewer nodes.</li>
+  <li>With our list-based queues, A* multi can look slow in wall-clock time despite fewer nodes; with <code>deque</code> / <code>heapq</code>, A* multi wins on time too.</li>
 </ul>
-<p>Also covered maze knowledge representation (grid, neighbours, agent state). Code: <a href="/coursework/ai-search/search.py"><code>search.py</code></a>, <a href="/coursework/ai-search/maze.py"><code>maze.py</code></a>.</p>
+<p>Code: <a href="/coursework/ai-search/search.py"><code>search.py</code></a>, <a href="/coursework/ai-search/maze.py"><code>maze.py</code></a>.</p>
 <ul class="tags"><li>BFS</li><li>A*</li><li>Heuristics</li><li>Python</li><li>Experiment design</li></ul>
+
 </div></section></main>
-  <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University coursework write-up — designs and results, not full reports.</p></div></div></footer>
+  <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University / team write-up — designs and results, not full reports or proprietary code.</p></div></div></footer>
   <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/vendor/glightbox/js/glightbox.min.js"></script>
   <script src="/assets/js/main.js"></script>
   <script src="/assets/js/site-popups.js"></script>
 </body>

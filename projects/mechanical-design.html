@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Mechanical Design Coursework | Sanchit Acharya</title>
-  <meta name="description" content="CAD parts, chassis, and swarm robot mechanical design.">
+  <meta name="description" content="CAD parts, swarm chassis, and MicroPython ranging.">
   <link href="/favicon.png" rel="icon">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -16,14 +16,26 @@
   <link href="/assets/css/skill-graph.css" rel="stylesheet">
   <link href="/assets/css/projects.css" rel="stylesheet">
   <link href="/assets/css/site-data.css" rel="stylesheet">
+
+  <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <style>
-    .cw .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
-    .cw .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
-    .cw .media-card .cap{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
-    .cw .media-card img{width:100%;display:block;background:#111}
-    .cw .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
-    .cw .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
-    .cw .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
+    .cw .media-grid,.project-page .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
+    .cw .media-card,.project-page .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
+    .cw .media-card .cap,.project-page .media-card .cap,.project-page .media-card .caption-top{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
+    .cw .media-card img,.project-page .media-card img,.project-page .media-card video{width:100%;display:block;background:#111}
+    .cw .media-card a.glightbox,.project-page .media-card a.glightbox{display:block;cursor:zoom-in}
+    .cw .media-card figcaption,.project-page .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
+    .cw .tags,.project-page .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+    .cw .tags li,.project-page .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
+    .pj-brief{display:grid;gap:1rem;margin:1.1rem 0 1.4rem}
+    .pj-brief article{background:color-mix(in srgb,var(--accent-color),transparent 95%);border:1px solid color-mix(in srgb,var(--accent-color),transparent 86%);border-radius:12px;padding:1rem 1.15rem}
+    .pj-brief h3{margin:0 0 .45rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--default-color),transparent 35%)}
+    .pj-brief p{margin:0;line-height:1.65}
+    .pj-brief p+p{margin-top:.55rem}
+    .project-page .badge{display:inline-block;padding:.2rem .65rem;border-radius:999px;font-size:.78rem;font-weight:700;margin-bottom:.55rem}
+    .project-page .badge--ok{background:rgba(25,135,84,.12);color:#198754}
+    .project-page .badge--warn{background:rgba(200,138,0,.14);color:#9a6b00}
+    .project-page .section{padding-top:20px}
   </style>
 </head>
 <body class="cw">
@@ -38,16 +50,21 @@
           <li><a href="/index.html#skills">Skills</a></li>
           <li><a href="/skills.html">Skill Graph</a></li>
           <li><a href="/index.html#projects">Projects</a></li>
+          
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
     </div>
   </header>
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
-<div class="section-title"><h2>Mechanical Design Coursework</h2>
-<p>Robot Design &amp; Build A + Swarm Project B — CAD parts, technical drawings, and a 4WD chassis sized for bridge / boulder / rock obstacles.</p></div>
-<p><strong>My role:</strong> CAD designer for wheels, motor mounts, and the swarm chassis plate. Focus was fit, clearance, and obstacle constraints — shown here as design evidence (basic → intermediate mechanical work), not a full report dump.</p>
 
+<div class="section-title"><h2>Mechanical Design Coursework</h2>
+<p>Robot Design &amp; Build A + Swarm Project B — drawings, a 4WD chassis, and MicroPython drive/ranging.</p></div>
+<div class="pj-brief">
+  <article><h3>What it is</h3><p>Two linked mechanical modules: dimensioned CAD drawings for wheels/mounts/brackets, plus a swarm 4WD chassis sized for bridge / boulder / rock obstacles with ultrasonic scanning and MicroPython firmware.</p></article>
+  <article><h3>Problem / task</h3><p>Produce manufacture-ready drawings and a chassis that clears the course constraints (weight centred for the suspension bridge, mounts for motors/servos/ultrasonic), then bring up basic drive and ranging on a Pico.</p></article>
+  <article><h3>What I did &amp; result</h3><p>Modelled and detailed the driven wheel, idler, motor mount, battery brackets, and DC gear motor sheet. Designed the 4WD plate and servo/ultrasonic mounts, printed parts, and wrote MicroPython motor + IR/ultrasonic loops. Result: a coherent CAD pack and a working chassis bring-up path for the swarm course.</p></article>
+</div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=3d5872303bde4595a6733517cab75513"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
 </div>
@@ -57,53 +74,50 @@
     <a class="rs-chip" href="/skills.html#skill=4e99122ad9024cddbd96b5b2c9c1d2b7"><span class="rs-dot rs-mech"></span>3D Printing</a>
     <a class="rs-chip" href="/skills.html#skill=898aa2e8e534481c976ccfcb793d22bd"><span class="rs-dot rs-mech"></span>Chassis design</a>
     <a class="rs-chip" href="/skills.html#skill=9b84df5a1cfb4c64befa2ccc6a844bcf"><span class="rs-dot rs-soft"></span>MicroPython</a>
-    <a class="rs-chip" href="/skills.html#skill=c8fd72420158470685703caca1ad3d8a"><span class="rs-dot rs-mech"></span>Shop & Prototyping</a>
+    <a class="rs-chip" href="/skills.html#skill=c8fd72420158470685703caca1ad3d8a"><span class="rs-dot rs-mech"></span>Shop &amp; Prototyping</a>
     <a class="rs-chip" href="/skills.html#skill=4966f0b7d2cedb40fe51734ab39f44b2"><span class="rs-dot rs-elec"></span>Ultrasonic</a>
     <a class="rs-chip" href="/skills.html#skill=1f4771c22690fa56d798965fe7d2b83f"><span class="rs-dot rs-elec"></span>Servos</a>
     <a class="rs-chip" href="/skills.html#skill=c009bb6d21904832b584147d97051255"><span class="rs-dot rs-mech"></span>Kinematics (basic)</a>
   </div></div>
-
 <h3>Robot Design &amp; Build — drawings</h3>
 <div class="media-grid">
-  <figure class="media-card"><p class="cap">Driven wheel</p><img src="/images/coursework/mechanical/wheel-drawing.png" alt="CAD drawing of back wheel"><figcaption>Back wheel — Ø50, D-shaft hub, patterned tread.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Motor mount</p><img src="/images/coursework/mechanical/motor-holder.png" alt="Motor holder drawing"><figcaption>Motor holder aligned to chassis edge holes.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Idler wheel</p><img src="/images/coursework/mechanical/front-wheels.png" alt="Front wheel drawing"><figcaption>Free-spinning front wheel on a screw pivot.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Battery brackets</p><img src="/images/coursework/mechanical/drawing-extra-1.png" alt="Battery holder brackets drawing"><figcaption>Battery holder brackets — orthographic views, hole table, and isometric.</figcaption></figure>
-  <figure class="media-card"><p class="cap">DC gear motor</p><img src="/images/coursework/mechanical/drawing-extra-2.png" alt="DC gear motor drawing"><figcaption>DC gear motor reference drawing with shaft and mounting dimensions.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Driven wheel</p><a href="/images/coursework/mechanical/wheel-drawing.png" class="glightbox" data-gallery="mech" data-title="Back wheel — Ø50, D-shaft hub, patterned tread."><img src="/images/coursework/mechanical/wheel-drawing.png" alt="Driven wheel" loading="lazy"></a><figcaption>Back wheel — Ø50, D-shaft hub, patterned tread.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Motor mount</p><a href="/images/coursework/mechanical/motor-holder.png" class="glightbox" data-gallery="mech" data-title="Motor holder aligned to chassis edge holes."><img src="/images/coursework/mechanical/motor-holder.png" alt="Motor mount" loading="lazy"></a><figcaption>Motor holder aligned to chassis edge holes.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Idler wheel</p><a href="/images/coursework/mechanical/front-wheels.png" class="glightbox" data-gallery="mech" data-title="Free-spinning front wheel on a screw pivot."><img src="/images/coursework/mechanical/front-wheels.png" alt="Idler wheel" loading="lazy"></a><figcaption>Free-spinning front wheel on a screw pivot.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Battery brackets</p><a href="/images/coursework/mechanical/drawing-extra-1.png" class="glightbox" data-gallery="mech" data-title="Battery holder brackets — views, hole table, isometric."><img src="/images/coursework/mechanical/drawing-extra-1.png" alt="Battery brackets" loading="lazy"></a><figcaption>Battery holder brackets — views, hole table, isometric.</figcaption></figure>
+  <figure class="media-card"><p class="cap">DC gear motor</p><a href="/images/coursework/mechanical/drawing-extra-2.png" class="glightbox" data-gallery="mech" data-title="DC gear motor reference drawing with shaft and mounts."><img src="/images/coursework/mechanical/drawing-extra-2.png" alt="DC gear motor" loading="lazy"></a><figcaption>DC gear motor reference drawing with shaft and mounts.</figcaption></figure>
 </div>
-
 <h3>Swarm robot — CAD</h3>
 <div class="media-grid">
-  <figure class="media-card"><p class="cap">4WD chassis</p><img src="/images/coursework/swarm/chassis-cad.png" alt="Four-motor chassis CAD"><figcaption>Four-motor chassis — weight centred to exit a suspension bridge without hanging.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Servo mount plate</p><img src="/images/coursework/swarm/servos-mount-cad.png" alt="Four blue servos on mounting plate"><figcaption>Quad servo layout on a custom plate.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Assembly CAD</p><img src="/images/coursework/swarm/cad-assembly.png" alt="Fuller CAD assembly"><figcaption>Broader assembly view from the swarm pack.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Chassis plate drawing</p><img src="/images/coursework/swarm/chassis-drawing.png" alt="Chassis hole table drawing"><figcaption>Orthographic plate with hole table for mounts and clearances.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Ultrasonic servo mount</p><img src="/images/coursework/swarm/printed-part-photo.png" alt="Ultrasonic on servo CAD"><figcaption>HC-SR04 on a micro-servo scanning mount — CAD close-up.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Pico W layout</p><img src="/images/coursework/swarm/build-photo-4.png" alt="Pico W CAD in chassis"><figcaption>Raspberry Pi Pico W on a breadboard inside the chassis envelope.</figcaption></figure>
+  <figure class="media-card"><p class="cap">4WD chassis</p><a href="/images/coursework/swarm/chassis-cad.png" class="glightbox" data-gallery="mech" data-title="Four-motor chassis — weight centred for the suspension bridge."><img src="/images/coursework/swarm/chassis-cad.png" alt="4WD chassis" loading="lazy"></a><figcaption>Four-motor chassis — weight centred for the suspension bridge.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Servo mount plate</p><a href="/images/coursework/swarm/servos-mount-cad.png" class="glightbox" data-gallery="mech" data-title="Quad servo layout on a custom plate."><img src="/images/coursework/swarm/servos-mount-cad.png" alt="Servo mount plate" loading="lazy"></a><figcaption>Quad servo layout on a custom plate.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Assembly CAD</p><a href="/images/coursework/swarm/cad-assembly.png" class="glightbox" data-gallery="mech" data-title="Broader assembly view from the swarm pack."><img src="/images/coursework/swarm/cad-assembly.png" alt="Assembly CAD" loading="lazy"></a><figcaption>Broader assembly view from the swarm pack.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Chassis plate drawing</p><a href="/images/coursework/swarm/chassis-drawing.png" class="glightbox" data-gallery="mech" data-title="Orthographic plate with hole table for mounts and clearances."><img src="/images/coursework/swarm/chassis-drawing.png" alt="Chassis plate drawing" loading="lazy"></a><figcaption>Orthographic plate with hole table for mounts and clearances.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Ultrasonic servo mount</p><a href="/images/coursework/swarm/printed-part-photo.png" class="glightbox" data-gallery="mech" data-title="HC-SR04 on a micro-servo scanning mount — CAD close-up."><img src="/images/coursework/swarm/printed-part-photo.png" alt="Ultrasonic servo mount" loading="lazy"></a><figcaption>HC-SR04 on a micro-servo scanning mount — CAD close-up.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Pico W layout</p><a href="/images/coursework/swarm/build-photo-4.png" class="glightbox" data-gallery="mech" data-title="Raspberry Pi Pico W on a breadboard inside the chassis envelope."><img src="/images/coursework/swarm/build-photo-4.png" alt="Pico W layout" loading="lazy"></a><figcaption>Raspberry Pi Pico W on a breadboard inside the chassis envelope.</figcaption></figure>
 </div>
-
 <h3>Swarm robot — prints &amp; build</h3>
 <div class="media-grid">
-  <figure class="media-card"><p class="cap">3D-printed mount</p><img src="/images/coursework/swarm/print-detail.png" alt="3D printed mount"><figcaption>Printed mount bridging an MDF gap.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Sensor strip</p><img src="/images/coursework/swarm/build-photo-1.png" alt="Sensor strip on chassis"><figcaption>Sensor strip fixed onto a curved chassis piece.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Pico on chassis</p><img src="/images/coursework/swarm/build-photo-2.png" alt="Four-wheel robot with Pico"><figcaption>4WD chassis with Raspberry Pi Pico on a mini breadboard.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Laser-cut frame</p><img src="/images/coursework/swarm/build-photo-3.png" alt="Laser-cut MDF frame"><figcaption>Laser-cut MDF structural panel with mounting clips.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Rope bridge obstacle</p><img src="/images/coursework/swarm/print-detail-2.png" alt="MDF rope bridge"><figcaption>Laser-cut MDF slat bridge used as a course obstacle.</figcaption></figure>
+  <figure class="media-card"><p class="cap">3D-printed mount</p><a href="/images/coursework/swarm/print-detail.png" class="glightbox" data-gallery="mech" data-title="Printed mount bridging an MDF gap."><img src="/images/coursework/swarm/print-detail.png" alt="3D-printed mount" loading="lazy"></a><figcaption>Printed mount bridging an MDF gap.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Sensor strip</p><a href="/images/coursework/swarm/build-photo-1.png" class="glightbox" data-gallery="mech" data-title="Sensor strip fixed onto a curved chassis piece."><img src="/images/coursework/swarm/build-photo-1.png" alt="Sensor strip" loading="lazy"></a><figcaption>Sensor strip fixed onto a curved chassis piece.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Pico on chassis</p><a href="/images/coursework/swarm/build-photo-2.png" class="glightbox" data-gallery="mech" data-title="4WD chassis with Raspberry Pi Pico on a mini breadboard."><img src="/images/coursework/swarm/build-photo-2.png" alt="Pico on chassis" loading="lazy"></a><figcaption>4WD chassis with Raspberry Pi Pico on a mini breadboard.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Laser-cut frame</p><a href="/images/coursework/swarm/build-photo-3.png" class="glightbox" data-gallery="mech" data-title="Laser-cut MDF structural panel with mounting clips."><img src="/images/coursework/swarm/build-photo-3.png" alt="Laser-cut frame" loading="lazy"></a><figcaption>Laser-cut MDF structural panel with mounting clips.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Rope bridge obstacle</p><a href="/images/coursework/swarm/print-detail-2.png" class="glightbox" data-gallery="mech" data-title="Laser-cut MDF slat bridge used as a course obstacle."><img src="/images/coursework/swarm/print-detail-2.png" alt="Rope bridge obstacle" loading="lazy"></a><figcaption>Laser-cut MDF slat bridge used as a course obstacle.</figcaption></figure>
 </div>
-
 <h3>Firmware &amp; ranging (MicroPython)</h3>
 <div class="media-grid">
-  <figure class="media-card"><p class="cap">Motor drive</p><img src="/images/coursework/mechanical/drawing-extra-3.png" alt="MicroPython motor drive functions"><figcaption>PWM + direction helpers for dual motors (<code>set_motor</code> / <code>drive</code> / <code>halt</code>).</figcaption></figure>
-  <figure class="media-card"><p class="cap">IR state machine</p><img src="/images/coursework/mechanical/drawing-extra-5.png" alt="MicroPython IR obstacle state machine"><figcaption>Forward / reverse / turn states driven by four IR sensors.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Ultrasonic + servo</p><img src="/images/coursework/swarm/cad-extra-2.png" alt="MicroPython ultrasonic and servo scan"><figcaption>HC-SR04 ranging with PWM servo scan positions.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Distance consistency</p><img src="/images/coursework/mechanical/drawing-extra-4.png" alt="Ultrasonic distance consistency plot"><figcaption>20-run ultrasonic consistency check — readings clustered around 1.5&nbsp;cm from the edge.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Drive + range loop</p><img src="/images/coursework/swarm/assembly.png" alt="MicroPython drive and ultrasonic loop"><figcaption>Combined drive loop with ultrasonic distance logic.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Motor drive</p><a href="/images/coursework/mechanical/drawing-extra-3.png" class="glightbox" data-gallery="mech" data-title="PWM + direction helpers for dual motors."><img src="/images/coursework/mechanical/drawing-extra-3.png" alt="Motor drive" loading="lazy"></a><figcaption>PWM + direction helpers for dual motors.</figcaption></figure>
+  <figure class="media-card"><p class="cap">IR state machine</p><a href="/images/coursework/mechanical/drawing-extra-5.png" class="glightbox" data-gallery="mech" data-title="Forward / reverse / turn states driven by four IR sensors."><img src="/images/coursework/mechanical/drawing-extra-5.png" alt="IR state machine" loading="lazy"></a><figcaption>Forward / reverse / turn states driven by four IR sensors.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Ultrasonic + servo</p><a href="/images/coursework/swarm/cad-extra-2.png" class="glightbox" data-gallery="mech" data-title="HC-SR04 ranging with PWM servo scan positions."><img src="/images/coursework/swarm/cad-extra-2.png" alt="Ultrasonic + servo" loading="lazy"></a><figcaption>HC-SR04 ranging with PWM servo scan positions.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Distance consistency</p><a href="/images/coursework/mechanical/drawing-extra-4.png" class="glightbox" data-gallery="mech" data-title="20-run ultrasonic consistency check around 1.5 cm."><img src="/images/coursework/mechanical/drawing-extra-4.png" alt="Distance consistency" loading="lazy"></a><figcaption>20-run ultrasonic consistency check around 1.5 cm.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Drive + range loop</p><a href="/images/coursework/swarm/assembly.png" class="glightbox" data-gallery="mech" data-title="Combined drive loop with ultrasonic distance logic."><img src="/images/coursework/swarm/assembly.png" alt="Drive + range loop" loading="lazy"></a><figcaption>Combined drive loop with ultrasonic distance logic.</figcaption></figure>
 </div>
-
 <ul class="tags"><li>Fusion 360</li><li>Technical drawings</li><li>3D printing</li><li>MicroPython</li><li>Chassis design</li></ul>
+
 </div></section></main>
-  <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University coursework write-up — designs and results, not full reports.</p></div></div></footer>
+  <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University / team write-up — designs and results, not full reports or proprietary code.</p></div></div></footer>
   <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/vendor/glightbox/js/glightbox.min.js"></script>
   <script src="/assets/js/main.js"></script>
   <script src="/assets/js/site-popups.js"></script>
 </body>

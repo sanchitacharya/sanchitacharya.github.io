@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Formula Student Autonomous 2026 | Sanchit Acharya</title>
-  <meta name="description" content="UHRA Formula Student Autonomous 2026 — acceleration, skidpad, lessons for 2027.">
+  <meta name="description" content="UHRA acceleration point and skidpad rush build.">
   <link href="/favicon.png" rel="icon">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -16,18 +16,26 @@
   <link href="/assets/css/skill-graph.css" rel="stylesheet">
   <link href="/assets/css/projects.css" rel="stylesheet">
   <link href="/assets/css/site-data.css" rel="stylesheet">
+
+  <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <style>
-    .project-page .section { padding-top: 20px; }
-    .project-page .media-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin:1rem 0; }
-    .project-page .media-card { background:var(--surface-color); border:1px solid color-mix(in srgb, var(--default-color), transparent 90%); border-radius:12px; overflow:hidden; }
-    .project-page .media-card .caption-top { margin:0; padding:.75rem 1rem 0; font-size:.78rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--accent-color); }
-    .project-page .media-card video, .project-page .media-card img { width:100%; display:block; background:#111; }
-    .project-page .media-card figcaption { padding:.75rem 1rem 1rem; color:color-mix(in srgb, var(--default-color), transparent 30%); font-size:.9rem; }
-    .project-page .badge { display:inline-block; padding:.2rem .65rem; border-radius:999px; font-size:.78rem; font-weight:700; margin-bottom:.55rem; }
-    .project-page .badge--ok { background:rgba(25,135,84,.12); color:#198754; }
-    .project-page .badge--warn { background:rgba(200,138,0,.14); color:#9a6b00; }
-    .project-page .tags { list-style:none; margin:1rem 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.45rem; }
-    .project-page .tags li { background:color-mix(in srgb, var(--accent-color), transparent 90%); color:var(--heading-color); padding:.35rem .7rem; border-radius:999px; font-size:.85rem; font-weight:600; }
+    .cw .media-grid,.project-page .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
+    .cw .media-card,.project-page .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
+    .cw .media-card .cap,.project-page .media-card .cap,.project-page .media-card .caption-top{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
+    .cw .media-card img,.project-page .media-card img,.project-page .media-card video{width:100%;display:block;background:#111}
+    .cw .media-card a.glightbox,.project-page .media-card a.glightbox{display:block;cursor:zoom-in}
+    .cw .media-card figcaption,.project-page .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
+    .cw .tags,.project-page .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+    .cw .tags li,.project-page .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
+    .pj-brief{display:grid;gap:1rem;margin:1.1rem 0 1.4rem}
+    .pj-brief article{background:color-mix(in srgb,var(--accent-color),transparent 95%);border:1px solid color-mix(in srgb,var(--accent-color),transparent 86%);border-radius:12px;padding:1rem 1.15rem}
+    .pj-brief h3{margin:0 0 .45rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--default-color),transparent 35%)}
+    .pj-brief p{margin:0;line-height:1.65}
+    .pj-brief p+p{margin-top:.55rem}
+    .project-page .badge{display:inline-block;padding:.2rem .65rem;border-radius:999px;font-size:.78rem;font-weight:700;margin-bottom:.55rem}
+    .project-page .badge--ok{background:rgba(25,135,84,.12);color:#198754}
+    .project-page .badge--warn{background:rgba(200,138,0,.14);color:#9a6b00}
+    .project-page .section{padding-top:20px}
   </style>
 </head>
 <body class="project-page">
@@ -39,7 +47,6 @@
         <a href="/index.html" class="logo d-flex align-items-center justify-content-center"><h1 class="sitename">Sanchit Acharya</h1></a>
         <ul>
           <li><a href="/index.html#about">About</a></li>
-          <li><a href="/index.html#resume">Resume</a></li>
           <li><a href="/index.html#skills">Skills</a></li>
           <li><a href="/skills.html">Skill Graph</a></li>
           <li><a href="/index.html#projects">Projects</a></li>
@@ -49,20 +56,22 @@
       </nav>
     </div>
   </header>
-  <main class="main">
-    <section class="section">
-      <div class="container" data-aos="fade-up">
-        
-  <div class="section-title"><h2>Formula Student Autonomous 2026</h2>
-  <p>UH Racing Autonomous competition year — get a ROS&nbsp;2 stack on a real Formula Student car that can finish acceleration and attempt skidpad.</p></div>
-  <p><strong>My role:</strong> planning &amp; control engineer on the software team. Owned acceleration corridor behaviour (sim → track), helped integrate the Docker/ROS&nbsp;2 bring-up, and drove the skidpad rush-build that made the sensing gap impossible to ignore.</p>
-  <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
+  <main class="main"><section class="section"><div class="container" data-aos="fade-up">
+
+<div class="section-title"><h2>Formula Student Autonomous 2026</h2>
+<p>UH Racing Autonomous — get a ROS&nbsp;2 stack on a real FS car through acceleration and a skidpad attempt.</p></div>
+<div class="pj-brief">
+  <article><h3>What it is</h3><p>Competition-year autonomy software for UHRA’s Formula Student car: ROS 2 planning/control for acceleration, plus a short skidpad attempt, iterated in Gazebo/CarMaker and on asphalt.</p></article>
+  <article><h3>Problem / task</h3><p>Finish the acceleration event inside the cone corridor with a clean stop, then attempt skidpad without a finished perception stack — and learn what that gap costs on the day.</p></article>
+  <article><h3>What I did &amp; result</h3><p>Owned acceleration corridor behaviour (sim → track), helped Docker/ROS 2 bring-up, and led the ~6&nbsp;h skidpad rush build. <strong>Result:</strong> UHRA’s first acceleration point; skidpad worked in Gazebo but diverged on the real cone layout — that failure wrote the brief for 2027 perception.</p></article>
+</div>
+<div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=e072732fc1f84a259de763023a14700c"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
 </div>
 <div class="pj-skills" style="margin-bottom:1.25rem"><p class="pj-skills-t">Skills used</p><div class="rs-skills">
     <a class="rs-chip" href="/skills.html#skill=11cb33e234844f49b4575cfe78c3cda6"><span class="rs-dot rs-soft"></span>Acceleration control</a>
     <a class="rs-chip" href="/skills.html#skill=8d7ba6d101214cfab5c537528cbd3dc6"><span class="rs-dot rs-soft"></span>Skidpad mission logic</a>
-    <a class="rs-chip" href="/skills.html#skill=91d7c03f7eaa4e20954488eee6560c63"><span class="rs-dot rs-soft"></span>Planning & Control</a>
+    <a class="rs-chip" href="/skills.html#skill=91d7c03f7eaa4e20954488eee6560c63"><span class="rs-dot rs-soft"></span>Planning &amp; Control</a>
     <a class="rs-chip" href="/skills.html#skill=960767928632471fae75774f12efd0d6"><span class="rs-dot rs-soft"></span>Ackermann interface</a>
     <a class="rs-chip" href="/skills.html#skill=94ee9aa873404b78b35d4a8b4cdf41a4"><span class="rs-dot rs-soft"></span>Gazebo / EUFS</a>
     <a class="rs-chip" href="/skills.html#skill=dd4bb5f49d294368bb0803727130a005"><span class="rs-dot rs-soft"></span>ROS 2</a>
@@ -71,36 +80,32 @@
     <a class="rs-chip" href="/skills.html#skill=a0cc7832bee145008eb068d9b4f84bf1"><span class="rs-dot rs-soft"></span>Python</a>
     <a class="rs-chip" href="/skills.html#skill=3703e9ecf834418da2879264724af6c4"><span class="rs-dot rs-soft"></span>Linux</a>
     <a class="rs-chip" href="/skills.html#skill=4c4171a4525b435781f1ce18beaff752"><span class="rs-dot rs-soft"></span>Git</a>
-    <a class="rs-chip" href="/skills.html#skill=6c2b59be3d2e42329f4aeb7c6370e5e7"><span class="rs-dot rs-sys"></span>Integration & Bring-up</a>
+    <a class="rs-chip" href="/skills.html#skill=6c2b59be3d2e42329f4aeb7c6370e5e7"><span class="rs-dot rs-sys"></span>Integration &amp; Bring-up</a>
     <a class="rs-chip" href="/skills.html#skill=83546b09289e427485a72a3c5d79a43b"><span class="rs-dot rs-soft"></span>Simulation</a>
     <a class="rs-chip" href="/skills.html#skill=7d3b224449b44ff0aada549c45cb1b63"><span class="rs-dot rs-soft"></span>RViz</a>
     <a class="rs-chip" href="/skills.html#skill=5fc365ccec5c47e4b0f83298de4c6f5e"><span class="rs-dot rs-soft"></span>CarMaker / IPG</a>
     <a class="rs-chip" href="/skills.html#skill=a70daceda1d1f4ddd62d76e2081daffc"><span class="rs-dot rs-soft"></span>FS mission logic</a>
   </div></div>
 <span class="badge badge--ok">UHRA · first acceleration point</span>
-  <h3>Acceleration planning &amp; control</h3>
-  <p>Goal: stay inside the cone corridor, correct gently when the car drifts, and stop cleanly at the end. After real-car runs we softened steering gains in sim so the model matched what we felt on track. UHRA scored its first acceleration point — completed, if not quick.</p>
-  <div class="media-grid">
-    <figure class="media-card"><p class="caption-top">Simulation</p><video controls playsinline preload="metadata"><source src="/videos/acceleration-sim.mp4" type="video/mp4"></video><figcaption>Updated after real-car lessons.</figcaption></figure>
-    <figure class="media-card"><p class="caption-top">Real car</p><video controls playsinline preload="metadata"><source src="/videos/acceleration-real.mp4" type="video/mp4"></video><figcaption>First UHRA acceleration point.</figcaption></figure>
-  </div>
-  <span class="badge badge--warn">Built in ~6 hours</span>
-  <h3>Skidpad attempt</h3>
-  <p>Figure-eight rush build (~6&nbsp;hours) without LiDAR or full localization — pure planning assumptions on a guessed layout. The concept worked in Gazebo; on the day the real cone layout diverged and the track was not completed. That failure wrote the brief for 2027.</p>
-  <div class="media-grid">
-    <figure class="media-card"><p class="caption-top">Skidpad sim</p><video controls playsinline preload="metadata"><source src="/videos/skidpad-sim.mp4" type="video/mp4"></video><figcaption>Six-hour skidpad attempt in simulation.</figcaption></figure>
-  </div>
-  <h3>Aftermath</h3>
-  <p>That gap is the brief for <a href="/projects/fs-ai-2027.html">Formula Student Autonomous 2027</a>: LiDAR centres, shared <code>base_footprint</code>, new fusion, then localization.</p>
-  <ul class="tags"><li>ROS 2 Humble</li><li>Planning &amp; control</li><li>Ackermann</li><li>Gazebo</li><li>Docker</li></ul>
-  
-      </div>
-    </section>
-  </main>
-  <footer id="footer" class="footer dark-background">
-    <div class="container"><div class="copyright text-center"><p>Portfolio write-up only — no proprietary team code.</p></div></div>
-  </footer>
+<h3>Acceleration planning &amp; control</h3>
+<p>Stay inside the cone corridor, correct gently when the car drifts, stop cleanly at the end. After real-car runs we softened steering gains in sim so the model matched the track.</p>
+<div class="media-grid">
+  <figure class="media-card"><p class="cap">Simulation</p><video controls playsinline preload="metadata"><source src="/videos/acceleration-sim.mp4" type="video/mp4"></video><figcaption>Updated after real-car lessons.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Real car</p><video controls playsinline preload="metadata"><source src="/videos/acceleration-real.mp4" type="video/mp4"></video><figcaption>First UHRA acceleration point.</figcaption></figure>
+</div>
+<span class="badge badge--warn">Built in ~6 hours</span>
+<h3>Skidpad attempt</h3>
+<p>Figure-eight rush build without LiDAR or full localization — planning assumptions on a guessed layout. Concept worked in Gazebo; on the day the real cone layout diverged.</p>
+<div class="media-grid">
+  <figure class="media-card"><p class="cap">Skidpad sim</p><video controls playsinline preload="metadata"><source src="/videos/skidpad-sim.mp4" type="video/mp4"></video><figcaption>Six-hour skidpad attempt in simulation.</figcaption></figure>
+</div>
+<p>That gap is the brief for <a href="/projects/fs-ai-2027.html">Formula Student Autonomous 2027</a>.</p>
+<ul class="tags"><li>ROS 2</li><li>Planning &amp; control</li><li>Ackermann</li><li>Gazebo</li><li>Docker</li></ul>
+
+</div></section></main>
+  <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University / team write-up — designs and results, not full reports or proprietary code.</p></div></div></footer>
   <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/vendor/glightbox/js/glightbox.min.js"></script>
   <script src="/assets/js/main.js"></script>
   <script src="/assets/js/site-popups.js"></script>
 </body>

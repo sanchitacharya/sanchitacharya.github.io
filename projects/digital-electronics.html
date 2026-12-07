@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Digital Electronics | Sanchit Acharya</title>
-  <meta name="description" content="Embedded labs from Arduino basics to STM32 sensor schematic.">
+  <meta name="description" content="Arduino labs through STM32 + I²C sensor schematic.">
   <link href="/favicon.png" rel="icon">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -16,16 +16,26 @@
   <link href="/assets/css/skill-graph.css" rel="stylesheet">
   <link href="/assets/css/projects.css" rel="stylesheet">
   <link href="/assets/css/site-data.css" rel="stylesheet">
+
+  <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <style>
-    .cw .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
-    .cw .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
-    .cw .media-card .cap{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
-    .cw .media-card img{width:100%;display:block;background:#111}
-    .cw .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
-    .cw .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
-    .cw .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
-    .cw .lab-list{columns:2;gap:2rem}
-    @media (max-width:700px){.cw .lab-list{columns:1}}
+    .cw .media-grid,.project-page .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
+    .cw .media-card,.project-page .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
+    .cw .media-card .cap,.project-page .media-card .cap,.project-page .media-card .caption-top{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
+    .cw .media-card img,.project-page .media-card img,.project-page .media-card video{width:100%;display:block;background:#111}
+    .cw .media-card a.glightbox,.project-page .media-card a.glightbox{display:block;cursor:zoom-in}
+    .cw .media-card figcaption,.project-page .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
+    .cw .tags,.project-page .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+    .cw .tags li,.project-page .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
+    .pj-brief{display:grid;gap:1rem;margin:1.1rem 0 1.4rem}
+    .pj-brief article{background:color-mix(in srgb,var(--accent-color),transparent 95%);border:1px solid color-mix(in srgb,var(--accent-color),transparent 86%);border-radius:12px;padding:1rem 1.15rem}
+    .pj-brief h3{margin:0 0 .45rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--default-color),transparent 35%)}
+    .pj-brief p{margin:0;line-height:1.65}
+    .pj-brief p+p{margin-top:.55rem}
+    .project-page .badge{display:inline-block;padding:.2rem .65rem;border-radius:999px;font-size:.78rem;font-weight:700;margin-bottom:.55rem}
+    .project-page .badge--ok{background:rgba(25,135,84,.12);color:#198754}
+    .project-page .badge--warn{background:rgba(200,138,0,.14);color:#9a6b00}
+    .project-page .section{padding-top:20px}
   </style>
 </head>
 <body class="cw">
@@ -40,16 +50,21 @@
           <li><a href="/index.html#skills">Skills</a></li>
           <li><a href="/skills.html">Skill Graph</a></li>
           <li><a href="/index.html#projects">Projects</a></li>
+          
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
     </div>
   </header>
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
-<div class="section-title"><h2>Digital Electronics</h2>
-<p>Lab series from simple Arduino circuits up to an STM32-centred schematic with wireless and I²C sensors.</p></div>
-<p><strong>My role:</strong> complete the module labs and produce the system schematic as the main deliverable — STM32F411 with XBee (UART) plus pressure, temperature, and light sensors on I²C. Starter Arduino modules are listed briefly; bench photos below are the results evidence.</p>
 
+<div class="section-title"><h2>Digital Electronics</h2>
+<p>From breadboard logic gates and Arduino labs up to an STM32-centred system schematic.</p></div>
+<div class="pj-brief">
+  <article><h3>What it is</h3><p>University digital electronics module: discrete 74-series logic on a breadboard, Arduino sensor/LED labs, and a final STM32F411 system schematic with wireless and I²C sensors.</p></article>
+  <article><h3>Problem / task</h3><p>Prove basic digital I/O and gate behaviour on the bench, then deliver a coherent MCU schematic — STM32 with UART XBee plus pressure, temperature, and light sensors on a shared I²C bus.</p></article>
+  <article><h3>What I did &amp; result</h3><p>Completed the gate and Arduino labs (NOT/AND/NAND/NOR/XOR, traffic-light timing, ultrasonic → LED). Produced the STM32F411RET6 schematic with XBee (UART) and I²C sensors as the main deliverable.</p></article>
+</div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=ef45fd408df14e799add86089015062d"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
 </div>
@@ -67,36 +82,28 @@
     <a class="rs-chip" href="/skills.html#skill=3ed8a75be3934ac8a3429dc3687ca051"><span class="rs-dot rs-elec"></span>Proximity sensing</a>
     <a class="rs-chip" href="/skills.html#skill=efcf84608b8e896feaf53af4c0b939d3"><span class="rs-dot rs-soft"></span>C</a>
   </div></div>
-
 <h3>Headline — STM32 system schematic</h3>
 <div class="media-grid">
-  <figure class="media-card"><p class="cap">STM32 system schematic</p><img src="/images/coursework/digital-electronics/stm32-schematic.png" alt="STM32F411 schematic with XBee and sensors"><figcaption>STM32F411RET6 with XBee (UART) plus pressure, temperature, and light sensors on I²C.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Traffic-light bench</p><img src="/images/coursework/digital-electronics/lab-traffic-leds.png" alt="Arduino with three LEDs on breadboard"><figcaption>Arduino + 3× LED traffic-light build on the bench.</figcaption></figure>
+  <figure class="media-card"><p class="cap">STM32 system schematic</p><a href="/images/coursework/digital-electronics/stm32-schematic.png" class="glightbox" data-gallery="de" data-title="STM32F411RET6 with XBee (UART) plus pressure, temperature, and light sensors on I²C."><img src="/images/coursework/digital-electronics/stm32-schematic.png" alt="STM32 system schematic" loading="lazy"></a><figcaption>STM32F411RET6 with XBee (UART) plus pressure, temperature, and light sensors on I²C.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Traffic-light bench</p><a href="/images/coursework/digital-electronics/lab-traffic-leds.png" class="glightbox" data-gallery="de" data-title="Arduino + 3× LED traffic-light build on the bench."><img src="/images/coursework/digital-electronics/lab-traffic-leds.png" alt="Traffic-light bench" loading="lazy"></a><figcaption>Arduino + 3× LED traffic-light build on the bench.</figcaption></figure>
 </div>
-
 <h3>Lab bench results</h3>
 <div class="media-grid">
-  <figure class="media-card"><p class="cap">74HC04 inverter</p><img src="/images/coursework/digital-electronics/lab-photo-01.png" alt="74HC04 inverter on breadboard"><figcaption>SN74HC04N hex inverter — switch input, LED output.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Arduino + ultrasonic</p><img src="/images/coursework/digital-electronics/lab-photo-02.png" alt="Arduino with HC-SR04 and LED"><figcaption>Arduino Uno with HC-SR04 ultrasonic sensor and a distance-triggered LED.</figcaption></figure>
-  <figure class="media-card"><p class="cap">74HC08 AND</p><img src="/images/coursework/digital-electronics/lab-photo-04.png" alt="74HC08 AND gate breadboard"><figcaption>Quad AND gate with dual tactile buttons and red LED output.</figcaption></figure>
-  <figure class="media-card"><p class="cap">74HC86 XOR</p><img src="/images/coursework/digital-electronics/lab-photo-05.png" alt="SN74HC86N XOR gate"><figcaption>SN74HC86N quad XOR — two pushbuttons into a lit LED.</figcaption></figure>
-  <figure class="media-card"><p class="cap">74HC00 NAND</p><img src="/images/coursework/digital-electronics/lab-photo-09.png" alt="74HC00 NAND gate"><figcaption>NAND-gate breadboard with 7805 regulator and illuminated LED.</figcaption></figure>
-  <figure class="media-card"><p class="cap">74HC02 NOR</p><img src="/images/coursework/digital-electronics/lab-photo-10.png" alt="74HC02 NOR gate"><figcaption>SN74HC02N NOR gate under live LED test.</figcaption></figure>
-  <figure class="media-card"><p class="cap">74LS04 inverter</p><img src="/images/coursework/digital-electronics/lab-photo-13.png" alt="74LS04 hex inverter"><figcaption>SN74LS04N hex inverter with switch input and lit LED.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Logic chip pinout</p><img src="/images/coursework/digital-electronics/logic-chip-config.png" alt="Logic chip orientation notes"><figcaption>Pin orientation notes for GND / Vcc on the 74-series packages.</figcaption></figure>
+  <figure class="media-card"><p class="cap">74HC04 inverter</p><a href="/images/coursework/digital-electronics/lab-photo-01.png" class="glightbox" data-gallery="de" data-title="SN74HC04N hex inverter — switch input, LED output."><img src="/images/coursework/digital-electronics/lab-photo-01.png" alt="74HC04 inverter" loading="lazy"></a><figcaption>SN74HC04N hex inverter — switch input, LED output.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Arduino + ultrasonic</p><a href="/images/coursework/digital-electronics/lab-photo-02.png" class="glightbox" data-gallery="de" data-title="Arduino Uno with HC-SR04 and a distance-triggered LED."><img src="/images/coursework/digital-electronics/lab-photo-02.png" alt="Arduino + ultrasonic" loading="lazy"></a><figcaption>Arduino Uno with HC-SR04 and a distance-triggered LED.</figcaption></figure>
+  <figure class="media-card"><p class="cap">74HC08 AND</p><a href="/images/coursework/digital-electronics/lab-photo-04.png" class="glightbox" data-gallery="de" data-title="Quad AND gate with dual tactile buttons and red LED."><img src="/images/coursework/digital-electronics/lab-photo-04.png" alt="74HC08 AND" loading="lazy"></a><figcaption>Quad AND gate with dual tactile buttons and red LED.</figcaption></figure>
+  <figure class="media-card"><p class="cap">74HC86 XOR</p><a href="/images/coursework/digital-electronics/lab-photo-05.png" class="glightbox" data-gallery="de" data-title="SN74HC86N quad XOR — two pushbuttons into a lit LED."><img src="/images/coursework/digital-electronics/lab-photo-05.png" alt="74HC86 XOR" loading="lazy"></a><figcaption>SN74HC86N quad XOR — two pushbuttons into a lit LED.</figcaption></figure>
+  <figure class="media-card"><p class="cap">74HC00 NAND</p><a href="/images/coursework/digital-electronics/lab-photo-09.png" class="glightbox" data-gallery="de" data-title="NAND-gate breadboard with 7805 regulator and illuminated LED."><img src="/images/coursework/digital-electronics/lab-photo-09.png" alt="74HC00 NAND" loading="lazy"></a><figcaption>NAND-gate breadboard with 7805 regulator and illuminated LED.</figcaption></figure>
+  <figure class="media-card"><p class="cap">74HC02 NOR</p><a href="/images/coursework/digital-electronics/lab-photo-10.png" class="glightbox" data-gallery="de" data-title="SN74HC02N NOR gate under live LED test."><img src="/images/coursework/digital-electronics/lab-photo-10.png" alt="74HC02 NOR" loading="lazy"></a><figcaption>SN74HC02N NOR gate under live LED test.</figcaption></figure>
+  <figure class="media-card"><p class="cap">74LS04 inverter</p><a href="/images/coursework/digital-electronics/lab-photo-13.png" class="glightbox" data-gallery="de" data-title="SN74LS04N hex inverter with switch input and lit LED."><img src="/images/coursework/digital-electronics/lab-photo-13.png" alt="74LS04 inverter" loading="lazy"></a><figcaption>SN74LS04N hex inverter with switch input and lit LED.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Logic chip pinout</p><a href="/images/coursework/digital-electronics/logic-chip-config.png" class="glightbox" data-gallery="de" data-title="Pin orientation notes for GND / Vcc on the 74-series packages."><img src="/images/coursework/digital-electronics/logic-chip-config.png" alt="Logic chip pinout" loading="lazy"></a><figcaption>Pin orientation notes for GND / Vcc on the 74-series packages.</figcaption></figure>
 </div>
-
-<h3>Also covered (starter labs — brief)</h3>
-<ul class="lab-list">
-  <li>LED traffic-light timing on Arduino</li>
-  <li>Ultrasonic distance → LED blink rate</li>
-  <li>Basic logic gates (NOT / AND / NAND / NOR / XOR)</li>
-  <li>Digital I/O, delays, and current-limiting resistors</li>
-</ul>
 <ul class="tags"><li>Arduino</li><li>STM32</li><li>I²C / UART</li><li>Schematic capture</li><li>74-series logic</li></ul>
+
 </div></section></main>
-  <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University coursework write-up — designs and results, not full reports.</p></div></div></footer>
+  <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University / team write-up — designs and results, not full reports or proprietary code.</p></div></div></footer>
   <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/vendor/glightbox/js/glightbox.min.js"></script>
   <script src="/assets/js/main.js"></script>
   <script src="/assets/js/site-popups.js"></script>
 </body>

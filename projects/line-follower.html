@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>PID Line Follower | Sanchit Acharya</title>
-  <meta name="description" content="Thymio PID line follower with obstacle stop and recovery.">
+  <meta name="description" content="Thymio PD line follower with obstacle stop and recovery.">
   <link href="/favicon.png" rel="icon">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -16,14 +16,26 @@
   <link href="/assets/css/skill-graph.css" rel="stylesheet">
   <link href="/assets/css/projects.css" rel="stylesheet">
   <link href="/assets/css/site-data.css" rel="stylesheet">
+
+  <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <style>
-    .cw .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
-    .cw .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
-    .cw .media-card .cap{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
-    .cw .media-card img{width:100%;display:block;background:#111}
-    .cw .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
-    .cw .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
-    .cw .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
+    .cw .media-grid,.project-page .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
+    .cw .media-card,.project-page .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
+    .cw .media-card .cap,.project-page .media-card .cap,.project-page .media-card .caption-top{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
+    .cw .media-card img,.project-page .media-card img,.project-page .media-card video{width:100%;display:block;background:#111}
+    .cw .media-card a.glightbox,.project-page .media-card a.glightbox{display:block;cursor:zoom-in}
+    .cw .media-card figcaption,.project-page .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
+    .cw .tags,.project-page .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+    .cw .tags li,.project-page .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
+    .pj-brief{display:grid;gap:1rem;margin:1.1rem 0 1.4rem}
+    .pj-brief article{background:color-mix(in srgb,var(--accent-color),transparent 95%);border:1px solid color-mix(in srgb,var(--accent-color),transparent 86%);border-radius:12px;padding:1rem 1.15rem}
+    .pj-brief h3{margin:0 0 .45rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--default-color),transparent 35%)}
+    .pj-brief p{margin:0;line-height:1.65}
+    .pj-brief p+p{margin-top:.55rem}
+    .project-page .badge{display:inline-block;padding:.2rem .65rem;border-radius:999px;font-size:.78rem;font-weight:700;margin-bottom:.55rem}
+    .project-page .badge--ok{background:rgba(25,135,84,.12);color:#198754}
+    .project-page .badge--warn{background:rgba(200,138,0,.14);color:#9a6b00}
+    .project-page .section{padding-top:20px}
   </style>
 </head>
 <body class="cw">
@@ -38,20 +50,25 @@
           <li><a href="/index.html#skills">Skills</a></li>
           <li><a href="/skills.html">Skill Graph</a></li>
           <li><a href="/index.html#projects">Projects</a></li>
+          
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
     </div>
   </header>
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
-<div class="section-title"><h2>PID Line Follower</h2>
-<p>Introduction to Robotics coursework on a Thymio&nbsp;II — follow a black line smoothly, stop for obstacles, and recover when the track disappears.</p></div>
-<p><strong>My role:</strong> solo build end-to-end. Designed the event loop (buttons → sensors → PID / stop / spin), implemented PD steering in Aseba (Ki left at 0 — no floats and integral wind-up made turns laggy), and tuned gains across 15+ hardware runs.</p>
 
+<div class="section-title"><h2>PID Line Follower</h2>
+<p>Introduction to Robotics on a Thymio&nbsp;II — smooth line following with obstacle stop and line recovery.</p></div>
+<div class="pj-brief">
+  <article><h3>What it is</h3><p>A Thymio II robot programmed in Aseba to follow a black line, stop for front obstacles, and spin to reacquire the track when both ground sensors see white.</p></article>
+  <article><h3>Problem / task</h3><p>Build an end-to-end behaviour: arm with buttons, read ground + proximity sensors, steer smoothly (not twitchy bang-bang), and handle line-lost / obstacle cases without locking up.</p></article>
+  <article><h3>What I did &amp; result</h3><p>Designed the event loop and implemented <strong>PD</strong> steering (Ki = 0 — integral wind-up made turns laggy on integer Aseba maths). Tuned gains over 15+ hardware runs. Result: stable following, clean obstacle stops, and reliable spin-to-find-line recovery.</p></article>
+</div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=33d713fbb11c4cadb4f0758f683a8595"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
 </div>
-<div class="pj-skills" style="margin-bottom:1.25rem"><p class="pj-skills-t">Skills used</p><div class="rs-skills" id="lf-skills">
+<div class="pj-skills" style="margin-bottom:1.25rem"><p class="pj-skills-t">Skills used</p><div class="rs-skills">
     <a class="rs-chip" href="/skills.html#skill=4764d4e4e8724e3a938cce1d5b81cd4d"><span class="rs-dot rs-soft"></span>PID control</a>
     <a class="rs-chip" href="/skills.html#skill=66991076ad754343b3d569c277ce2e20"><span class="rs-dot rs-elec"></span>Thymio / Aseba</a>
     <a class="rs-chip" href="/skills.html#skill=3ed8a75be3934ac8a3429dc3687ca051"><span class="rs-dot rs-elec"></span>Proximity sensing</a>
@@ -63,33 +80,26 @@
     <a class="rs-chip" href="/skills.html#skill=e391f367bd4b15c1d9ed0cd6c21d2eae"><span class="rs-dot rs-soft"></span>Gain tuning</a>
     <a class="rs-chip" href="/skills.html#skill=132d02ebbccdf6327b57d02becd3c7f5"><span class="rs-dot rs-soft"></span>Output clamping</a>
   </div></div>
-
 <h3>Hardware</h3>
 <div class="media-grid">
-  <figure class="media-card"><p class="cap">Obstacle stop</p><img src="/images/coursework/line-follower/thymio-obstacle.jpg" alt="Thymio on black line facing an obstacle"><figcaption>Thymio on the line with a front obstacle — proximity sensors stop the motors.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Control flow</p><img src="/images/coursework/line-follower/flowchart.png" alt="Line follower flowchart"><figcaption>Event loop: buttons arm the robot; sensors choose stop, spin-to-find-line, or PID.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Obstacle stop</p><a href="/images/coursework/line-follower/thymio-obstacle.jpg" class="glightbox" data-gallery="lf" data-title="Thymio on the line with a front obstacle — proximity sensors stop the motors."><img src="/images/coursework/line-follower/thymio-obstacle.jpg" alt="Obstacle stop" loading="lazy"></a><figcaption>Thymio on the line with a front obstacle — proximity sensors stop the motors.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Control flow</p><a href="/images/coursework/line-follower/flowchart.png" class="glightbox" data-gallery="lf" data-title="Event loop: buttons arm the robot; sensors choose stop, spin-to-find-line, or PD."><img src="/images/coursework/line-follower/flowchart.png" alt="Control flow" loading="lazy"></a><figcaption>Event loop: buttons arm the robot; sensors choose stop, spin-to-find-line, or PD.</figcaption></figure>
 </div>
-
 <h3>Aseba control code</h3>
 <div class="media-grid">
-  <figure class="media-card"><p class="cap">PD steering</p><img src="/images/coursework/line-follower/pid-code.png" alt="PID function screenshot"><figcaption>Error from left/right ground delta; P/D → differential motor targets with clamps (Ki = 0).</figcaption></figure>
-  <figure class="media-card"><p class="cap">Motor / events</p><img src="/images/coursework/line-follower/motor-code.png" alt="Motor and proximity event code"><figcaption>Obstacle / line-lost handling before calling the steering loop.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Variables</p><img src="/images/coursework/line-follower/vars-code.png" alt="Variables and button handlers"><figcaption>Buttons arm/disarm; timer + LED helpers.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Reactive baseline</p><img src="/images/coursework/line-follower/reactive-code.png" alt="Reactive if-else line follower"><figcaption>Non-PID reactive approach used for comparison (fixed turn speeds → jitter).</figcaption></figure>
+  <figure class="media-card"><p class="cap">PD steering</p><a href="/images/coursework/line-follower/pid-code.png" class="glightbox" data-gallery="lf" data-title="Error from left/right ground delta; P/D → differential motor targets with clamps (Ki = 0)."><img src="/images/coursework/line-follower/pid-code.png" alt="PD steering" loading="lazy"></a><figcaption>Error from left/right ground delta; P/D → differential motor targets with clamps (Ki = 0).</figcaption></figure>
+  <figure class="media-card"><p class="cap">Motor / events</p><a href="/images/coursework/line-follower/motor-code.png" class="glightbox" data-gallery="lf" data-title="Obstacle / line-lost handling before calling the steering loop."><img src="/images/coursework/line-follower/motor-code.png" alt="Motor / events" loading="lazy"></a><figcaption>Obstacle / line-lost handling before calling the steering loop.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Variables</p><a href="/images/coursework/line-follower/vars-code.png" class="glightbox" data-gallery="lf" data-title="Buttons arm/disarm; timer + LED helpers."><img src="/images/coursework/line-follower/vars-code.png" alt="Variables" loading="lazy"></a><figcaption>Buttons arm/disarm; timer + LED helpers.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Reactive baseline</p><a href="/images/coursework/line-follower/reactive-code.png" class="glightbox" data-gallery="lf" data-title="Non-PID reactive approach used for comparison (fixed turn speeds → jitter)."><img src="/images/coursework/line-follower/reactive-code.png" alt="Reactive baseline" loading="lazy"></a><figcaption>Non-PID reactive approach used for comparison (fixed turn speeds → jitter).</figcaption></figure>
 </div>
-
-<h3>What it does</h3>
-<ul>
-  <li>Follow a black line with PD control on ground proximity sensors.</li>
-  <li>Stop for obstacles ahead; react to side proximity with LED feedback.</li>
-  <li>If both ground sensors see white (line lost), spin to reacquire the track.</li>
-</ul>
 <p><a href="https://github.com/sanchitacharya/pid_line_follower" target="_blank" rel="noopener">Code on GitHub →</a>
  · <a href="/coursework/line-follower/main.txt">Coursework main listing</a></p>
 <ul class="tags"><li>Thymio / Aseba</li><li>PD control</li><li>Proximity sensing</li><li>Embedded robotics</li></ul>
+
 </div></section></main>
-  <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University coursework write-up — designs and results, not full reports.</p></div></div></footer>
+  <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University / team write-up — designs and results, not full reports or proprietary code.</p></div></div></footer>
   <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/vendor/glightbox/js/glightbox.min.js"></script>
   <script src="/assets/js/main.js"></script>
   <script src="/assets/js/site-popups.js"></script>
 </body>

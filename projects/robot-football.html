@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>STRIDE | Sanchit Acharya</title>
-  <meta name="description" content="Multi-object tracking and localization for humanoid robots.">
+  <meta name="description" content="Multi-object tracking and localization for OP3 humanoids.">
   <link href="/favicon.png" rel="icon">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -16,18 +16,26 @@
   <link href="/assets/css/skill-graph.css" rel="stylesheet">
   <link href="/assets/css/projects.css" rel="stylesheet">
   <link href="/assets/css/site-data.css" rel="stylesheet">
+
+  <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <style>
-    .project-page .section { padding-top: 20px; }
-    .project-page .media-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin:1rem 0; }
-    .project-page .media-card { background:var(--surface-color); border:1px solid color-mix(in srgb, var(--default-color), transparent 90%); border-radius:12px; overflow:hidden; }
-    .project-page .media-card .caption-top { margin:0; padding:.75rem 1rem 0; font-size:.78rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--accent-color); }
-    .project-page .media-card video, .project-page .media-card img { width:100%; display:block; background:#111; }
-    .project-page .media-card figcaption { padding:.75rem 1rem 1rem; color:color-mix(in srgb, var(--default-color), transparent 30%); font-size:.9rem; }
-    .project-page .badge { display:inline-block; padding:.2rem .65rem; border-radius:999px; font-size:.78rem; font-weight:700; margin-bottom:.55rem; }
-    .project-page .badge--ok { background:rgba(25,135,84,.12); color:#198754; }
-    .project-page .badge--warn { background:rgba(200,138,0,.14); color:#9a6b00; }
-    .project-page .tags { list-style:none; margin:1rem 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.45rem; }
-    .project-page .tags li { background:color-mix(in srgb, var(--accent-color), transparent 90%); color:var(--heading-color); padding:.35rem .7rem; border-radius:999px; font-size:.85rem; font-weight:600; }
+    .cw .media-grid,.project-page .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
+    .cw .media-card,.project-page .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
+    .cw .media-card .cap,.project-page .media-card .cap,.project-page .media-card .caption-top{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
+    .cw .media-card img,.project-page .media-card img,.project-page .media-card video{width:100%;display:block;background:#111}
+    .cw .media-card a.glightbox,.project-page .media-card a.glightbox{display:block;cursor:zoom-in}
+    .cw .media-card figcaption,.project-page .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
+    .cw .tags,.project-page .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+    .cw .tags li,.project-page .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
+    .pj-brief{display:grid;gap:1rem;margin:1.1rem 0 1.4rem}
+    .pj-brief article{background:color-mix(in srgb,var(--accent-color),transparent 95%);border:1px solid color-mix(in srgb,var(--accent-color),transparent 86%);border-radius:12px;padding:1rem 1.15rem}
+    .pj-brief h3{margin:0 0 .45rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--default-color),transparent 35%)}
+    .pj-brief p{margin:0;line-height:1.65}
+    .pj-brief p+p{margin-top:.55rem}
+    .project-page .badge{display:inline-block;padding:.2rem .65rem;border-radius:999px;font-size:.78rem;font-weight:700;margin-bottom:.55rem}
+    .project-page .badge--ok{background:rgba(25,135,84,.12);color:#198754}
+    .project-page .badge--warn{background:rgba(200,138,0,.14);color:#9a6b00}
+    .project-page .section{padding-top:20px}
   </style>
 </head>
 <body class="project-page">
@@ -39,7 +47,6 @@
         <a href="/index.html" class="logo d-flex align-items-center justify-content-center"><h1 class="sitename">Sanchit Acharya</h1></a>
         <ul>
           <li><a href="/index.html#about">About</a></li>
-          <li><a href="/index.html#resume">Resume</a></li>
           <li><a href="/index.html#skills">Skills</a></li>
           <li><a href="/skills.html">Skill Graph</a></li>
           <li><a href="/index.html#projects">Projects</a></li>
@@ -49,14 +56,16 @@
       </nav>
     </div>
   </header>
-  <main class="main">
-    <section class="section">
-      <div class="container" data-aos="fade-up">
-        
-  <div class="section-title"><h2>STRIDE</h2>
-  <p>University of Hertfordshire humanoid football research — give an OP3 a reliable view of teammates, opponents, the ball, and its own pose on the pitch.</p></div>
-  <p><strong>My role:</strong> robotics engineer on perception &amp; localization. Built and demoed the multi-object tracker and the odometry-based localizer in ROS&nbsp;2 — Webots for closed-loop sim, OAK-D + RViz for the real field.</p>
-  <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
+  <main class="main"><section class="section"><div class="container" data-aos="fade-up">
+
+<div class="section-title"><h2>STRIDE</h2>
+<p>UH humanoid football research — reliable tracking and pose for an OP3 on the pitch.</p></div>
+<div class="pj-brief">
+  <article><h3>What it is</h3><p>Perception and localization work for STRIDE: multi-object tracking of robots and the ball, plus odometry-based self-localization for a ROBOTIS OP3 in ROS&nbsp;2.</p></article>
+  <article><h3>Problem / task</h3><p>Give the robot a stable view of teammates, opponents, the ball, and its own pitch pose — in Webots first, then on the real field with an OAK-D — so short-horizon behaviours have something trustworthy to act on.</p></article>
+  <article><h3>What I did &amp; result</h3><p>Built and demoed the multi-object tracker (stable IDs in field coordinates) and the odometry + goalpost/IMU localizer. Sim uses Webots supervisor ground truth; real pitch uses OAK-D detections with RViz overlays. When the ball drops out of view, the tracker holds last-seen pose instead of inventing motion.</p></article>
+</div>
+<div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=6fad761112774cf3abca4eb100613a2b"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
 </div>
 <div class="pj-skills" style="margin-bottom:1.25rem"><p class="pj-skills-t">Skills used</p><div class="rs-skills">
@@ -78,28 +87,24 @@
     <a class="rs-chip" href="/skills.html#skill=d4b6928172ae4203b8d3193ddcbbf741"><span class="rs-dot rs-soft"></span>Perception / Computer Vision</a>
   </div></div>
 <span class="badge badge--ok">Phase 1</span>
-  <h3>Multi-object tracking</h3>
-  <p>Track robots and the ball with stable IDs in field coordinates. Simulation uses the Webots supervisor for ground-truth associations; the real pitch runs detections from an OAK-D depth camera with RViz overlays for debugging.</p>
-  <div class="media-grid">
-    <figure class="media-card"><p class="caption-top">Tracking sim</p><video controls playsinline preload="metadata"><source src="/videos/stride-tracking-sim.mp4" type="video/mp4"></video></figure>
-    <figure class="media-card"><p class="caption-top">OAK-D</p><img src="/images/stride-tracking-oak-d.jpg" alt="OAK-D detections" loading="lazy"></figure>
-    <figure class="media-card"><p class="caption-top">RViz</p><img src="/images/stride-tracking-rviz.jpg" alt="RViz field map" loading="lazy"></figure>
-  </div>
-  <span class="badge badge--ok">Phase 2</span>
-  <h3>Odometry-based localization</h3>
-  <p>Estimate where <em>our</em> robot is on the pitch by fusing wheel odometry with visual goalpost anchors and IMU heading. When the ball drops out of view, the tracker holds the last-seen pose instead of inventing motion — enough for short-horizon behaviour until vision recovers.</p>
-  <div class="media-grid">
-    <figure class="media-card"><p class="caption-top">Localization sim</p><video controls playsinline preload="metadata"><source src="/videos/stride-localization-sim.mp4" type="video/mp4"></video></figure>
-  </div>
-  <ul class="tags"><li>ROS 2</li><li>C++</li><li>Kalman filtering</li><li>OAK-D</li><li>Webots</li><li>RViz</li></ul>
-  
-      </div>
-    </section>
-  </main>
-  <footer id="footer" class="footer dark-background">
-    <div class="container"><div class="copyright text-center"><p>Portfolio write-up only — no proprietary team code.</p></div></div>
-  </footer>
+<h3>Multi-object tracking</h3>
+<div class="media-grid">
+  <figure class="media-card"><p class="cap">Tracking sim</p><video controls playsinline preload="metadata"><source src="/videos/stride-tracking-sim.mp4" type="video/mp4"></video></figure>
+  <figure class="media-card"><p class="cap">OAK-D</p><a href="/images/stride-tracking-oak-d.jpg" class="glightbox" data-gallery="stride" data-title="OAK-D detections on the real pitch."><img src="/images/stride-tracking-oak-d.jpg" alt="OAK-D" loading="lazy"></a><figcaption>OAK-D detections on the real pitch.</figcaption></figure>
+  <figure class="media-card"><p class="cap">RViz</p><a href="/images/stride-tracking-rviz.jpg" class="glightbox" data-gallery="stride" data-title="RViz field map overlays for debug."><img src="/images/stride-tracking-rviz.jpg" alt="RViz" loading="lazy"></a><figcaption>RViz field map overlays for debug.</figcaption></figure>
+</div>
+<span class="badge badge--ok">Phase 2</span>
+<h3>Odometry-based localization</h3>
+<p>Fuse wheel odometry with visual goalpost anchors and IMU heading; hold last-seen ball pose when vision drops.</p>
+<div class="media-grid">
+  <figure class="media-card"><p class="cap">Localization sim</p><video controls playsinline preload="metadata"><source src="/videos/stride-localization-sim.mp4" type="video/mp4"></video></figure>
+</div>
+<ul class="tags"><li>ROS 2</li><li>C++</li><li>Kalman filtering</li><li>OAK-D</li><li>Webots</li><li>RViz</li></ul>
+
+</div></section></main>
+  <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University / team write-up — designs and results, not full reports or proprietary code.</p></div></div></footer>
   <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/vendor/glightbox/js/glightbox.min.js"></script>
   <script src="/assets/js/main.js"></script>
   <script src="/assets/js/site-popups.js"></script>
 </body>
