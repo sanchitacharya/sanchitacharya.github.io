@@ -14,6 +14,8 @@
   <link href="/assets/css/main.css" rel="stylesheet">
   <link href="/assets/css/topnav.css" rel="stylesheet">
   <link href="/assets/css/skill-graph.css" rel="stylesheet">
+  <link href="/assets/css/projects.css" rel="stylesheet">
+  <link href="/assets/css/site-data.css" rel="stylesheet">
   <style>
     .project-page .section { padding-top: 20px; }
     .project-page .media-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin:1rem 0; }
@@ -29,7 +31,7 @@
   </style>
 </head>
 <body class="project-page">
-  <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("sg-embed");</script>
+  <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("pj-embed");</script>
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
       <a href="/index.html" class="logo d-flex align-items-center"></a>
@@ -54,7 +56,11 @@
   <div class="section-title"><h2>STRIDE</h2>
   <p>University of Hertfordshire humanoid football research — give an OP3 a reliable view of teammates, opponents, the ball, and its own pose on the pitch.</p></div>
   <p><strong>My role:</strong> robotics engineer on perception &amp; localization. Built and demoed the multi-object tracker and the odometry-based localizer in ROS&nbsp;2 — Webots for closed-loop sim, OAK-D + RViz for the real field.</p>
-  <span class="badge badge--ok">Phase 1</span>
+  <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
+  <a class="pj-btn pj-btn-ghost" href="/skills.html#item=6fad761112774cf3abca4eb100613a2b"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
+</div>
+<div class="pj-skills" style="margin-bottom:1.25rem"><p class="pj-skills-t">Skills used</p><div class="rs-skills"><a class="rs-chip" href="../skills.html#skill=e05ae57f0eb547eaac0ae383f020cecf" title="Sensors (LiDAR / camera / IMU) · Lv 3.5"><span class="rs-dot rs-elec"></span>Sensors (LiDAR / camera / IMU)</a><a class="rs-chip" href="../skills.html#skill=7d3b224449b44ff0aada549c45cb1b63" title="RViz · Lv 3.5"><span class="rs-dot rs-soft"></span>RViz</a><a class="rs-chip" href="../skills.html#skill=4e88496f2e0241dc90da5e895794207b" title="Multi-object tracking · Lv 3.5"><span class="rs-dot rs-soft"></span>Multi-object tracking</a><a class="rs-chip" href="../skills.html#skill=c9705d4e680d4985adb7e35fe1872099" title="Odometry + landmarks · Lv 3"><span class="rs-dot rs-soft"></span>Odometry + landmarks</a><a class="rs-chip" href="../skills.html#skill=4b6f1de4eaba41c8a69a9f3b5c051f4a" title="Kalman filtering · Lv 3"><span class="rs-dot rs-soft"></span>Kalman filtering</a><a class="rs-chip" href="../skills.html#skill=208621ffe0f045119101f915bd50b710" title="Webots · Lv 3"><span class="rs-dot rs-soft"></span>Webots</a><a class="rs-chip" href="../skills.html#skill=034b920f1fdd422b87d5d6582bc315ce" title="C++ · Lv 3"><span class="rs-dot rs-soft"></span>C++</a></div></div>
+<span class="badge badge--ok">Phase 1</span>
   <h3>Multi-object tracking</h3>
   <p>Track robots and the ball with stable IDs in field coordinates. Simulation uses the Webots supervisor for ground-truth associations; the real pitch runs detections from an OAK-D depth camera with RViz overlays for debugging.</p>
   <div class="media-grid">
@@ -78,5 +84,6 @@
   </footer>
   <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/site-popups.js"></script>
 </body>
 </html>

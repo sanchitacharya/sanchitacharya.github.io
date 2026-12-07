@@ -14,6 +14,8 @@
   <link href="/assets/css/main.css" rel="stylesheet">
   <link href="/assets/css/topnav.css" rel="stylesheet">
   <link href="/assets/css/skill-graph.css" rel="stylesheet">
+  <link href="/assets/css/projects.css" rel="stylesheet">
+  <link href="/assets/css/site-data.css" rel="stylesheet">
   <style>
     .project-page .section { padding-top: 20px; }
     .project-page .media-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin:1rem 0; }
@@ -29,7 +31,7 @@
   </style>
 </head>
 <body class="project-page">
-  <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("sg-embed");</script>
+  <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("pj-embed");</script>
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
       <a href="/index.html" class="logo d-flex align-items-center"></a>
@@ -54,7 +56,11 @@
   <div class="section-title"><h2>Formula Student Autonomous 2026</h2>
   <p>UH Racing Autonomous competition year — get a ROS&nbsp;2 stack on a real Formula Student car that can finish acceleration and attempt skidpad.</p></div>
   <p><strong>My role:</strong> planning &amp; control engineer on the software team. Owned acceleration corridor behaviour (sim → track), helped integrate the Docker/ROS&nbsp;2 bring-up, and drove the skidpad rush-build that made the sensing gap impossible to ignore.</p>
-  <span class="badge badge--ok">UHRA · first acceleration point</span>
+  <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
+  <a class="pj-btn pj-btn-ghost" href="/skills.html#item=e072732fc1f84a259de763023a14700c"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
+</div>
+<div class="pj-skills" style="margin-bottom:1.25rem"><p class="pj-skills-t">Skills used</p><div class="rs-skills"><a class="rs-chip" href="../skills.html#skill=dd4bb5f49d294368bb0803727130a005" title="ROS 2 · Lv 4"><span class="rs-dot rs-soft"></span>ROS 2</a><a class="rs-chip" href="../skills.html#skill=91d7c03f7eaa4e20954488eee6560c63" title="Planning &amp; Control · Lv 4"><span class="rs-dot rs-soft"></span>Planning &amp; Control</a><a class="rs-chip" href="../skills.html#skill=11cb33e234844f49b4575cfe78c3cda6" title="Acceleration control · Lv 4"><span class="rs-dot rs-soft"></span>Acceleration control</a><a class="rs-chip" href="../skills.html#skill=ec7847cf28ce450f8199cd8b619cc0ac" title="Verification in sim vs real · Lv 3.5"><span class="rs-dot rs-sys"></span>Verification in sim vs real</a><a class="rs-chip" href="../skills.html#skill=960767928632471fae75774f12efd0d6" title="Ackermann interface · Lv 3.5"><span class="rs-dot rs-soft"></span>Ackermann interface</a><a class="rs-chip" href="../skills.html#skill=94ee9aa873404b78b35d4a8b4cdf41a4" title="Gazebo / EUFS · Lv 3.5"><span class="rs-dot rs-soft"></span>Gazebo / EUFS</a><a class="rs-chip" href="../skills.html#skill=8d7ba6d101214cfab5c537528cbd3dc6" title="Skidpad mission logic · Lv 3"><span class="rs-dot rs-soft"></span>Skidpad mission logic</a></div></div>
+<span class="badge badge--ok">UHRA · first acceleration point</span>
   <h3>Acceleration planning &amp; control</h3>
   <p>Goal: stay inside the cone corridor, correct gently when the car drifts, and stop cleanly at the end. After real-car runs we softened steering gains in sim so the model matched what we felt on track. UHRA scored its first acceleration point — completed, if not quick.</p>
   <div class="media-grid">
@@ -79,5 +85,6 @@
   </footer>
   <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/site-popups.js"></script>
 </body>
 </html>

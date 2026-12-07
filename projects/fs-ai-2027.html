@@ -14,6 +14,8 @@
   <link href="/assets/css/main.css" rel="stylesheet">
   <link href="/assets/css/topnav.css" rel="stylesheet">
   <link href="/assets/css/skill-graph.css" rel="stylesheet">
+  <link href="/assets/css/projects.css" rel="stylesheet">
+  <link href="/assets/css/site-data.css" rel="stylesheet">
   <style>
     .project-page .section { padding-top: 20px; }
     .project-page .media-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin:1rem 0; }
@@ -29,7 +31,7 @@
   </style>
 </head>
 <body class="project-page">
-  <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("sg-embed");</script>
+  <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("pj-embed");</script>
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
       <a href="/index.html" class="logo d-flex align-items-center"></a>
@@ -54,7 +56,11 @@
   <div class="section-title"><h2>Formula Student Autonomous 2027</h2>
   <p>Rebuild the perception foundation so planning can trust cone positions — LiDAR centres in a shared vehicle frame, then colour from camera fused on top.</p></div>
   <p><strong>My role:</strong> Software Lead for the autonomy stack. Set the perception priorities after 2026, own the LiDAR pipeline and frame conventions, and design the new camera–LiDAR fusion path the team will ship instead of the old depth-viewer approach.</p>
-  <span class="badge badge--ok">Base pipeline working in sim</span>
+  <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
+  <a class="pj-btn pj-btn-ghost" href="/skills.html#item=18e6b26fc47041deb09e471e0dabdc61"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
+</div>
+<div class="pj-skills" style="margin-bottom:1.25rem"><p class="pj-skills-t">Skills used</p><div class="rs-skills"><a class="rs-chip" href="../skills.html#skill=dd4bb5f49d294368bb0803727130a005" title="ROS 2 · Lv 4"><span class="rs-dot rs-soft"></span>ROS 2</a><a class="rs-chip" href="../skills.html#skill=b14073259ae14d22842769d527e36252" title="tf2 / frames · Lv 4"><span class="rs-dot rs-soft"></span>tf2 / frames</a><a class="rs-chip" href="../skills.html#skill=a5748c1c35a24a73b32e400f24f1e332" title="LiDAR cone detection · Lv 4"><span class="rs-dot rs-soft"></span>LiDAR cone detection</a><a class="rs-chip" href="../skills.html#skill=a0cc7832bee145008eb068d9b4f84bf1" title="Python · Lv 4"><span class="rs-dot rs-soft"></span>Python</a><a class="rs-chip" href="../skills.html#skill=c8d25914ccba4d54a75f9c97c8494ecc" title="Docker · Lv 3.5"><span class="rs-dot rs-soft"></span>Docker</a><a class="rs-chip" href="../skills.html#skill=7d00576688604a92ac5401698c4d6f5d" title="PointCloud2 · Lv 3.5"><span class="rs-dot rs-soft"></span>PointCloud2</a><a class="rs-chip" href="../skills.html#skill=6c2b59be3d2e42329f4aeb7c6370e5e7" title="Integration &amp; Bring-up · Lv 3.5"><span class="rs-dot rs-sys"></span>Integration &amp; Bring-up</a><a class="rs-chip" href="../skills.html#skill=2df505fd965347ca9ca62dfa81c43dac" title="DBSCAN clustering · Lv 3.5"><span class="rs-dot rs-soft"></span>DBSCAN clustering</a><a class="rs-chip" href="../skills.html#skill=d3fcbb6b6b1a4260b52816fe4007cc33" title="Camera–LiDAR fusion · Lv 3"><span class="rs-dot rs-soft"></span>Camera–LiDAR fusion</a><a class="rs-chip" href="../skills.html#skill=5fc365ccec5c47e4b0f83298de4c6f5e" title="CarMaker / IPG · Lv 3"><span class="rs-dot rs-soft"></span>CarMaker / IPG</a><a class="rs-chip" href="../skills.html#skill=35ccc0fdadec41b4b39ba4d097fbe63d" title="YOLO / ONNX · Lv 3"><span class="rs-dot rs-soft"></span>YOLO / ONNX</a></div></div>
+<span class="badge badge--ok">Base pipeline working in sim</span>
   <h3>LiDAR cone detection</h3>
   <p>VLP-16 cloud → FOV crop → sector/bin ground removal (skip far bins) → DBSCAN → size filter → mid-ring + <code>r(h)</code> centres. Centres publish on <code>/lidar/cones</code> already transformed into <code>base_footprint</code> so every downstream node shares one origin.</p>
   <span class="badge badge--ok">Canonical origin locked</span>
@@ -73,5 +79,6 @@
   </footer>
   <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/site-popups.js"></script>
 </body>
 </html>

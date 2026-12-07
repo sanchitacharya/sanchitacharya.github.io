@@ -14,6 +14,8 @@
   <link href="/assets/css/main.css" rel="stylesheet">
   <link href="/assets/css/topnav.css" rel="stylesheet">
   <link href="/assets/css/skill-graph.css" rel="stylesheet">
+  <link href="/assets/css/projects.css" rel="stylesheet">
+  <link href="/assets/css/site-data.css" rel="stylesheet">
   <style>
     .cw .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
     .cw .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
@@ -25,7 +27,7 @@
   </style>
 </head>
 <body class="cw">
-  <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("sg-embed");</script>
+  <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("pj-embed");</script>
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
       <a href="/index.html" class="logo d-flex align-items-center"></a>
@@ -46,6 +48,10 @@
 <p>AI Principles assignment — implement classical search, represent a maze as a graph, and measure when informed search actually beats blind search.</p></div>
 <p><strong>My role:</strong> wrote the maze representation and both searchers in Python, designed the experiment (single-path vs multipath, scale node/time plots), and documented where BFS stays competitive versus where A*’s heuristic wins.</p>
 
+<div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
+  <a class="pj-btn pj-btn-ghost" href="/skills.html#item=0823b86a88c843fbbbacd8dbad23c928"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
+</div>
+<div class="pj-skills" style="margin-bottom:1.25rem"><p class="pj-skills-t">Skills used</p><div class="rs-skills"><a class="rs-chip" href="../skills.html#skill=a0cc7832bee145008eb068d9b4f84bf1" title="Python · Lv 4"><span class="rs-dot rs-soft"></span>Python</a><a class="rs-chip" href="../skills.html#skill=e49026b7fe624c78bfb8b45221a1074b" title="Search algorithms · Lv 3.5"><span class="rs-dot rs-soft"></span>Search algorithms</a><a class="rs-chip" href="../skills.html#skill=48329204ad5b4604ab9651abd8756fb9" title="A* · Lv 3.5"><span class="rs-dot rs-soft"></span>A*</a><a class="rs-chip" href="../skills.html#skill=8d362a0cf2d946ff938fd96ddc9fbb69" title="BFS · Lv 3"><span class="rs-dot rs-soft"></span>BFS</a><a class="rs-chip" href="../skills.html#skill=4ebd9b1b3bce4ba6b591d4409c1a212a" title="Heuristics · Lv 3"><span class="rs-dot rs-soft"></span>Heuristics</a><a class="rs-chip" href="../skills.html#skill=15240683937b4f4aa6a15d5ea4791654" title="Experiment design · Lv 3"><span class="rs-dot rs-sys"></span>Experiment design</a></div></div>
 <h3>Example paths</h3>
 <div class="media-grid">
   <figure class="media-card"><p class="cap">A* path</p><img src="/images/coursework/ai-search/astar_path.png" alt="A-star path through a maze"><figcaption>A* path on a generated maze (Manhattan heuristic).</figcaption></figure>
@@ -86,5 +92,6 @@
   <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University coursework write-up — designs and results, not full reports.</p></div></div></footer>
   <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/site-popups.js"></script>
 </body>
 </html>

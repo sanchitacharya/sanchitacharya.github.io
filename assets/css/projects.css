@@ -118,3 +118,18 @@
   .pj-lede { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .pj-card, .pj-card-img img, .pj-thumb img { transition: none; } }
+
+/* Portfolio cards without a cover photo — icon tile */
+.pj-card-icon {
+  display: grid;
+  place-items: center;
+  min-height: 140px;
+  background: color-mix(in srgb, var(--accent-color), transparent 92%);
+  color: var(--accent-color);
+  font-size: 2.4rem;
+  position: relative;
+}
+.pj-card-icon .pj-badge,
+.pj-card-icon .pj-count { position: absolute; }
+.pj-card-icon .pj-badge { top: .6rem; left: .6rem; }
+.pj-card-icon .pj-count { bottom: .6rem; right: .6rem; font-size: .75rem; }

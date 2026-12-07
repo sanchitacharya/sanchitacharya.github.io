@@ -14,6 +14,8 @@
   <link href="/assets/css/main.css" rel="stylesheet">
   <link href="/assets/css/topnav.css" rel="stylesheet">
   <link href="/assets/css/skill-graph.css" rel="stylesheet">
+  <link href="/assets/css/projects.css" rel="stylesheet">
+  <link href="/assets/css/site-data.css" rel="stylesheet">
   <style>
     .cw .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
     .cw .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
@@ -25,7 +27,7 @@
   </style>
 </head>
 <body class="cw">
-  <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("sg-embed");</script>
+  <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("pj-embed");</script>
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
       <a href="/index.html" class="logo d-flex align-items-center"></a>
@@ -46,6 +48,10 @@
 <p>Critique a bang-bang hydraulic pressure controller, propose a dual-loop PID + Kalman redesign, then fix a broken PI plant model (actuator limits, sensor scale, integral wind-up).</p></div>
 <p><strong>My role:</strong> solo Simulink coursework — reverse-engineer the given models, call out control defects with scope evidence, and rebuild cleaner loops with anti-windup and a cascaded pressure/RPM architecture.</p>
 
+<div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
+  <a class="pj-btn pj-btn-ghost" href="/skills.html#item=c5a0c0n7r0l5y573m5a5519n"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
+</div>
+<div class="pj-skills" style="margin-bottom:1.25rem"><p class="pj-skills-t">Skills used</p><div class="rs-skills"><a class="rs-chip" href="../skills.html#skill=91d7c03f7eaa4e20954488eee6560c63" title="Planning &amp; Control · Lv 4"><span class="rs-dot rs-soft"></span>Planning &amp; Control</a><a class="rs-chip" href="../skills.html#skill=d7bdfc8bdd0a4345ba27b73163efed22" title="Control Systems Assignment · Lv 3.5"><span class="rs-dot rs-soft"></span>Control Systems Assignment</a><a class="rs-chip" href="../skills.html#skill=a8961b916f3742d09e69de52e45a5b71" title="Cascaded PID · Lv 3.5"><span class="rs-dot rs-soft"></span>Cascaded PID</a><a class="rs-chip" href="../skills.html#skill=4764d4e4e8724e3a938cce1d5b81cd4d" title="PID control · Lv 3.5"><span class="rs-dot rs-soft"></span>PID control</a><a class="rs-chip" href="../skills.html#skill=06e15b4659eb4677ab1b3990661e3eb8" title="Simulink / MATLAB · Lv 3.5"><span class="rs-dot rs-soft"></span>Simulink / MATLAB</a><a class="rs-chip" href="../skills.html#skill=9b3c49ee406443538f48ae56f4aaa45d" title="Anti-windup · Lv 3"><span class="rs-dot rs-soft"></span>Anti-windup</a><a class="rs-chip" href="../skills.html#skill=4b6f1de4eaba41c8a69a9f3b5c051f4a" title="Kalman filtering · Lv 3"><span class="rs-dot rs-soft"></span>Kalman filtering</a><a class="rs-chip" href="../skills.html#skill=26739721623d474a8302b1df213937e1" title="Bang-bang / FSM control · Lv 3"><span class="rs-dot rs-soft"></span>Bang-bang / FSM control</a></div></div>
 <h3>Task 1 — Hydraulic pressure plant</h3>
 <p>Given system keeps accumulator pressure in a 140–170 band with a bang-bang FSM. I treated that as a first prototype, not an industrial solution: single-sensor reliance, motor thrashing, filter lag → overshoot, no rupture/stall checks.</p>
 <div class="media-grid">
@@ -70,5 +76,6 @@
   <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University coursework write-up — designs and results, not full reports.</p></div></div></footer>
   <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/site-popups.js"></script>
 </body>
 </html>

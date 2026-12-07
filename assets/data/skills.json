@@ -782,6 +782,33 @@
       "page": "projects/digital-electronics.html",
       "photos": 2,
       "docs": []
+    },
+    {
+      "id": "c5a0c0n7r0l5y573m5a5519n",
+      "name": "Control Systems Assignment",
+      "blurb": "Bang-bang critique, dual-loop PID + Kalman redesign, and PI anti-windup fixes in Simulink.",
+      "organization": "University of Hertfordshire",
+      "start": "2025-01-01",
+      "end": null,
+      "link": null,
+      "code": null,
+      "featured": false,
+      "skills": [
+        "06e15b4659eb4677ab1b3990661e3eb8",
+        "a8961b916f3742d09e69de52e45a5b71",
+        "9b3c49ee406443538f48ae56f4aaa45d",
+        "26739721623d474a8302b1df213937e1",
+        "4764d4e4e8724e3a938cce1d5b81cd4d",
+        "91d7c03f7eaa4e20954488eee6560c63",
+        "4b6f1de4eaba41c8a69a9f3b5c051f4a",
+        "d7bdfc8bdd0a4345ba27b73163efed22"
+      ],
+      "interests": [],
+      "cover": null,
+      "videos": 0,
+      "page": "projects/control-systems.html",
+      "photos": 8,
+      "docs": []
     }
   ],
   "experience": [
