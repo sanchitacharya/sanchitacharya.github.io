@@ -1,217 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Formula Student Autonomous 2026 — Sanchit Acharya</title>
-  <meta name="description" content="UHRA Formula Student Autonomous 2026 — acceleration, skidpad, and lessons that drove the 2027 sensing rebuild." />
-  <meta property="og:title" content="Formula Student Autonomous 2026 — Sanchit Acharya" />
-  <meta property="og:url" content="https://sanchitacharya.github.io/projects/fs-ai.html" />
-  <meta property="og:image" content="https://sanchitacharya.github.io/og-image.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=1" />
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Formula Student Autonomous 2026 | Sanchit Acharya</title>
+  <meta name="description" content="UHRA Formula Student Autonomous 2026 — acceleration, skidpad, lessons for 2027.">
+  <link href="/favicon.png" rel="icon">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assets/css/main.css" rel="stylesheet">
+  <link href="/assets/css/topnav.css" rel="stylesheet">
+  <link href="/assets/css/skill-graph.css" rel="stylesheet">
+  <style>
+    .project-page .section { padding-top: 20px; }
+    .project-page .media-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin:1rem 0; }
+    .project-page .media-card { background:var(--surface-color); border:1px solid color-mix(in srgb, var(--default-color), transparent 90%); border-radius:12px; overflow:hidden; }
+    .project-page .media-card .caption-top { margin:0; padding:.75rem 1rem 0; font-size:.78rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--accent-color); }
+    .project-page .media-card video, .project-page .media-card img { width:100%; display:block; background:#111; }
+    .project-page .media-card figcaption { padding:.75rem 1rem 1rem; color:color-mix(in srgb, var(--default-color), transparent 30%); font-size:.9rem; }
+    .project-page .badge { display:inline-block; padding:.2rem .65rem; border-radius:999px; font-size:.78rem; font-weight:700; margin-bottom:.55rem; }
+    .project-page .badge--ok { background:rgba(25,135,84,.12); color:#198754; }
+    .project-page .badge--warn { background:rgba(200,138,0,.14); color:#9a6b00; }
+    .project-page .tags { list-style:none; margin:1rem 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.45rem; }
+    .project-page .tags li { background:color-mix(in srgb, var(--accent-color), transparent 90%); color:var(--heading-color); padding:.35rem .7rem; border-radius:999px; font-size:.85rem; font-weight:600; }
+  </style>
 </head>
-<body>
-  <button class="menu-toggle" type="button" aria-label="Open menu">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-  </button>
-  <div class="sidebar-backdrop" aria-hidden="true"></div>
-
-  <aside class="sidebar">
-    <div class="sidebar__avatar" aria-hidden="true">SA</div>
-    <p class="sidebar__name"><a href="/">Sanchit Acharya</a></p>
-    <div class="sidebar__social">
-      <a href="mailto:sanchit.acharya2063@gmail.com" aria-label="Email"><svg viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-.5a.5.5 0 0 0-.5.5v.217l6.5 3.9 6.5-3.9V4a.5.5 0 0 0-.5-.5H2Zm13 1.383-5.858 3.515L15 12.652V4.883ZM14.441 13.5 9.03 9.65 8 10.268l-1.03-.618L1.559 13.5A.5.5 0 0 0 2 13.5h12a.5.5 0 0 0 .441 0ZM1 12.652l5.858-4.254L1 4.883v7.769Z"/></svg></a>
-      <a href="https://www.linkedin.com/in/acharyasanchit/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.015zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg></a>
-      <a href="https://github.com/sanchitacharya" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+<body class="project-page">
+  <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("sg-embed");</script>
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+      <a href="/index.html" class="logo d-flex align-items-center"></a>
+      <nav id="navmenu" class="navmenu">
+        <a href="/index.html" class="logo d-flex align-items-center justify-content-center"><h1 class="sitename">Sanchit Acharya</h1></a>
+        <ul>
+          <li><a href="/index.html#about">About</a></li>
+          <li><a href="/index.html#resume">Resume</a></li>
+          <li><a href="/index.html#skills">Skills</a></li>
+          <li><a href="/skills.html">Skill Graph</a></li>
+          <li><a href="/index.html#projects">Projects</a></li>
+          <li><a href="/projects/fs-ai-2027.html">Autonomous 2027</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
     </div>
-    <ul class="sidebar__nav">
-      <li><a href="/">Home</a></li>
-      <li><a href="#competition">Competition</a></li>
-      <li><a href="#acceleration">Acceleration</a></li>
-      <li><a href="#skidpad">Skidpad</a></li>
-      <li><a href="/projects/fs-ai-2027.html">Autonomous 2027</a></li>
-    </ul>
-    <a class="sidebar__cv" href="/Sanchit_Acharya_CV.pdf" download>Download CV</a>
-  </aside>
-
-  <div class="page">
-    <div class="page__inner">
-      <header class="page-hero">
-        <p class="eyebrow">Project · UHRA · Season 2026</p>
-        <h1>Formula Student Autonomous 2026</h1>
-        <p>
-          Planning and control for UHRA’s autonomous Formula Student car —
-          acceleration that scored, a rush skidpad that taught hard lessons,
-          and the sensing gap that became the 2027 rebuild.
-        </p>
-        <div class="btn-row">
-          <a class="btn" href="#acceleration">Acceleration</a>
-          <a class="btn" href="#skidpad">Skidpad</a>
-          <a class="btn btn--ghost" href="/projects/fs-ai-2027.html">Autonomous 2027</a>
-        </div>
-      </header>
-
-      <section id="competition" class="section">
-        <h2 class="section__title">What is Formula Student AI?</h2>
-        <div class="section__rule"></div>
-        <div class="card prose">
-          <p>
-            Formula Student driverless challenges university teams to build a
-            race car that can drive itself. Software has to perceive the track,
-            plan a path, and send steering and acceleration commands.
-          </p>
-          <p>
-            Formula Student AI has four main dynamic missions: Acceleration,
-            Skidpad, Autocross / Sprint, and Trackdrive.
-          </p>
-        </div>
-        <ul class="missions">
-          <li><strong>Acceleration</strong><span>Leave the line, stay in a cone corridor, stop cleanly at the end.</span></li>
-          <li><strong>Skidpad</strong><span>Two right circles, two left circles, then exit straight and stop in the orange finish zone.</span></li>
-          <li><strong>Autocross / Sprint</strong><span>One timed lap of a handling track. No reusing map data from a previous run.</span></li>
-          <li><strong>Trackdrive</strong><span>About ten laps of a closed cone circuit — endurance / reliability. Biggest points event.</span></li>
-        </ul>
-      </section>
-
-      <section id="acceleration" class="section">
-        <span class="badge badge--ok">UHRA · first acceleration point</span>
-        <h2 class="section__title">Acceleration planning &amp; control</h2>
-        <div class="section__rule"></div>
-        <div class="card prose">
-          <p>
-            Acceleration looks simple — mostly a straight shot — but it isn’t.
-            Small drift builds up over the corridor, and at speed it’s hard to
-            keep the car steady without over-steering and starting to wobble.
-          </p>
-          <p>
-            The job was to keep the car in the cone corridor, correct gently when
-            it drifted, and still stop cleanly at the end so the mission could finish.
-          </p>
-          <p>
-            After we saw the real car, we updated the simulation to better match
-            how it actually behaved — including less harsh steering. The sim clip
-            can look like it goes past the orange cone; that is partly because the
-            stopping zone in simulation is smaller than in real life.
-          </p>
-          <p>
-            On the real track, UHRA scored its first ever acceleration point and
-            completed the run. It was not a fast time — but we finished the
-            corridor and got the result on the board.
-          </p>
-        </div>
-        <ul class="points" style="margin-top:1rem">
-          <li>Problem: lateral drift accumulates; over-correcting at speed makes the car unstable.</li>
-          <li>Goal: stay centred in the corridor and finish the stop without fighting the wheel.</li>
-          <li>Process: tune after real-car runs, then bring those lessons back into simulation.</li>
-          <li>Result: UHRA’s first acceleration point — completed, if not quick.</li>
-        </ul>
-        <div class="media-grid">
-          <figure class="media-card">
-            <p class="caption-top">Simulation · after real-car lessons</p>
-            <video controls playsinline preload="metadata">
-              <source src="/videos/acceleration-sim.mp4" type="video/mp4" />
-            </video>
-            <figcaption>Updated after watching the real car — milder steering. Sim stopping zone is smaller than real life.</figcaption>
-          </figure>
-          <figure class="media-card">
-            <p class="caption-top">Real life · first UHRA point</p>
-            <video controls playsinline preload="metadata">
-              <source src="/videos/acceleration-real.mp4" type="video/mp4" />
-            </video>
-            <figcaption>Completed acceleration on the real track — not fast, but finished, and UHRA’s first point.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section id="skidpad" class="section">
-        <span class="badge badge--warn">Built in ~6 hours · incomplete on the real car</span>
-        <h2 class="section__title">Skidpad attempt</h2>
-        <div class="section__rule"></div>
-        <div class="card prose">
-          <p>
-            Official skidpad is a figure-eight: enter the course, complete two
-            laps of the right circle, then two laps of the left circle, then
-            exit straight through the intersection and stop in the marked
-            orange finish / exit zone.
-          </p>
-          <p>
-            This version was put together in about six hours so we could compare
-            simulation against the real car. We did not have lidar in the loop,
-            and localization was not ready yet.
-          </p>
-          <p>
-            The concept was there in sim. On the real car, cone layout and spacing
-            did not match simulation, so finish logic was never brought in. Track
-            not completed on the day — but the rush build showed where sim and
-            reality diverge.
-          </p>
-        </div>
-        <ul class="points" style="margin-top:1rem">
-          <li>Mission: right circle ×2 → left circle ×2 → straight out → stop in the orange zone.</li>
-          <li>Constraint: ~6-hour build without lidar / full localization.</li>
-          <li>Outcome: concept in simulation; track not completed on the real car.</li>
-        </ul>
-        <div class="media-grid">
-          <figure class="media-card">
-            <p class="caption-top">Simulation · rush build</p>
-            <video controls playsinline preload="metadata">
-              <source src="/videos/skidpad-sim.mp4" type="video/mp4" />
-            </video>
-            <figcaption>Six-hour skidpad attempt in simulation — enough to test the idea before the real layout diverged.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section id="next" class="section">
-        <span class="badge badge--ok">Led into Autonomous 2027</span>
-        <h2 class="section__title">What this season exposed</h2>
-        <div class="section__rule"></div>
-        <div class="card prose">
-          <p>
-            Mission logic without strong sensing and localization only goes so
-            far once cone layouts leave the simulator. Acceleration proved the
-            control side; skidpad showed the ceiling.
-          </p>
-          <p>
-            That gap is the brief for
-            <a href="/projects/fs-ai-2027.html">Formula Student Autonomous 2027</a>:
-            LiDAR cone centres, a shared <code>base_footprint</code> origin, new
-            camera–LiDAR fusion, then localization and the full mission set.
-          </p>
-        </div>
-      </section>
-
-      <section id="stack" class="section">
-        <h2 class="section__title">Stack (high level)</h2>
-        <div class="section__rule"></div>
-        <div class="card prose">
-          <p>
-            Work sat in a ROS 2 autonomy stack: trajectories in, Ackermann-style
-            commands out, with simulation for iteration and a real vehicle for the
-            final test. Proprietary team source is not published here.
-          </p>
-        </div>
-        <ul class="tags">
-          <li>ROS 2 Humble</li>
-          <li>Planning &amp; control</li>
-          <li>Ackermann command interface</li>
-          <li>Odometry / EKF</li>
-          <li>Gazebo simulation</li>
-          <li>Docker</li>
-        </ul>
-      </section>
-
-      <footer class="footer">
-        <p>Portfolio write-up only — no proprietary Formula Student team code.</p>
-      </footer>
-    </div>
+  </header>
+  <main class="main">
+    <section class="section">
+      <div class="container" data-aos="fade-up">
+        
+  <div class="section-title"><h2>Formula Student Autonomous 2026</h2>
+  <p>Planning and control — first UHRA acceleration point, skidpad lessons, and the sensing gap that became 2027.</p></div>
+  <span class="badge badge--ok">UHRA · first acceleration point</span>
+  <h3>Acceleration planning &amp; control</h3>
+  <p>Keep the car in the cone corridor, correct gently, stop cleanly. After real-car runs we softened steering in sim. UHRA scored its first acceleration point — completed, if not quick.</p>
+  <div class="media-grid">
+    <figure class="media-card"><p class="caption-top">Simulation</p><video controls playsinline preload="metadata"><source src="/videos/acceleration-sim.mp4" type="video/mp4"></video><figcaption>Updated after real-car lessons.</figcaption></figure>
+    <figure class="media-card"><p class="caption-top">Real car</p><video controls playsinline preload="metadata"><source src="/videos/acceleration-real.mp4" type="video/mp4"></video><figcaption>First UHRA acceleration point.</figcaption></figure>
   </div>
-  <script src="/site.js"></script>
+  <span class="badge badge--warn">Built in ~6 hours</span>
+  <h3>Skidpad attempt</h3>
+  <p>Figure-eight rush build without lidar / full localization. Concept in sim; real cone layout diverged and the track was not completed on the day.</p>
+  <div class="media-grid">
+    <figure class="media-card"><p class="caption-top">Skidpad sim</p><video controls playsinline preload="metadata"><source src="/videos/skidpad-sim.mp4" type="video/mp4"></video><figcaption>Six-hour skidpad attempt in simulation.</figcaption></figure>
+  </div>
+  <h3>Aftermath</h3>
+  <p>That gap is the brief for <a href="/projects/fs-ai-2027.html">Formula Student Autonomous 2027</a>: LiDAR centres, shared <code>base_footprint</code>, new fusion, then localization.</p>
+  <ul class="tags"><li>ROS 2 Humble</li><li>Planning &amp; control</li><li>Ackermann</li><li>Gazebo</li><li>Docker</li></ul>
+  
+      </div>
+    </section>
+  </main>
+  <footer id="footer" class="footer dark-background">
+    <div class="container"><div class="copyright text-center"><p>Portfolio write-up only — no proprietary team code.</p></div></div>
+  </footer>
+  <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/main.js"></script>
 </body>
 </html>

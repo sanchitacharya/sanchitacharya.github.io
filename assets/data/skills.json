@@ -1,0 +1,699 @@
+{
+  "updated": "2026-12-07",
+  "source": "portfolio",
+  "skills": [
+    {
+      "id": "250f77dca2414016ac776ef4294cd691",
+      "name": "Software",
+      "parent": null,
+      "rating": null,
+      "target": null,
+      "blurb": "Code that runs robots and tools \u2014 ROS, Python, C++, perception and planning."
+    },
+    {
+      "id": "14ed897d8b8b47f88064d2d42cbb7c75",
+      "name": "Systems",
+      "parent": null,
+      "rating": null,
+      "target": null,
+      "blurb": "Holding the stack together: requirements, integration, frames, and delivery."
+    },
+    {
+      "id": "d6eb14afe82b4168a638071e84e44f52",
+      "name": "Mechanical",
+      "parent": null,
+      "rating": null,
+      "target": null,
+      "blurb": "CAD, fabrication, and physical prototyping around robots and vehicles."
+    },
+    {
+      "id": "fcdb1d46b3b34c6d9194762b79af1fa7",
+      "name": "Electrical",
+      "parent": null,
+      "rating": null,
+      "target": null,
+      "blurb": "Sensors, embedded boards, and wiring that connect the robot to the world."
+    },
+    {
+      "id": "93e9b79ba3244a45806d021b92098267",
+      "name": "Other",
+      "parent": null,
+      "rating": null,
+      "target": null,
+      "blurb": "Supporting skills: drones, outreach, and communication."
+    },
+    {
+      "id": "dd4bb5f49d294368bb0803727130a005",
+      "name": "ROS 2",
+      "parent": "250f77dca2414016ac776ef4294cd691",
+      "rating": 4,
+      "target": null,
+      "blurb": "Humble/Jazzy nodes, TF, launch, and package structure for autonomy stacks."
+    },
+    {
+      "id": "b14073259ae14d22842769d527e36252",
+      "name": "tf2 / frames",
+      "parent": "dd4bb5f49d294368bb0803727130a005",
+      "rating": 4,
+      "target": null,
+      "blurb": "Static and dynamic transforms; base_footprint as stack origin."
+    },
+    {
+      "id": "7d00576688604a92ac5401698c4d6f5d",
+      "name": "PointCloud2",
+      "parent": "dd4bb5f49d294368bb0803727130a005",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Velodyne clouds, publishing cone centres as PointCloud2."
+    },
+    {
+      "id": "7f0d28266ff64ca8abd39dfd3d02a2b6",
+      "name": "Launch / params",
+      "parent": "dd4bb5f49d294368bb0803727130a005",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Composable launch files and runtime parameters."
+    },
+    {
+      "id": "a0cc7832bee145008eb068d9b4f84bf1",
+      "name": "Python",
+      "parent": "250f77dca2414016ac776ef4294cd691",
+      "rating": 4,
+      "target": null,
+      "blurb": "Primary language for perception nodes, tooling, and scripting."
+    },
+    {
+      "id": "cc2122570a4b4b3c90cb950f673a97c7",
+      "name": "NumPy / SciPy",
+      "parent": "a0cc7832bee145008eb068d9b4f84bf1",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Array maths for clustering, geometry, and filtering."
+    },
+    {
+      "id": "64fa7ac5d2c9449cbe4ce467650a66b6",
+      "name": "OpenCV",
+      "parent": "a0cc7832bee145008eb068d9b4f84bf1",
+      "rating": 3,
+      "target": null,
+      "blurb": "Image handling and vision utilities around YOLO pipelines."
+    },
+    {
+      "id": "034b920f1fdd422b87d5d6582bc315ce",
+      "name": "C++",
+      "parent": "250f77dca2414016ac776ef4294cd691",
+      "rating": 3,
+      "target": null,
+      "blurb": "ROS 2 nodes and performance-sensitive tracking/localization work."
+    },
+    {
+      "id": "33d0120dd7f4425f880ab1355d359a1a",
+      "name": "Eigen",
+      "parent": "034b920f1fdd422b87d5d6582bc315ce",
+      "rating": 2.5,
+      "target": null,
+      "blurb": "Linear algebra for tracking and localization prototypes."
+    },
+    {
+      "id": "d4b6928172ae4203b8d3193ddcbbf741",
+      "name": "Perception / Computer Vision",
+      "parent": "250f77dca2414016ac776ef4294cd691",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Cone detection, tracking, and camera\u2013LiDAR fusion design."
+    },
+    {
+      "id": "a5748c1c35a24a73b32e400f24f1e332",
+      "name": "LiDAR cone detection",
+      "parent": "d4b6928172ae4203b8d3193ddcbbf741",
+      "rating": 4,
+      "target": null,
+      "blurb": "FOV crop, sector/bin ground, DBSCAN, r(h) centre estimation on VLP-16."
+    },
+    {
+      "id": "2df505fd965347ca9ca62dfa81c43dac",
+      "name": "DBSCAN clustering",
+      "parent": "d4b6928172ae4203b8d3193ddcbbf741",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "XY clustering of object points for cone hypotheses."
+    },
+    {
+      "id": "35ccc0fdadec41b4b39ba4d097fbe63d",
+      "name": "YOLO / ONNX",
+      "parent": "d4b6928172ae4203b8d3193ddcbbf741",
+      "rating": 3,
+      "target": null,
+      "blurb": "Cone colour/class from camera; ONNX Runtime inference."
+    },
+    {
+      "id": "d3fcbb6b6b1a4260b52816fe4007cc33",
+      "name": "Camera\u2013LiDAR fusion",
+      "parent": "d4b6928172ae4203b8d3193ddcbbf741",
+      "rating": 3,
+      "target": null,
+      "blurb": "Matching camera detections to LiDAR centres in base_footprint."
+    },
+    {
+      "id": "4e88496f2e0241dc90da5e895794207b",
+      "name": "Multi-object tracking",
+      "parent": "d4b6928172ae4203b8d3193ddcbbf741",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Stable IDs for robots and ball in STRIDE field coordinates."
+    },
+    {
+      "id": "91d7c03f7eaa4e20954488eee6560c63",
+      "name": "Planning & Control",
+      "parent": "250f77dca2414016ac776ef4294cd691",
+      "rating": 4,
+      "target": null,
+      "blurb": "Mission trajectories and Ackermann-style control for FS-AI."
+    },
+    {
+      "id": "11cb33e234844f49b4575cfe78c3cda6",
+      "name": "Acceleration control",
+      "parent": "91d7c03f7eaa4e20954488eee6560c63",
+      "rating": 4,
+      "target": null,
+      "blurb": "Corridor tracking and stop logic; UHRA first acceleration point."
+    },
+    {
+      "id": "8d7ba6d101214cfab5c537528cbd3dc6",
+      "name": "Skidpad mission logic",
+      "parent": "91d7c03f7eaa4e20954488eee6560c63",
+      "rating": 3,
+      "target": null,
+      "blurb": "Figure-eight rush build in simulation."
+    },
+    {
+      "id": "960767928632471fae75774f12efd0d6",
+      "name": "Ackermann interface",
+      "parent": "91d7c03f7eaa4e20954488eee6560c63",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Steering and speed commands for the FS car."
+    },
+    {
+      "id": "5d481f595e7644c097da99a1e85274d0",
+      "name": "Localization",
+      "parent": "250f77dca2414016ac776ef4294cd691",
+      "rating": 3,
+      "target": null,
+      "blurb": "Ego pose for racing and humanoids; lidar+IMU next."
+    },
+    {
+      "id": "c9705d4e680d4985adb7e35fe1872099",
+      "name": "Odometry + landmarks",
+      "parent": "5d481f595e7644c097da99a1e85274d0",
+      "rating": 3,
+      "target": null,
+      "blurb": "OP3 localization with goalpost anchors and IMU heading."
+    },
+    {
+      "id": "4b6f1de4eaba41c8a69a9f3b5c051f4a",
+      "name": "Kalman filtering",
+      "parent": "5d481f595e7644c097da99a1e85274d0",
+      "rating": 3,
+      "target": null,
+      "blurb": "Filtering for tracking and pose estimates."
+    },
+    {
+      "id": "93c2e6bca7cf4d6ca453821e72e10f4d",
+      "name": "SLAM / LiDAR-inertial",
+      "parent": "5d481f595e7644c097da99a1e85274d0",
+      "rating": 2.5,
+      "target": null,
+      "blurb": "Fast-LIO-class approaches as 2027 starting point."
+    },
+    {
+      "id": "83546b09289e427485a72a3c5d79a43b",
+      "name": "Simulation",
+      "parent": "250f77dca2414016ac776ef4294cd691",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Iterate missions and perception before the real car/robot."
+    },
+    {
+      "id": "94ee9aa873404b78b35d4a8b4cdf41a4",
+      "name": "Gazebo / EUFS",
+      "parent": "83546b09289e427485a72a3c5d79a43b",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "FS sim worlds and sensor plugs."
+    },
+    {
+      "id": "5fc365ccec5c47e4b0f83298de4c6f5e",
+      "name": "CarMaker / IPG",
+      "parent": "83546b09289e427485a72a3c5d79a43b",
+      "rating": 3,
+      "target": null,
+      "blurb": "Vehicle dynamics and track testing for UHRA."
+    },
+    {
+      "id": "208621ffe0f045119101f915bd50b710",
+      "name": "Webots",
+      "parent": "83546b09289e427485a72a3c5d79a43b",
+      "rating": 3,
+      "target": null,
+      "blurb": "OP3 humanoid sim for STRIDE."
+    },
+    {
+      "id": "7d3b224449b44ff0aada549c45cb1b63",
+      "name": "RViz",
+      "parent": "83546b09289e427485a72a3c5d79a43b",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Debug TF, clouds, and markers."
+    },
+    {
+      "id": "43d5254998a34d3b9815a59886b70bc4",
+      "name": "Dev Environment",
+      "parent": "250f77dca2414016ac776ef4294cd691",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Linux workflows for robotics software."
+    },
+    {
+      "id": "4c4171a4525b435781f1ce18beaff752",
+      "name": "Git",
+      "parent": "43d5254998a34d3b9815a59886b70bc4",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Branching, PRs, and team collaboration."
+    },
+    {
+      "id": "c8d25914ccba4d54a75f9c97c8494ecc",
+      "name": "Docker",
+      "parent": "43d5254998a34d3b9815a59886b70bc4",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "UHRA workspace containers and GPU bring-up."
+    },
+    {
+      "id": "3703e9ecf834418da2879264724af6c4",
+      "name": "Linux",
+      "parent": "43d5254998a34d3b9815a59886b70bc4",
+      "rating": 4,
+      "target": null,
+      "blurb": "Daily driver for ROS development."
+    },
+    {
+      "id": "15eab1b1ca914f4bb018a69c3178746a",
+      "name": "Systems Engineering",
+      "parent": "14ed897d8b8b47f88064d2d42cbb7c75",
+      "rating": 3,
+      "target": null,
+      "blurb": "Interfaces, frames, and end-to-end autonomy loop ownership."
+    },
+    {
+      "id": "6c2b59be3d2e42329f4aeb7c6370e5e7",
+      "name": "Integration & Bring-up",
+      "parent": "14ed897d8b8b47f88064d2d42cbb7c75",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Wiring sim, TF, and sensors into a runnable stack."
+    },
+    {
+      "id": "ae2af17994f641c0905e8e249debe8d2",
+      "name": "Requirements / ICDs",
+      "parent": "14ed897d8b8b47f88064d2d42cbb7c75",
+      "rating": 2.5,
+      "target": null,
+      "blurb": "Clear contracts between perception, loc, planning, control."
+    },
+    {
+      "id": "d3c6b5404158479c8c6235234dad6e6e",
+      "name": "Technical Communication",
+      "parent": "14ed897d8b8b47f88064d2d42cbb7c75",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Portfolio write-ups, team docs, and mentoring workshops."
+    },
+    {
+      "id": "73f9f9cb3bfc4627b65618b6cc91bd08",
+      "name": "Project Management",
+      "parent": "14ed897d8b8b47f88064d2d42cbb7c75",
+      "rating": 3,
+      "target": null,
+      "blurb": "Software Lead planning for FS-AI 2027 delivery."
+    },
+    {
+      "id": "ec7847cf28ce450f8199cd8b619cc0ac",
+      "name": "Verification in sim vs real",
+      "parent": "14ed897d8b8b47f88064d2d42cbb7c75",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Closing gaps between sim stop zones/cone layouts and asphalt."
+    },
+    {
+      "id": "867251f986024963b11b062a63b348d3",
+      "name": "CAD (Fusion 360)",
+      "parent": "d6eb14afe82b4168a638071e84e44f52",
+      "rating": 3,
+      "target": null,
+      "blurb": "Parts and mounts for student robotics work."
+    },
+    {
+      "id": "4e99122ad9024cddbd96b5b2c9c1d2b7",
+      "name": "3D Printing",
+      "parent": "d6eb14afe82b4168a638071e84e44f52",
+      "rating": 3,
+      "target": null,
+      "blurb": "Rapid prototypes for robots and fixtures."
+    },
+    {
+      "id": "c8fd72420158470685703caca1ad3d8a",
+      "name": "Shop & Prototyping",
+      "parent": "d6eb14afe82b4168a638071e84e44f52",
+      "rating": 2.5,
+      "target": null,
+      "blurb": "Build and iterate physical prototypes."
+    },
+    {
+      "id": "c009bb6d21904832b584147d97051255",
+      "name": "Kinematics (basic)",
+      "parent": "d6eb14afe82b4168a638071e84e44f52",
+      "rating": 2.5,
+      "target": null,
+      "blurb": "Robot motion concepts for humanoids and Ackermann vehicles."
+    },
+    {
+      "id": "e05ae57f0eb547eaac0ae383f020cecf",
+      "name": "Sensors (LiDAR / camera / IMU)",
+      "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "VLP-16, ZED, OAK-D, IMU in the autonomy loop."
+    },
+    {
+      "id": "aaad9e9bdf23421b8278bc2b9fa5ea3a",
+      "name": "Embedded / microcontrollers",
+      "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
+      "rating": 2.5,
+      "target": null,
+      "blurb": "Board-level bring-up and simple firmware where needed."
+    },
+    {
+      "id": "ea34db724b374d029ec04b67e98bd07b",
+      "name": "PCB (DesignSpark)",
+      "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
+      "rating": 2,
+      "target": null,
+      "blurb": "Basic PCB design coursework and hobby work."
+    },
+    {
+      "id": "a7b9f41caf2d421d9a7291c1442ca8cf",
+      "name": "Drone electronics",
+      "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
+      "rating": 3,
+      "target": null,
+      "blurb": "Building and configuring DIY drone stacks."
+    },
+    {
+      "id": "88751ec34a7b4681b4f452ac63075452",
+      "name": "Drones (build & fly)",
+      "parent": "93e9b79ba3244a45806d021b92098267",
+      "rating": 3,
+      "target": null,
+      "blurb": "QGroundControl / Mission Planner configuration and flight."
+    },
+    {
+      "id": "4555f0f0d55b413487ac447c5d1742fa",
+      "name": "Teaching / outreach",
+      "parent": "93e9b79ba3244a45806d021b92098267",
+      "rating": 3,
+      "target": null,
+      "blurb": "Workshops in drones, 3D printing, Girls in Robotics & AI."
+    },
+    {
+      "id": "4e0bb3791bb24f82bd7e963c6430523b",
+      "name": "Public speaking / events",
+      "parent": "93e9b79ba3244a45806d021b92098267",
+      "rating": 2.5,
+      "target": null,
+      "blurb": "Conference and programme logistics support."
+    }
+  ],
+  "projects": [
+    {
+      "id": "18e6b26fc47041deb09e471e0dabdc61",
+      "name": "Formula Student Autonomous 2027",
+      "blurb": "LiDAR cone centres, shared vehicle frames, and a new camera\u2013LiDAR fusion design.",
+      "organization": "UHRA",
+      "start": "2026-09-01",
+      "end": null,
+      "link": null,
+      "code": null,
+      "featured": true,
+      "skills": [
+        "a5748c1c35a24a73b32e400f24f1e332",
+        "2df505fd965347ca9ca62dfa81c43dac",
+        "b14073259ae14d22842769d527e36252",
+        "7d00576688604a92ac5401698c4d6f5d",
+        "d3fcbb6b6b1a4260b52816fe4007cc33",
+        "35ccc0fdadec41b4b39ba4d097fbe63d",
+        "dd4bb5f49d294368bb0803727130a005",
+        "a0cc7832bee145008eb068d9b4f84bf1",
+        "5fc365ccec5c47e4b0f83298de4c6f5e",
+        "c8d25914ccba4d54a75f9c97c8494ecc",
+        "6c2b59be3d2e42329f4aeb7c6370e5e7"
+      ],
+      "interests": [],
+      "cover": null,
+      "videos": 0,
+      "page": "projects/fs-ai-2027.html",
+      "photos": 0,
+      "docs": []
+    },
+    {
+      "id": "e072732fc1f84a259de763023a14700c",
+      "name": "Formula Student Autonomous 2026",
+      "blurb": "Acceleration planning/control (first UHRA point) and a rush skidpad build.",
+      "organization": "UHRA",
+      "start": "2026-02-01",
+      "end": "2026-08-01",
+      "link": null,
+      "code": null,
+      "featured": true,
+      "skills": [
+        "11cb33e234844f49b4575cfe78c3cda6",
+        "8d7ba6d101214cfab5c537528cbd3dc6",
+        "91d7c03f7eaa4e20954488eee6560c63",
+        "960767928632471fae75774f12efd0d6",
+        "94ee9aa873404b78b35d4a8b4cdf41a4",
+        "dd4bb5f49d294368bb0803727130a005",
+        "ec7847cf28ce450f8199cd8b619cc0ac"
+      ],
+      "interests": [],
+      "cover": null,
+      "videos": 3,
+      "page": "projects/fs-ai.html",
+      "photos": 0,
+      "docs": []
+    },
+    {
+      "id": "6fad761112774cf3abca4eb100613a2b",
+      "name": "STRIDE",
+      "blurb": "Multi-object tracking and odometry-based localization for OP3 humanoids.",
+      "organization": "University of Hertfordshire",
+      "start": "2025-11-01",
+      "end": null,
+      "link": null,
+      "code": null,
+      "featured": true,
+      "skills": [
+        "4e88496f2e0241dc90da5e895794207b",
+        "c9705d4e680d4985adb7e35fe1872099",
+        "4b6f1de4eaba41c8a69a9f3b5c051f4a",
+        "034b920f1fdd422b87d5d6582bc315ce",
+        "208621ffe0f045119101f915bd50b710",
+        "7d3b224449b44ff0aada549c45cb1b63",
+        "e05ae57f0eb547eaac0ae383f020cecf"
+      ],
+      "interests": [],
+      "cover": null,
+      "videos": 2,
+      "page": "projects/robot-football.html",
+      "photos": 2,
+      "docs": []
+    },
+    {
+      "id": "df0e45de2975420e86afba7b0ad7ca05",
+      "name": "PID Line Follower",
+      "blurb": "Thymio PID line follower tuned over 15+ runs.",
+      "organization": "University coursework",
+      "start": "2025-01-01",
+      "end": "2025-06-01",
+      "link": "https://github.com/sanchitacharya/pid_line_follower",
+      "code": "https://github.com/sanchitacharya/pid_line_follower",
+      "featured": false,
+      "skills": [
+        "a0cc7832bee145008eb068d9b4f84bf1",
+        "91d7c03f7eaa4e20954488eee6560c63"
+      ],
+      "interests": [],
+      "cover": null,
+      "videos": 0,
+      "page": null,
+      "photos": 0,
+      "docs": []
+    }
+  ],
+  "experience": [
+    {
+      "id": "b8e069f6eb4a4f758df108a4b19b8dba",
+      "name": "Software Lead",
+      "blurb": "Leading UHRA software toward FS-AI 2027.",
+      "organization": "UH Racing Autonomous (UHRA)",
+      "start": "2026-02-01",
+      "end": null,
+      "kind": "work",
+      "role": "Software Lead",
+      "location": "Hatfield, UK",
+      "skills": [
+        "a5748c1c35a24a73b32e400f24f1e332",
+        "2df505fd965347ca9ca62dfa81c43dac",
+        "b14073259ae14d22842769d527e36252",
+        "7d00576688604a92ac5401698c4d6f5d",
+        "d3fcbb6b6b1a4260b52816fe4007cc33",
+        "35ccc0fdadec41b4b39ba4d097fbe63d",
+        "dd4bb5f49d294368bb0803727130a005",
+        "a0cc7832bee145008eb068d9b4f84bf1",
+        "5fc365ccec5c47e4b0f83298de4c6f5e",
+        "c8d25914ccba4d54a75f9c97c8494ecc",
+        "6c2b59be3d2e42329f4aeb7c6370e5e7",
+        "11cb33e234844f49b4575cfe78c3cda6",
+        "8d7ba6d101214cfab5c537528cbd3dc6",
+        "91d7c03f7eaa4e20954488eee6560c63",
+        "960767928632471fae75774f12efd0d6",
+        "94ee9aa873404b78b35d4a8b4cdf41a4",
+        "dd4bb5f49d294368bb0803727130a005",
+        "ec7847cf28ce450f8199cd8b619cc0ac"
+      ],
+      "interests": [],
+      "details": [
+        "First UHRA acceleration point",
+        "LiDAR cone detection in base_footprint",
+        "Software Lead since Sept 2026"
+      ],
+      "logo": null
+    },
+    {
+      "id": "4d89abaffdd94bc89fd357ddd6efe66e",
+      "name": "Robotics Engineer",
+      "blurb": "Tracking and localization for humanoid football research.",
+      "organization": "STRIDE",
+      "start": "2025-11-01",
+      "end": null,
+      "kind": "work",
+      "role": "Robotics Engineer",
+      "location": "Hatfield, UK",
+      "skills": [
+        "4e88496f2e0241dc90da5e895794207b",
+        "c9705d4e680d4985adb7e35fe1872099",
+        "4b6f1de4eaba41c8a69a9f3b5c051f4a",
+        "034b920f1fdd422b87d5d6582bc315ce",
+        "208621ffe0f045119101f915bd50b710",
+        "7d3b224449b44ff0aada549c45cb1b63",
+        "e05ae57f0eb547eaac0ae383f020cecf"
+      ],
+      "interests": [],
+      "details": [
+        "Multi-object tracking on OAK-D",
+        "Odometry-based localization in Webots"
+      ],
+      "logo": null
+    },
+    {
+      "id": "af10010953084896bff2ced41fec7987",
+      "name": "R&D Intern",
+      "blurb": "Robotics and applied AI projects plus outreach.",
+      "organization": "Robotics Association of Nepal",
+      "start": "2024-06-01",
+      "end": "2025-02-01",
+      "kind": "work",
+      "role": "R&D Intern",
+      "location": "Lalitpur, Nepal",
+      "skills": [
+        "88751ec34a7b4681b4f452ac63075452",
+        "4555f0f0d55b413487ac447c5d1742fa",
+        "4e99122ad9024cddbd96b5b2c9c1d2b7",
+        "4e0bb3791bb24f82bd7e963c6430523b"
+      ],
+      "interests": [],
+      "details": [
+        "Drone afforestation and object detection",
+        "Workshops and Girls in Robotics & AI"
+      ],
+      "logo": null
+    },
+    {
+      "id": "bfef797a1ccf4d0fac371d1acd3227f3",
+      "name": "BEng Robotics and AI",
+      "blurb": "University of Hertfordshire.",
+      "organization": "University of Hertfordshire",
+      "start": "2025-09-01",
+      "end": "2028-06-01",
+      "kind": "education",
+      "role": "BEng (Hons)",
+      "location": "Hatfield, UK",
+      "skills": [
+        "dd4bb5f49d294368bb0803727130a005",
+        "a0cc7832bee145008eb068d9b4f84bf1",
+        "034b920f1fdd422b87d5d6582bc315ce",
+        "867251f986024963b11b062a63b348d3"
+      ],
+      "interests": [],
+      "details": [
+        "Seeking placement 2027\u201328"
+      ],
+      "logo": null
+    }
+  ],
+  "interests": [
+    {
+      "id": "cb758149234345fb80277e6473ccc066",
+      "name": "Autonomous racing",
+      "blurb": "Formula Student driverless missions.",
+      "skills": [
+        "a5748c1c35a24a73b32e400f24f1e332",
+        "2df505fd965347ca9ca62dfa81c43dac",
+        "b14073259ae14d22842769d527e36252",
+        "7d00576688604a92ac5401698c4d6f5d",
+        "d3fcbb6b6b1a4260b52816fe4007cc33"
+      ],
+      "projects": [
+        "18e6b26fc47041deb09e471e0dabdc61",
+        "e072732fc1f84a259de763023a14700c"
+      ]
+    },
+    {
+      "id": "5f3374c997214d50b87b26ca1ca59ada",
+      "name": "Humanoid robotics",
+      "blurb": "Perception and localization for OP3.",
+      "skills": [
+        "4e88496f2e0241dc90da5e895794207b",
+        "c9705d4e680d4985adb7e35fe1872099",
+        "4b6f1de4eaba41c8a69a9f3b5c051f4a",
+        "034b920f1fdd422b87d5d6582bc315ce",
+        "208621ffe0f045119101f915bd50b710",
+        "7d3b224449b44ff0aada549c45cb1b63",
+        "e05ae57f0eb547eaac0ae383f020cecf"
+      ],
+      "projects": [
+        "6fad761112774cf3abca4eb100613a2b"
+      ]
+    },
+    {
+      "id": "9e2b29a6a9274f37aa2d700929c05bb7",
+      "name": "Drones",
+      "blurb": "Build, configure, and fly.",
+      "skills": [
+        "88751ec34a7b4681b4f452ac63075452",
+        "a7b9f41caf2d421d9a7291c1442ca8cf"
+      ],
+      "projects": []
+    }
+  ]
+}

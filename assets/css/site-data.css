@@ -1,0 +1,192 @@
+/* Homepage pieces built from the Notion data (scripts/sync_notion.py writes the HTML into index.html):
+   skill chips under each job/degree, the Skills section preview, and the skill graph slide-out. */
+:root { --rs-mech: #c4541c; --rs-elec: #b08a00; --rs-soft: #1f6fb8; --rs-sys: #7a4bb3; --rs-oth: #2c8a5a; }
+
+/* ---- skill chips ---- */
+.rs-skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem; }
+.rs-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; line-height: 1.2; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 80%); background: var(--surface-color); color: var(--default-color); text-decoration: none; }
+.rs-chip:hover { border-color: var(--accent-color); color: var(--accent-color); }
+.rs-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.rs-mech { background: var(--rs-mech); } .rs-elec { background: var(--rs-elec); } .rs-soft { background: var(--rs-soft); }
+.rs-sys { background: var(--rs-sys); } .rs-oth { background: var(--rs-oth); }
+.rs-more { display: inline-block; margin-top: 0.6rem; font-size: 0.85rem; font-weight: 500; color: var(--accent-color); }
+/* ---- Even spacing: every section is 40px top and bottom (80px between sections), every title sits 40px above its
+   content, and nothing inside a section adds extra space at its end (so all the gaps between sections match) ---- */
+section, .section { padding: 40px 0; }
+.section-title { padding-bottom: 40px; }
+.resume .experience-cards > .experience-card:last-child { margin-bottom: 0; }
+.about .about-content .skills-grid { margin-bottom: 0; }
+.services .service-item { height: 100%; }
+
+/* ---- Resume spacing: Education and Professional Experience share the same edges, with room between them ---- */
+.resume .education-section, .resume .experience-section { padding-left: 0; padding-right: 0; }
+.resume .education-section { margin-bottom: 3.5rem; }
+.resume .section-header { margin-bottom: 1.5rem; }
+.resume .section-header h2 { margin-bottom: 0; }
+
+/* ---- Education: compact cards side by side (one column on phones); a GPA bullet shows as a badge ---- */
+.edu-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.edu-card { background: var(--surface-color); border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%); border-radius: 12px;
+  padding: 1.4rem 1.5rem; display: flex; flex-direction: column; gap: 10px; transition: box-shadow .3s ease; }
+.edu-card:hover { box-shadow: 0 10px 30px color-mix(in srgb, var(--default-color), transparent 92%); }
+.edu-card-head { display: flex; align-items: center; gap: 12px; }
+.edu-card h3 { font-size: 1.1rem; font-weight: 700; margin: 0 0 2px; }
+.edu-card h4 { font-size: 0.9rem; font-weight: 500; margin: 0; color: color-mix(in srgb, var(--default-color), transparent 25%); }
+.edu-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.edu-year { font-size: 0.85rem; font-weight: 600; color: var(--accent-color); background: color-mix(in srgb, var(--accent-color), transparent 90%);
+  padding: 3px 10px; border-radius: 20px; }
+.edu-gpa { font-size: 0.85rem; font-weight: 700; color: #fff; background: var(--accent-color); padding: 3px 10px; border-radius: 20px; letter-spacing: .02em; }
+.edu-card p { margin: 0; font-size: 0.9rem; }
+.edu-card .edu-details { list-style: none; padding: 0; margin: 0; }
+.edu-card .edu-details li { color: color-mix(in srgb, var(--default-color), transparent 30%); font-size: 0.9rem; line-height: 1.5; }
+.edu-card .rs-skills { margin-top: 4px; }
+.edu-card .edu-logo { width: 44px; height: 44px; padding: 4px; margin: 0; vertical-align: 0; border-radius: 8px; }
+.edu-card .edu-logo.logo-initials { font-size: 0.85rem; }
+@media (max-width: 576px) { .edu-cards { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Professional Experience timeline: a row per job on a shared time axis (left / width are % of it) ---- */
+.tl { --tl-label: 240px; --tl-gap: 16px; --tl-line: color-mix(in srgb, var(--default-color), transparent 88%);
+  background: var(--surface-color); border-radius: 12px; padding: 18px 22px 14px; margin-bottom: 32px;
+  box-shadow: 0 4px 24px color-mix(in srgb, var(--default-color), transparent 92%); }
+.tl-axis, .tl-row { display: grid; grid-template-columns: var(--tl-label) minmax(0, 1fr); gap: var(--tl-gap); align-items: center; }
+.tl-years { position: relative; height: 34px; font-size: 0.75rem; color: color-mix(in srgb, var(--default-color), transparent 40%); }
+.tl-years > span { position: absolute; bottom: 0; padding-left: 4px; font-variant-numeric: tabular-nums; }
+.tl-years b { font-weight: 500; }
+.tl-years i { display: none; font-style: normal; }
+.tl-years .tl-today { top: 0; bottom: auto; padding: 0; transform: translateX(-50%); font-weight: 600; color: var(--accent-color); }
+.tl-body { position: relative; }
+.tl-grid { position: absolute; top: 0; bottom: 0; left: calc(var(--tl-label) + var(--tl-gap)); right: 0; pointer-events: none; }
+.tl-grid i { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--tl-line); }
+.tl-grid .tl-today-line { border-left: 2px solid color-mix(in srgb, var(--accent-color), transparent 55%); }
+.tl-rows { list-style: none; margin: 0; padding: 0; }
+.tl-row { padding: 6px 8px; margin: 0 -8px; border-radius: 8px; color: var(--default-color); text-decoration: none; }
+a.tl-row:hover { background: color-mix(in srgb, var(--accent-color), transparent 93%); color: var(--default-color); }
+a.tl-row:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 1px; }
+.tl-label { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.tl-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.tl-label b, .tl-label small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-label b { font-size: 0.9rem; font-weight: 600; color: var(--heading-color); }
+.tl-label small { font-size: 0.75rem; color: color-mix(in srgb, var(--default-color), transparent 35%); }
+.tl-track { position: relative; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--default-color), transparent 95%); }
+.tl-bar { position: absolute; top: 0; bottom: 0; min-width: 6px; border-radius: 6px; background: var(--accent-color); transition: filter .15s ease; }
+a.tl-row:hover .tl-bar { filter: brightness(1.15); }
+/* Current job: fades toward now, with a dot at the end. */
+.tl-now { background: linear-gradient(90deg, var(--accent-color) 55%, color-mix(in srgb, var(--accent-color), #fff 35%)); }
+.tl-now::after { content: ""; position: absolute; right: -4px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--accent-color); }
+.tl-row-edu .tl-track { height: 20px; border-radius: 6px; }
+.tl-edu { background: color-mix(in srgb, var(--accent-color), transparent 78%); border-radius: 6px; display: flex; align-items: center; overflow: hidden; }
+.tl-edu span { padding: 0 6px; font-size: 0.7rem; font-weight: 600; color: var(--heading-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 768px) {
+  .tl { --tl-label: 150px; --tl-gap: 10px; padding: 14px 14px 10px; }
+}
+/* Phones: the name goes above its bar, and years shrink to ’19. */
+@media (max-width: 576px) {
+  .tl-axis, .tl-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .tl-axis > .tl-label { display: none; }
+  .tl-grid { left: 0; }
+  .tl-text { flex-direction: row; gap: 6px; align-items: baseline; }
+  .tl-years b { display: none; }
+  .tl-years i { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) { .tl-bar { transition: none; } }
+
+/* ---- Logos: each job's / school's Notion page icon, or its initials when it has none ---- */
+.exp-logo, .edu-logo, .tl-logo { flex: none; object-fit: contain; border-radius: 6px; background: #fff;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%); }
+.exp-logo { width: 56px; height: 56px; padding: 5px; margin-right: 16px; border-radius: 8px; }
+.edu-logo { width: 28px; height: 28px; padding: 3px; margin-right: 10px; vertical-align: -8px; border-radius: 5px; }
+.tl-logo { width: 28px; height: 28px; padding: 3px; border-radius: 5px; }
+.logo-initials { display: inline-grid; place-items: center; padding: 0; font-family: var(--heading-font); font-weight: 700; letter-spacing: -.02em;
+  color: var(--heading-color); background: color-mix(in srgb, var(--accent-color), transparent 90%); border-color: transparent; }
+.exp-logo.logo-initials { font-size: 1rem; }
+.edu-logo.logo-initials, .tl-logo.logo-initials { font-size: 0.68rem; }
+@media (max-width: 576px) { .exp-logo { width: 46px; height: 46px; margin-right: 12px; } }
+.resume .experience-card .role-info { min-width: 0; }
+
+/* ---- Job cards: the bullets fold away behind a "See more ⌄" button under the dates; clicking the header works too ---- */
+.resume .experience-card { scroll-margin-top: 90px; }
+.resume .experience-card:has(.exp-toggle) .card-header { cursor: pointer; }
+/* Dates and "See more" stacked in the top-right corner. */
+.resume .experience-card .exp-side { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
+/* An outlined pill in the accent colour, so it reads as a button next to the date pill. */
+.exp-toggle { display: inline-flex; align-items: center; gap: 5px; padding: 3px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 55%); background: var(--surface-color);
+  font-size: 0.82rem; font-weight: 600; color: var(--accent-color); transition: background .2s ease, border-color .2s ease; }
+.exp-toggle:hover, .card-header:hover .exp-toggle { background: color-mix(in srgb, var(--accent-color), transparent 90%); border-color: var(--accent-color); }
+.exp-toggle[aria-expanded="true"] { background: color-mix(in srgb, var(--accent-color), transparent 90%); }
+.exp-toggle:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; border-radius: 4px; }
+.exp-toggle i { transition: transform .2s ease; font-size: 0.85em; }
+.exp-toggle[aria-expanded="true"] i { transform: rotate(180deg); }
+.exp-toggle .exp-hide, .exp-toggle[aria-expanded="true"] .exp-show { display: none; }
+.exp-toggle[aria-expanded="true"] .exp-hide { display: inline; }
+.resume .experience-card .exp-more { margin-top: 1rem; }
+/* Phones: logo beside the title and company, dates on their own line under the title. */
+@media (max-width: 768px) {
+  .resume .experience-section .experience-cards .experience-card .card-header { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 8px; align-items: center; }
+  .resume .experience-card .card-header .exp-logo { margin: 0; grid-row: span 2; align-self: start; }
+  .resume .experience-card .card-header .role-info { grid-column: 2; }
+  .resume .experience-card .exp-side { grid-column: 2; margin-left: 0; flex-direction: row; align-items: center; flex-wrap: wrap; justify-self: start; }
+  .resume .experience-card .card-header:not(:has(.exp-logo)) { grid-template-columns: minmax(0, 1fr); }
+  .resume .experience-card .card-header:not(:has(.exp-logo)) .role-info, .resume .experience-card .card-header:not(:has(.exp-logo)) .exp-side { grid-column: 1; }
+}
+/* Opened from the timeline: a brief highlight so it's easy to spot. */
+.resume .experience-card.exp-flash { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color), transparent 50%); transition: box-shadow .3s ease; }
+@media (prefers-reduced-motion: reduce) { .exp-toggle i { transition: none; } }
+
+/* ---- Skills section preview ---- */
+.sk-preview { max-width: 980px; margin: 0 auto; background: var(--surface-color); border-radius: 12px; padding: 28px 32px;
+  box-shadow: 0 4px 24px color-mix(in srgb, var(--default-color), transparent 92%); display: flex; flex-direction: column; gap: 24px; }
+.sk-stats { display: flex; flex-wrap: wrap; gap: 12px 36px; font-size: 0.85rem; color: color-mix(in srgb, var(--default-color), transparent 30%); }
+.sk-stats b { display: block; font-family: var(--heading-font); font-size: 1.8rem; line-height: 1.1; color: var(--heading-color); font-variant-numeric: tabular-nums; }
+.sk-stats small { font-size: 0.55em; font-weight: 500; color: color-mix(in srgb, var(--default-color), transparent 40%); }
+.sk-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 40px; }
+.sk-cols h3 { font-size: 0.8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--default-color), transparent 35%); margin: 0 0 10px; }
+.sk-cols .rs-skills { margin-top: 0; }
+.sk-disc { display: grid; grid-template-columns: 110px 1fr 32px; align-items: center; gap: 10px; padding: 5px 6px; margin: 0 -6px; border-radius: 6px; color: var(--default-color); text-decoration: none; font-size: 0.9rem; }
+.sk-disc:hover { background: color-mix(in srgb, var(--accent-color), transparent 93%); color: var(--default-color); }
+.sk-name { display: inline-flex; align-items: center; gap: 7px; }
+/* One bar per discipline, a segment per level band (darker = stronger); longer = more skills. */
+.sk-track { display: block; min-width: 0; }
+.sk-mix { display: flex; gap: 2px; height: 10px; min-width: 6px; }
+.sk-mix i { display: block; min-width: 3px; border-radius: 2px; }
+.sk-none { border: 1px dashed color-mix(in srgb, var(--default-color), transparent 50%); }
+.rs-b-mech { border-color: var(--rs-mech); } .rs-b-elec { border-color: var(--rs-elec); } .rs-b-soft { border-color: var(--rs-soft); }
+.rs-b-sys { border-color: var(--rs-sys); } .rs-b-oth { border-color: var(--rs-oth); }
+.sk-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; font-size: 0.75rem; color: color-mix(in srgb, var(--default-color), transparent 35%); }
+.sk-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sk-legend i { width: 14px; height: 9px; border-radius: 2px; }
+.sk-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.85rem; }
+.sk-lv { font-size: 0.75em; font-weight: 600; color: color-mix(in srgb, var(--default-color), transparent 40%); font-variant-numeric: tabular-nums; }
+.sk-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: var(--accent-color); color: var(--contrast-color, #fff); padding: 10px 20px; border-radius: 50px; font-weight: 500; text-decoration: none; }
+.sk-cta:hover { background: color-mix(in srgb, var(--accent-color), #000 15%); color: var(--contrast-color, #fff); }
+@media (max-width: 768px) {
+  .sk-preview { padding: 20px 16px; }
+  .sk-cols { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- pop-ups: skill graph and projects (assets/js/site-popups.js) ---- */
+html.sg-drawer-open, html.sg-drawer-open body { overflow: hidden; }
+.sg-drawer { position: fixed; inset: 0; z-index: 10000; }
+.sg-drawer-backdrop { position: absolute; inset: 0; background: rgba(10, 22, 40, .45); opacity: 0; transition: opacity .25s ease; }
+/* Centered window, the same gap on every side. */
+.sg-drawer-panel { position: absolute; inset: 32px; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px;
+  background: #f7faff; box-shadow: 0 20px 60px rgba(10, 22, 40, .35); opacity: 0; transform: scale(.97); transition: opacity .22s ease, transform .22s ease; }
+.sg-drawer.open .sg-drawer-backdrop { opacity: 1; }
+.sg-drawer.open .sg-drawer-panel { opacity: 1; transform: none; }
+.sg-drawer-bar { display: flex; align-items: center; gap: 14px; padding: 10px 14px 10px 20px; background: #fff; border-bottom: 1px solid #d6e0ec; }
+.sg-drawer-bar h2 { margin: 0 auto 0 0; font-size: 1.15rem; color: var(--heading-color); }
+.sg-drawer-full { font-size: 0.85rem; color: var(--accent-color); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+.sg-drawer-close { width: 38px; height: 38px; display: grid; place-items: center; background: #fff; border: 1px solid #d6e0ec; border-radius: 8px; color: var(--heading-color); font-size: 1rem; cursor: pointer; }
+.sg-drawer-close:hover { border-color: var(--accent-color); color: var(--accent-color); }
+.sg-drawer-close:focus-visible, .sg-drawer-full:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.sg-drawer-body { flex: 1; position: relative; min-height: 0; }
+.sg-drawer-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.sg-drawer-loading { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; margin: 0; color: #5d6f84; background: #f7faff; }
+.sg-drawer.loaded .sg-drawer-loading { display: none; }
+@media (max-width: 768px) {
+  .sg-drawer-panel { inset: 0; border-radius: 0; }
+  .sg-drawer-full { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sg-drawer-backdrop, .sg-drawer-panel { transition: none; } }
