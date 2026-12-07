@@ -22,8 +22,6 @@
     .cw .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
     .cw .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
     .cw .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
-    .cw .lab-list{columns:2;gap:2rem}
-    @media (max-width:700px){.cw .lab-list{columns:1}}
   </style>
 </head>
 <body class="cw">
@@ -47,11 +45,20 @@
 <div class="section-title"><h2>PID Line Follower</h2>
 <p>Introduction to Robotics coursework on a Thymio&nbsp;II — follow a black line smoothly, stop for obstacles, and recover when the track disappears.</p></div>
 <p><strong>My role:</strong> solo build end-to-end. Designed the event loop (buttons → sensors → PID / stop / spin), implemented PD steering in Aseba (Ki left at 0 — no floats and integral wind-up made turns laggy), and tuned gains across 15+ hardware runs.</p>
+
 <div class="media-grid">
   <figure class="media-card"><p class="cap">Hardware test</p><img src="/images/coursework/line-follower/thymio-obstacle.jpg" alt="Thymio on black line facing an obstacle"><figcaption>Thymio on the line with a front obstacle — proximity sensors stop the motors.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Hardware</p><img src="/images/coursework/line-follower/thymio-extra.png" alt="Additional Thymio test photo"><figcaption>Extra hardware shot from the coursework slides.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Demo still</p><img src="/images/coursework/line-follower/demo-thumbnail.jpg" alt="Demo video thumbnail from slides"><figcaption>Still from the demo clip linked in the PowerPoint (Drive file no longer available — drop the .MOV to embed video).</figcaption></figure>
   <figure class="media-card"><p class="cap">Control flow</p><img src="/images/coursework/line-follower/flowchart.png" alt="Line follower flowchart"><figcaption>Event loop: buttons arm the robot; sensors choose stop, spin-to-find-line, or PID.</figcaption></figure>
   <figure class="media-card"><p class="cap">PID steering</p><img src="/images/coursework/line-follower/pid-code.png" alt="PID function screenshot"><figcaption>Error from left/right ground delta; P/I/D → differential motor targets with clamps.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Motor / events</p><img src="/images/coursework/line-follower/motor-code.png" alt="Motor and proximity event code"><figcaption>Obstacle / line-lost handling before calling PID.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Variables</p><img src="/images/coursework/line-follower/vars-code.png" alt="Variables and button handlers"><figcaption>Buttons arm/disarm; timer + LED helpers.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Reactive baseline</p><img src="/images/coursework/line-follower/reactive-code.png" alt="Reactive if-else line follower"><figcaption>Non-PID reactive approach used for comparison (fixed turn speeds → jitter).</figcaption></figure>
+  <figure class="media-card"><p class="cap">Code extra</p><img src="/images/coursework/line-follower/code-extra-1.png" alt="Additional code screenshot"><figcaption>Additional listing from the slides.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Code extra</p><img src="/images/coursework/line-follower/code-extra-2.png" alt="Additional code screenshot"><figcaption>Additional listing from the slides.</figcaption></figure>
 </div>
+
 <h3>What it does</h3>
 <ul>
   <li>Follow a black line with a PID controller on ground proximity sensors.</li>
@@ -60,7 +67,6 @@
 </ul>
 <p><a href="https://github.com/sanchitacharya/pid_line_follower" target="_blank" rel="noopener">Code on GitHub →</a>
  · <a href="/coursework/line-follower/main.txt">Coursework main listing</a></p>
-<p><em>Demo video:</em> not on the site yet — send me the clip and I’ll add it under <code>videos/</code>.</p>
 <ul class="tags"><li>Thymio / Aseba</li><li>PID control</li><li>Proximity sensing</li><li>Embedded robotics</li></ul>
 </div></section></main>
   <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University coursework write-up — designs and results, not full reports.</p></div></div></footer>

@@ -448,7 +448,7 @@
       "parent": "91d7c03f7eaa4e20954488eee6560c63",
       "rating": 3.5,
       "target": null,
-      "blurb": "PID steering for line following; tuned gains on hardware."
+      "blurb": "PID on Thymio line follower and Simulink cascaded pressure/RPM loops."
     },
     {
       "id": "3ed8a75be3934ac8a3429dc3687ca051",
@@ -561,6 +561,46 @@
       "rating": 3,
       "target": null,
       "blurb": "Arduino Uno labs: digital I/O, sensors, and breadboard circuits."
+    },
+    {
+      "id": "06e15b4659eb4677ab1b3990661e3eb8",
+      "name": "Simulink / MATLAB",
+      "parent": "250f77dca2414016ac776ef4294cd691",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Block diagrams, scopes, PID blocks, and plant TFs for control coursework."
+    },
+    {
+      "id": "a8961b916f3742d09e69de52e45a5b71",
+      "name": "Cascaded PID",
+      "parent": "91d7c03f7eaa4e20954488eee6560c63",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Outer pressure / inner RPM loops with actuator limits (Simulink)."
+    },
+    {
+      "id": "9b3c49ee406443538f48ae56f4aaa45d",
+      "name": "Anti-windup",
+      "parent": "91d7c03f7eaa4e20954488eee6560c63",
+      "rating": 3,
+      "target": null,
+      "blurb": "Integral clamping when the actuator saturates \u2014 shown before/after on scopes."
+    },
+    {
+      "id": "26739721623d474a8302b1df213937e1",
+      "name": "Bang-bang / FSM control",
+      "parent": "91d7c03f7eaa4e20954488eee6560c63",
+      "rating": 3,
+      "target": null,
+      "blurb": "Critiqued hysteresis pump control and filter lag on a hydraulic accumulator."
+    },
+    {
+      "id": "d7bdfc8bdd0a4345ba27b73163efed22",
+      "name": "Control Systems Assignment",
+      "parent": "250f77dca2414016ac776ef4294cd691",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Hydraulic redesign + PI bugfix with Simulink scope evidence."
     }
   ],
   "projects": [

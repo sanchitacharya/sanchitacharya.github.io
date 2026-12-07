@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Control Systems | Sanchit Acharya</title>
+  <meta name="description" content="Hydraulic bang-bang critique, dual-loop PID + Kalman redesign, and PI anti-windup fixes in Simulink.">
+  <link href="/favicon.png" rel="icon">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assets/css/main.css" rel="stylesheet">
+  <link href="/assets/css/topnav.css" rel="stylesheet">
+  <link href="/assets/css/skill-graph.css" rel="stylesheet">
+  <style>
+    .cw .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
+    .cw .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
+    .cw .media-card .cap{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
+    .cw .media-card img{width:100%;display:block;background:#111}
+    .cw .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
+    .cw .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+    .cw .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
+  </style>
+</head>
+<body class="cw">
+  <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("sg-embed");</script>
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+      <a href="/index.html" class="logo d-flex align-items-center"></a>
+      <nav id="navmenu" class="navmenu">
+        <a href="/index.html" class="logo d-flex align-items-center justify-content-center"><h1 class="sitename">Sanchit Acharya</h1></a>
+        <ul>
+          <li><a href="/index.html#about">About</a></li>
+          <li><a href="/index.html#skills">Skills</a></li>
+          <li><a href="/skills.html">Skill Graph</a></li>
+          <li><a href="/index.html#projects">Projects</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+    </div>
+  </header>
+  <main class="main"><section class="section"><div class="container" data-aos="fade-up">
+<div class="section-title"><h2>Control Systems Assignment</h2>
+<p>Critique a bang-bang hydraulic pressure controller, propose a dual-loop PID + Kalman redesign, then fix a broken PI plant model (actuator limits, sensor scale, integral wind-up).</p></div>
+<p><strong>My role:</strong> solo Simulink coursework — reverse-engineer the given models, call out control defects with scope evidence, and rebuild cleaner loops with anti-windup and a cascaded pressure/RPM architecture.</p>
+
+<h3>Task 1 — Hydraulic pressure plant</h3>
+<p>Given system keeps accumulator pressure in a 140–170 band with a bang-bang FSM. I treated that as a first prototype, not an industrial solution: single-sensor reliance, motor thrashing, filter lag → overshoot, no rupture/stall checks.</p>
+<div class="media-grid">
+  <figure class="media-card"><p class="cap">Plant schematic</p><img src="/images/coursework/control-systems/hydraulic-circuit.png" alt="Hydraulic circuit with pump, accumulator, valve, cylinder, sensors"><figcaption>Hydraulic layout — pump/accumulator, 4-way valve, cylinder ports A/B, and the three pressure taps used for fault thinking.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Phase 1 · dual-loop PID</p><img src="/images/coursework/control-systems/phase1-dual-loop.png" alt="Cascaded pressure and RPM PID loops in Simulink"><figcaption>Outer pressure PID → required RPM; inner RPM PID → current, with actuator limits. Target 155.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Phase 2 · + Kalman</p><img src="/images/coursework/control-systems/dual-loop-kalman.png" alt="Dual-loop PID with Kalman filters and sensor noise"><figcaption>Same cascade with white-noise mimics and Kalman estimates feeding both loops instead of raw sensors.</figcaption></figure>
+</div>
+
+<h3>Task 2 — PI plant bugs (shown in scopes)</h3>
+<p>Original PI could not hit the command: actuator capped at ±1 while the target was 10, a 0.8 sensor scale left steady-state error, and integral wind-up overshot hard after saturation. Fixes: raise/match limits, drop the bogus scale, clamp anti-windup, then a cleaned PID loop with a setpoint slider.</p>
+<div class="media-grid">
+  <figure class="media-card"><p class="cap">Sensor scale bug</p><img src="/images/coursework/control-systems/scope-sensor-scale.png" alt="Scope settling near 1 instead of target"><figcaption>With actuator ±1 (and/or mismatched scale) the plant never reaches a target of 10.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Before anti-windup</p><img src="/images/coursework/control-systems/scope-before-antiwindup.png" alt="Scope with large overshoot from integral windup"><figcaption>Integral keeps integrating while saturated — peak near ~18 before the step down.</figcaption></figure>
+  <figure class="media-card"><p class="cap">After anti-windup</p><img src="/images/coursework/control-systems/scope-after-antiwindup.png" alt="Scope with reduced overshoot after clamping"><figcaption>Clamping anti-windup cuts the peak (~15) and settles cleaner at the command.</figcaption></figure>
+  <figure class="media-card"><p class="cap">PI step response</p><img src="/images/coursework/control-systems/scope-pi-response.png" alt="Scope showing step to 10 then back to 0"><figcaption>Step to 10 for 10&nbsp;s, then to 0 — overshoot and undershoot visible around each edge.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Cleaned PID loop</p><img src="/images/coursework/control-systems/pid-loop-cleaned.png" alt="Simulink PID loop with slider setpoint and actuator limit"><figcaption>Rebuilt layout: slider setpoint, PID block, actuator limit, plant TF, labelled signals.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Tuned response</p><img src="/images/coursework/control-systems/scope-tuned-pid.png" alt="Scope of tuned plant_output settling near 15"><figcaption>After PID auto-tune — smooth rise with mild overshoot toward the slider setpoint.</figcaption></figure>
+</div>
+
+<ul class="tags"><li>MATLAB / Simulink</li><li>PID / cascaded loops</li><li>Bang-bang critique</li><li>Anti-windup</li><li>Kalman (proposed)</li><li>Hydraulic sensing</li></ul>
+</div></section></main>
+  <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University coursework write-up — designs and results, not full reports.</p></div></div></footer>
+  <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
