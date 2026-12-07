@@ -84,7 +84,7 @@
     const setDisc = (s, k) => { s.disc = k; s.children.forEach(c => setDisc(c, k)); };
     hubs.forEach(h => setDisc(h, HUB_KEYS[h.name] || "oth"));
 
-    const root = d3.hierarchy({ name: "Stephen", kind: "root", children: hubs });
+    const root = d3.hierarchy({ name: "Sanchit", kind: "root", children: hubs });
 
     const nodeById = new Map();
     root.each(n => { if (!n.data.kind) nodeById.set(n.data.id, n); });
@@ -193,10 +193,10 @@
     treeEl.innerHTML = `
       <div class="sg-win-title"><span>SKILL</span><span class="sg-win-x" aria-hidden="true">×</span></div>
       <div class="sg-char">
-        <div class="sg-portrait"><img src="assets/img/misc/stephen_maple.jpg" alt="Stephen's MapleStory-style character" width="735" height="1307"></div>
+        <div class="sg-portrait"><img src="assets/img/profile/photo_of_me.webp" alt="Sanchit Acharya" width="600" height="600"></div>
         <dl class="sg-char-stats">
-          <div><dt>Name</dt><dd>prettygoodengineer</dd></div>
-          <div><dt>Job</dt><dd>Robotics Engineer</dd></div>
+          <div><dt>Name</dt><dd>Sanchit Acharya</dd></div>
+          <div><dt>Job</dt><dd>Robotics Engineering Student</dd></div>
           <div><dt>Skills</dt><dd>${allSkills.length}</dd></div>
           <div><dt>Lv 4+</dt><dd>${learned.filter(n => n.data.rating >= 4).length}</dd></div>
         </dl>
