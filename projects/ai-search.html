@@ -67,13 +67,12 @@
   <figure class="media-card"><p class="cap">A* path</p><img src="/images/coursework/ai-search/astar_path.png" alt="A-star path through a maze"><figcaption>A* path on a generated maze (Manhattan heuristic).</figcaption></figure>
   <figure class="media-card"><p class="cap">BFS path</p><img src="/images/coursework/ai-search/bfs_path.png" alt="BFS path through a maze"><figcaption>BFS explores broadly; still finds an optimal path on unweighted grids.</figcaption></figure>
   <figure class="media-card"><p class="cap">Fair comparison</p><img src="/images/coursework/ai-search/comparison_charts_fair.png" alt="Side-by-side comparison charts"><figcaption>Head-to-head charts used in the write-up.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Comparison set</p><img src="/images/coursework/ai-search/comparison_charts.png" alt="Additional comparison charts"><figcaption>Extra comparison panel from the experiment suite.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Node &amp; time panels</p><img src="/images/coursework/ai-search/comparison_charts.png" alt="Node and time comparison charts"><figcaption>Node-expansion and runtime panels from the experiment suite.</figcaption></figure>
 </div>
 
 <h3>Scale results — nodes expanded</h3>
 <div class="media-grid">
-  <figure class="media-card"><p class="cap">Combined · nodes</p><img src="/images/coursework/ai-search/nodes-scale.png" alt="Nodes explored vs maze size"><figcaption>As mazes grow, A* expands far fewer nodes than BFS on multipath maps.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Combined trials</p><img src="/images/coursework/ai-search/graph_nodes_combined_ourmethod_27pct_10sizes_trials5.png" alt="Nodes combined with trials"><figcaption>Combined single+multi, 5 trials / size.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Combined · nodes</p><img src="/images/coursework/ai-search/nodes-scale.png" alt="Nodes explored vs maze size"><figcaption>Combined single+multi nodes vs maze size (5 trials / size) — A* expands far fewer nodes on multipath maps.</figcaption></figure>
   <figure class="media-card"><p class="cap">Single-path nodes</p><img src="/images/coursework/ai-search/graph_nodes_single.png" alt="Nodes on single-path mazes"><figcaption>Single-path: heuristic barely helps — curves stay close.</figcaption></figure>
   <figure class="media-card"><p class="cap">Multipath nodes</p><img src="/images/coursework/ai-search/graph_nodes_multi.png" alt="Nodes on multipath mazes"><figcaption>Multipath: A* gap opens as branching grows.</figcaption></figure>
   <figure class="media-card"><p class="cap">Single · scale 100</p><img src="/images/coursework/ai-search/graph_nodes_single_scale_27pct_100sizes_fast.png" alt="Single-path nodes across 100 sizes"><figcaption>Single-path scale sweep (fast impl).</figcaption></figure>
@@ -82,8 +81,7 @@
 
 <h3>Scale results — runtime</h3>
 <div class="media-grid">
-  <figure class="media-card"><p class="cap">Combined · time</p><img src="/images/coursework/ai-search/time-scale.png" alt="Runtime vs maze size"><figcaption>With deque/heapq, A* wins on time when the node gap is large enough.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Combined trials</p><img src="/images/coursework/ai-search/graph_time_combined_ourmethod_27pct_10sizes_trials5.png" alt="Time combined with trials"><figcaption>Combined timing, 5 trials / size.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Combined · time</p><img src="/images/coursework/ai-search/time-scale.png" alt="Runtime vs maze size"><figcaption>Combined timing (5 trials / size) — with deque/heapq, A* wins when the node gap is large enough.</figcaption></figure>
   <figure class="media-card"><p class="cap">Single-path time</p><img src="/images/coursework/ai-search/graph_time_single.png" alt="Runtime on single-path mazes"><figcaption>Single-path timing — BFS can still be competitive.</figcaption></figure>
   <figure class="media-card"><p class="cap">Multipath time</p><img src="/images/coursework/ai-search/graph_time_multi.png" alt="Runtime on multipath mazes"><figcaption>Multipath timing — A* pulls ahead.</figcaption></figure>
   <figure class="media-card"><p class="cap">Single · scale 100</p><img src="/images/coursework/ai-search/graph_time_single_scale_27pct_100sizes_fast.png" alt="Single-path time across 100 sizes"><figcaption>Single-path time sweep (fast impl).</figcaption></figure>

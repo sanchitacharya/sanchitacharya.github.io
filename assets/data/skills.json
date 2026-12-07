@@ -133,7 +133,7 @@
     {
       "id": "2df505fd965347ca9ca62dfa81c43dac",
       "name": "DBSCAN clustering",
-      "parent": "d4b6928172ae4203b8d3193ddcbbf741",
+      "parent": "a5748c1c35a24a73b32e400f24f1e332",
       "rating": 3.5,
       "target": null,
       "blurb": "XY clustering of object points for cone hypotheses."
@@ -173,7 +173,7 @@
     {
       "id": "11cb33e234844f49b4575cfe78c3cda6",
       "name": "Acceleration control",
-      "parent": "91d7c03f7eaa4e20954488eee6560c63",
+      "parent": "a70daceda1d1f4ddd62d76e2081daffc",
       "rating": 4,
       "target": null,
       "blurb": "Corridor tracking and stop logic; UHRA first acceleration point."
@@ -181,7 +181,7 @@
     {
       "id": "8d7ba6d101214cfab5c537528cbd3dc6",
       "name": "Skidpad mission logic",
-      "parent": "91d7c03f7eaa4e20954488eee6560c63",
+      "parent": "a70daceda1d1f4ddd62d76e2081daffc",
       "rating": 3,
       "target": null,
       "blurb": "Figure-eight rush build in simulation."
@@ -573,7 +573,7 @@
     {
       "id": "a8961b916f3742d09e69de52e45a5b71",
       "name": "Cascaded PID",
-      "parent": "91d7c03f7eaa4e20954488eee6560c63",
+      "parent": "4764d4e4e8724e3a938cce1d5b81cd4d",
       "rating": 3.5,
       "target": null,
       "blurb": "Outer pressure / inner RPM loops with actuator limits (Simulink)."
@@ -581,7 +581,7 @@
     {
       "id": "9b3c49ee406443538f48ae56f4aaa45d",
       "name": "Anti-windup",
-      "parent": "91d7c03f7eaa4e20954488eee6560c63",
+      "parent": "4764d4e4e8724e3a938cce1d5b81cd4d",
       "rating": 3,
       "target": null,
       "blurb": "Integral clamping when the actuator saturates — shown before/after on scopes."
@@ -589,18 +589,10 @@
     {
       "id": "26739721623d474a8302b1df213937e1",
       "name": "Bang-bang / FSM control",
-      "parent": "91d7c03f7eaa4e20954488eee6560c63",
+      "parent": "e5a025c198d6ab88e0a0eaf7dd390d07",
       "rating": 3,
       "target": null,
       "blurb": "Critiqued hysteresis pump control and filter lag on a hydraulic accumulator."
-    },
-    {
-      "id": "d7bdfc8bdd0a4345ba27b73163efed22",
-      "name": "Control Systems Assignment",
-      "parent": "91d7c03f7eaa4e20954488eee6560c63",
-      "rating": 3.5,
-      "target": null,
-      "blurb": "Hydraulic redesign + PI bugfix with Simulink scope evidence."
     },
     {
       "id": "037ffa9a4499271ebf54c7aae5180839",
@@ -677,7 +669,7 @@
     {
       "id": "b93ab6af5fcfc9d510222af50f6c8442",
       "name": "ONNX Runtime",
-      "parent": "d4b6928172ae4203b8d3193ddcbbf741",
+      "parent": "35ccc0fdadec41b4b39ba4d097fbe63d",
       "rating": 2.5,
       "target": null,
       "blurb": "Running YOLO cone classifiers with ONNX Runtime on the autonomy PC."
@@ -689,6 +681,46 @@
       "rating": 3.5,
       "target": null,
       "blurb": "Velodyne VLP-16 point clouds for cone detection on the FS car."
+    },
+    {
+      "id": "038622a4093d6ee73b31d3caa7379167",
+      "name": "Low-pass derivative filter",
+      "parent": "4764d4e4e8724e3a938cce1d5b81cd4d",
+      "rating": 3.0,
+      "target": null,
+      "blurb": "Filter D-term noise so derivative kicks do not thrash the actuator."
+    },
+    {
+      "id": "132d02ebbccdf6327b57d02becd3c7f5",
+      "name": "Output clamping",
+      "parent": "4764d4e4e8724e3a938cce1d5b81cd4d",
+      "rating": 3.0,
+      "target": null,
+      "blurb": "Clamp PID / cascaded commands to actuator limits before they hit the plant."
+    },
+    {
+      "id": "e391f367bd4b15c1d9ed0cd6c21d2eae",
+      "name": "Gain tuning",
+      "parent": "4764d4e4e8724e3a938cce1d5b81cd4d",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Tune P/I/D (and cascaded loops) on hardware and in Simulink until response is stable."
+    },
+    {
+      "id": "da359e954dd723bc070ec86a85b56e4c",
+      "name": "PD control",
+      "parent": "4764d4e4e8724e3a938cce1d5b81cd4d",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Proportional–derivative steering without integral — used on Thymio where Ki=0 avoided wind-up lag."
+    },
+    {
+      "id": "a70daceda1d1f4ddd62d76e2081daffc",
+      "name": "FS mission logic",
+      "parent": "91d7c03f7eaa4e20954488eee6560c63",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Competition mission behaviours for Formula Student — acceleration, skidpad, and stop logic."
     }
   ],
   "projects": [
@@ -758,7 +790,8 @@
         "6c2b59be3d2e42329f4aeb7c6370e5e7",
         "83546b09289e427485a72a3c5d79a43b",
         "7d3b224449b44ff0aada549c45cb1b63",
-        "5fc365ccec5c47e4b0f83298de4c6f5e"
+        "5fc365ccec5c47e4b0f83298de4c6f5e",
+        "a70daceda1d1f4ddd62d76e2081daffc"
       ],
       "interests": [],
       "cover": null,
@@ -819,7 +852,10 @@
         "a0cc7832bee145008eb068d9b4f84bf1",
         "e5a025c198d6ab88e0a0eaf7dd390d07",
         "d3c6b5404158479c8c6235234dad6e6e",
-        "aaad9e9bdf23421b8278bc2b9fa5ea3a"
+        "aaad9e9bdf23421b8278bc2b9fa5ea3a",
+        "da359e954dd723bc070ec86a85b56e4c",
+        "e391f367bd4b15c1d9ed0cd6c21d2eae",
+        "132d02ebbccdf6327b57d02becd3c7f5"
       ],
       "interests": [],
       "cover": "images/coursework/line-follower/thymio-obstacle.jpg",
@@ -933,9 +969,11 @@
         "4764d4e4e8724e3a938cce1d5b81cd4d",
         "91d7c03f7eaa4e20954488eee6560c63",
         "4b6f1de4eaba41c8a69a9f3b5c051f4a",
-        "d7bdfc8bdd0a4345ba27b73163efed22",
         "15240683937b4f4aa6a15d5ea4791654",
-        "d3c6b5404158479c8c6235234dad6e6e"
+        "d3c6b5404158479c8c6235234dad6e6e",
+        "038622a4093d6ee73b31d3caa7379167",
+        "132d02ebbccdf6327b57d02becd3c7f5",
+        "e391f367bd4b15c1d9ed0cd6c21d2eae"
       ],
       "interests": [],
       "cover": null,
