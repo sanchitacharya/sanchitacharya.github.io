@@ -8,7 +8,7 @@
       "parent": null,
       "rating": null,
       "target": null,
-      "blurb": "Code that runs robots and tools \u2014 ROS, Python, C++, perception and planning."
+      "blurb": "Code that runs robots and tools — ROS, Python, C++, perception and planning."
     },
     {
       "id": "14ed897d8b8b47f88064d2d42cbb7c75",
@@ -77,7 +77,7 @@
     {
       "id": "a0cc7832bee145008eb068d9b4f84bf1",
       "name": "Python",
-      "parent": "250f77dca2414016ac776ef4294cd691",
+      "parent": "037ffa9a4499271ebf54c7aae5180839",
       "rating": 4,
       "target": null,
       "blurb": "Primary language for perception nodes, tooling, and scripting."
@@ -93,7 +93,7 @@
     {
       "id": "64fa7ac5d2c9449cbe4ce467650a66b6",
       "name": "OpenCV",
-      "parent": "a0cc7832bee145008eb068d9b4f84bf1",
+      "parent": "d4b6928172ae4203b8d3193ddcbbf741",
       "rating": 3,
       "target": null,
       "blurb": "Image handling and vision utilities around YOLO pipelines."
@@ -101,7 +101,7 @@
     {
       "id": "034b920f1fdd422b87d5d6582bc315ce",
       "name": "C++",
-      "parent": "250f77dca2414016ac776ef4294cd691",
+      "parent": "037ffa9a4499271ebf54c7aae5180839",
       "rating": 3,
       "target": null,
       "blurb": "ROS 2 nodes and performance-sensitive tracking/localization work."
@@ -120,7 +120,7 @@
       "parent": "250f77dca2414016ac776ef4294cd691",
       "rating": 3.5,
       "target": null,
-      "blurb": "Cone detection, tracking, and camera\u2013LiDAR fusion design."
+      "blurb": "Cone detection, tracking, and camera–LiDAR fusion design."
     },
     {
       "id": "a5748c1c35a24a73b32e400f24f1e332",
@@ -148,7 +148,7 @@
     },
     {
       "id": "d3fcbb6b6b1a4260b52816fe4007cc33",
-      "name": "Camera\u2013LiDAR fusion",
+      "name": "Camera–LiDAR fusion",
       "parent": "d4b6928172ae4203b8d3193ddcbbf741",
       "rating": 3,
       "target": null,
@@ -277,7 +277,7 @@
     {
       "id": "4c4171a4525b435781f1ce18beaff752",
       "name": "Git",
-      "parent": "43d5254998a34d3b9815a59886b70bc4",
+      "parent": "e30ca854c4bfeb32504fc5a1e0d2c426",
       "rating": 3.5,
       "target": null,
       "blurb": "Branching, PRs, and team collaboration."
@@ -285,7 +285,7 @@
     {
       "id": "c8d25914ccba4d54a75f9c97c8494ecc",
       "name": "Docker",
-      "parent": "43d5254998a34d3b9815a59886b70bc4",
+      "parent": "e30ca854c4bfeb32504fc5a1e0d2c426",
       "rating": 3.5,
       "target": null,
       "blurb": "UHRA workspace containers and GPU bring-up."
@@ -464,7 +464,7 @@
       "parent": "e49026b7fe624c78bfb8b45221a1074b",
       "rating": 3,
       "target": null,
-      "blurb": "Uninformed graph/maze search \u2014 queue expansion to the goal."
+      "blurb": "Uninformed graph/maze search — queue expansion to the goal."
     },
     {
       "id": "e49026b7fe624c78bfb8b45221a1074b",
@@ -512,15 +512,15 @@
       "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
       "rating": 3,
       "target": null,
-      "blurb": "Multi-block schematics: MCU, radio, and I\u00b2C sensors."
+      "blurb": "Multi-block schematics: MCU, radio, and I²C sensors."
     },
     {
       "id": "61e246f5660c46268a750afe3dff249f",
-      "name": "I\u00b2C",
+      "name": "I²C",
       "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
       "rating": 2.5,
       "target": null,
-      "blurb": "Shared I\u00b2C bus for temperature, pressure, and light sensors."
+      "blurb": "Shared I²C bus for temperature, pressure, and light sensors."
     },
     {
       "id": "5fc93d044a9249b3938971bb462ba0b9",
@@ -564,11 +564,11 @@
     },
     {
       "id": "06e15b4659eb4677ab1b3990661e3eb8",
-      "name": "Simulink / MATLAB",
-      "parent": "250f77dca2414016ac776ef4294cd691",
+      "name": "MATLAB / Simulink",
+      "parent": "037ffa9a4499271ebf54c7aae5180839",
       "rating": 3.5,
       "target": null,
-      "blurb": "Block diagrams, scopes, PID blocks, and plant TFs for control coursework."
+      "blurb": "MATLAB scripts plus Simulink block diagrams, scopes, and PID plants for control coursework."
     },
     {
       "id": "a8961b916f3742d09e69de52e45a5b71",
@@ -584,7 +584,7 @@
       "parent": "91d7c03f7eaa4e20954488eee6560c63",
       "rating": 3,
       "target": null,
-      "blurb": "Integral clamping when the actuator saturates \u2014 shown before/after on scopes."
+      "blurb": "Integral clamping when the actuator saturates — shown before/after on scopes."
     },
     {
       "id": "26739721623d474a8302b1df213937e1",
@@ -597,17 +597,105 @@
     {
       "id": "d7bdfc8bdd0a4345ba27b73163efed22",
       "name": "Control Systems Assignment",
-      "parent": "250f77dca2414016ac776ef4294cd691",
+      "parent": "91d7c03f7eaa4e20954488eee6560c63",
       "rating": 3.5,
       "target": null,
       "blurb": "Hydraulic redesign + PI bugfix with Simulink scope evidence."
+    },
+    {
+      "id": "037ffa9a4499271ebf54c7aae5180839",
+      "name": "Programming Languages",
+      "parent": "250f77dca2414016ac776ef4294cd691",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Languages I use for robots, tooling, and coursework — Python first, then C++/C and MATLAB."
+    },
+    {
+      "id": "efcf84608b8e896feaf53af4c0b939d3",
+      "name": "C",
+      "parent": "037ffa9a4499271ebf54c7aae5180839",
+      "rating": 2.5,
+      "target": null,
+      "blurb": "Embedded and low-level work — comfortable reading/writing C around microcontrollers."
+    },
+    {
+      "id": "e30ca854c4bfeb32504fc5a1e0d2c426",
+      "name": "DevOps & Build",
+      "parent": "250f77dca2414016ac776ef4294cd691",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Containers, version control, and reproducible robotics workspaces."
+    },
+    {
+      "id": "3befcbd1fdb78b3546dd60e98a0d1ac0",
+      "name": "OAK-D",
+      "parent": "e05ae57f0eb547eaac0ae383f020cecf",
+      "rating": 3.0,
+      "target": null,
+      "blurb": "Depth + RGB camera bring-up for STRIDE field tracking and RViz overlays."
+    },
+    {
+      "id": "4966f0b7d2cedb40fe51734ab39f44b2",
+      "name": "Ultrasonic",
+      "parent": "e05ae57f0eb547eaac0ae383f020cecf",
+      "rating": 3.0,
+      "target": null,
+      "blurb": "HC-SR04-style ranging for obstacle scan and MicroPython lab builds."
+    },
+    {
+      "id": "1f4771c22690fa56d798965fe7d2b83f",
+      "name": "Servos",
+      "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
+      "rating": 2.5,
+      "target": null,
+      "blurb": "Hobby servo mounts and pan/tilt scanning on microcontroller Python."
+    },
+    {
+      "id": "438835dc75da4520ed71ebcf970d6f3f",
+      "name": "Breadboarding",
+      "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
+      "rating": 3.0,
+      "target": null,
+      "blurb": "Arduino and logic-IC labs on breadboard with LEDs, switches, and sensors."
+    },
+    {
+      "id": "5afa795b4429092364092caf8f28cf48",
+      "name": "SPI",
+      "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
+      "rating": 2.0,
+      "target": null,
+      "blurb": "Aware of SPI as an embedded bus alongside I²C and UART."
+    },
+    {
+      "id": "e5a025c198d6ab88e0a0eaf7dd390d07",
+      "name": "Event-driven control",
+      "parent": "91d7c03f7eaa4e20954488eee6560c63",
+      "rating": 3.0,
+      "target": null,
+      "blurb": "Button/sensor event loops for Thymio behaviours (arm, follow, stop, recover)."
+    },
+    {
+      "id": "b93ab6af5fcfc9d510222af50f6c8442",
+      "name": "ONNX Runtime",
+      "parent": "d4b6928172ae4203b8d3193ddcbbf741",
+      "rating": 2.5,
+      "target": null,
+      "blurb": "Running YOLO cone classifiers with ONNX Runtime on the autonomy PC."
+    },
+    {
+      "id": "b2199a4c6877443e5e59704853c6f336",
+      "name": "VLP-16",
+      "parent": "e05ae57f0eb547eaac0ae383f020cecf",
+      "rating": 3.5,
+      "target": null,
+      "blurb": "Velodyne VLP-16 point clouds for cone detection on the FS car."
     }
   ],
   "projects": [
     {
       "id": "18e6b26fc47041deb09e471e0dabdc61",
       "name": "Formula Student Autonomous 2027",
-      "blurb": "LiDAR cone centres, shared vehicle frames, and a new camera\u2013LiDAR fusion design.",
+      "blurb": "LiDAR cone centres, shared vehicle frames, and a new camera–LiDAR fusion design.",
       "organization": "UHRA",
       "start": "2026-09-01",
       "end": null,
@@ -625,7 +713,18 @@
         "a0cc7832bee145008eb068d9b4f84bf1",
         "5fc365ccec5c47e4b0f83298de4c6f5e",
         "c8d25914ccba4d54a75f9c97c8494ecc",
-        "6c2b59be3d2e42329f4aeb7c6370e5e7"
+        "6c2b59be3d2e42329f4aeb7c6370e5e7",
+        "3703e9ecf834418da2879264724af6c4",
+        "4c4171a4525b435781f1ce18beaff752",
+        "cc2122570a4b4b3c90cb950f673a97c7",
+        "e05ae57f0eb547eaac0ae383f020cecf",
+        "b2199a4c6877443e5e59704853c6f336",
+        "73f9f9cb3bfc4627b65618b6cc91bd08",
+        "d3c6b5404158479c8c6235234dad6e6e",
+        "b93ab6af5fcfc9d510222af50f6c8442",
+        "5d481f595e7644c097da99a1e85274d0",
+        "7d3b224449b44ff0aada549c45cb1b63",
+        "034b920f1fdd422b87d5d6582bc315ce"
       ],
       "interests": [],
       "cover": null,
@@ -651,7 +750,15 @@
         "960767928632471fae75774f12efd0d6",
         "94ee9aa873404b78b35d4a8b4cdf41a4",
         "dd4bb5f49d294368bb0803727130a005",
-        "ec7847cf28ce450f8199cd8b619cc0ac"
+        "ec7847cf28ce450f8199cd8b619cc0ac",
+        "c8d25914ccba4d54a75f9c97c8494ecc",
+        "a0cc7832bee145008eb068d9b4f84bf1",
+        "3703e9ecf834418da2879264724af6c4",
+        "4c4171a4525b435781f1ce18beaff752",
+        "6c2b59be3d2e42329f4aeb7c6370e5e7",
+        "83546b09289e427485a72a3c5d79a43b",
+        "7d3b224449b44ff0aada549c45cb1b63",
+        "5fc365ccec5c47e4b0f83298de4c6f5e"
       ],
       "interests": [],
       "cover": null,
@@ -677,7 +784,16 @@
         "034b920f1fdd422b87d5d6582bc315ce",
         "208621ffe0f045119101f915bd50b710",
         "7d3b224449b44ff0aada549c45cb1b63",
-        "e05ae57f0eb547eaac0ae383f020cecf"
+        "e05ae57f0eb547eaac0ae383f020cecf",
+        "dd4bb5f49d294368bb0803727130a005",
+        "5d481f595e7644c097da99a1e85274d0",
+        "33d0120dd7f4425f880ab1355d359a1a",
+        "3befcbd1fdb78b3546dd60e98a0d1ac0",
+        "a0cc7832bee145008eb068d9b4f84bf1",
+        "3703e9ecf834418da2879264724af6c4",
+        "4c4171a4525b435781f1ce18beaff752",
+        "b14073259ae14d22842769d527e36252",
+        "d4b6928172ae4203b8d3193ddcbbf741"
       ],
       "interests": [],
       "cover": null,
@@ -700,7 +816,10 @@
         "4764d4e4e8724e3a938cce1d5b81cd4d",
         "66991076ad754343b3d569c277ce2e20",
         "3ed8a75be3934ac8a3429dc3687ca051",
-        "a0cc7832bee145008eb068d9b4f84bf1"
+        "a0cc7832bee145008eb068d9b4f84bf1",
+        "e5a025c198d6ab88e0a0eaf7dd390d07",
+        "d3c6b5404158479c8c6235234dad6e6e",
+        "aaad9e9bdf23421b8278bc2b9fa5ea3a"
       ],
       "interests": [],
       "cover": "images/coursework/line-follower/thymio-obstacle.jpg",
@@ -725,7 +844,10 @@
         "4ebd9b1b3bce4ba6b591d4409c1a212a",
         "e49026b7fe624c78bfb8b45221a1074b",
         "a0cc7832bee145008eb068d9b4f84bf1",
-        "15240683937b4f4aa6a15d5ea4791654"
+        "15240683937b4f4aa6a15d5ea4791654",
+        "cc2122570a4b4b3c90cb950f673a97c7",
+        "4c4171a4525b435781f1ce18beaff752",
+        "d3c6b5404158479c8c6235234dad6e6e"
       ],
       "interests": [],
       "cover": "images/coursework/ai-search/astar_path.png",
@@ -737,7 +859,7 @@
     {
       "id": "3d5872303bde4595a6733517cab75513",
       "name": "Mechanical Design Coursework",
-      "blurb": "CAD parts and swarm chassis \u2014 basic to intermediate mechanical design.",
+      "blurb": "CAD parts and swarm chassis — basic to intermediate mechanical design.",
       "organization": "Robot Design and Build",
       "start": "2025-10-01",
       "end": "2026-03-01",
@@ -749,7 +871,11 @@
         "1ceb803d587740f5944fd6d4c408d19c",
         "4e99122ad9024cddbd96b5b2c9c1d2b7",
         "898aa2e8e534481c976ccfcb793d22bd",
-        "9b84df5a1cfb4c64befa2ccc6a844bcf"
+        "9b84df5a1cfb4c64befa2ccc6a844bcf",
+        "c8fd72420158470685703caca1ad3d8a",
+        "4966f0b7d2cedb40fe51734ab39f44b2",
+        "1f4771c22690fa56d798965fe7d2b83f",
+        "c009bb6d21904832b584147d97051255"
       ],
       "interests": [],
       "cover": "images/coursework/swarm/chassis-cad.png",
@@ -761,7 +887,7 @@
     {
       "id": "ef45fd408df14e799add86089015062d",
       "name": "Digital Electronics",
-      "blurb": "Arduino labs through STM32 + I\u00b2C sensor schematic.",
+      "blurb": "Arduino labs through STM32 + I²C sensor schematic.",
       "organization": "University coursework",
       "start": "2025-09-01",
       "end": "2026-01-01",
@@ -774,7 +900,13 @@
         "7562dcd183b240ffaaebad24acb4ceb7",
         "61e246f5660c46268a750afe3dff249f",
         "5fc93d044a9249b3938971bb462ba0b9",
-        "aaad9e9bdf23421b8278bc2b9fa5ea3a"
+        "aaad9e9bdf23421b8278bc2b9fa5ea3a",
+        "ea34db724b374d029ec04b67e98bd07b",
+        "438835dc75da4520ed71ebcf970d6f3f",
+        "5afa795b4429092364092caf8f28cf48",
+        "d3c6b5404158479c8c6235234dad6e6e",
+        "3ed8a75be3934ac8a3429dc3687ca051",
+        "efcf84608b8e896feaf53af4c0b939d3"
       ],
       "interests": [],
       "cover": "images/coursework/digital-electronics/stm32-schematic.png",
@@ -801,7 +933,9 @@
         "4764d4e4e8724e3a938cce1d5b81cd4d",
         "91d7c03f7eaa4e20954488eee6560c63",
         "4b6f1de4eaba41c8a69a9f3b5c051f4a",
-        "d7bdfc8bdd0a4345ba27b73163efed22"
+        "d7bdfc8bdd0a4345ba27b73163efed22",
+        "15240683937b4f4aa6a15d5ea4791654",
+        "d3c6b5404158479c8c6235234dad6e6e"
       ],
       "interests": [],
       "cover": null,
@@ -839,8 +973,18 @@
         "91d7c03f7eaa4e20954488eee6560c63",
         "960767928632471fae75774f12efd0d6",
         "94ee9aa873404b78b35d4a8b4cdf41a4",
-        "dd4bb5f49d294368bb0803727130a005",
-        "ec7847cf28ce450f8199cd8b619cc0ac"
+        "ec7847cf28ce450f8199cd8b619cc0ac",
+        "037ffa9a4499271ebf54c7aae5180839",
+        "034b920f1fdd422b87d5d6582bc315ce",
+        "3703e9ecf834418da2879264724af6c4",
+        "4c4171a4525b435781f1ce18beaff752",
+        "73f9f9cb3bfc4627b65618b6cc91bd08",
+        "d3c6b5404158479c8c6235234dad6e6e",
+        "b2199a4c6877443e5e59704853c6f336",
+        "b93ab6af5fcfc9d510222af50f6c8442",
+        "5d481f595e7644c097da99a1e85274d0",
+        "83546b09289e427485a72a3c5d79a43b",
+        "e30ca854c4bfeb32504fc5a1e0d2c426"
       ],
       "interests": [],
       "details": [
@@ -867,7 +1011,16 @@
         "034b920f1fdd422b87d5d6582bc315ce",
         "208621ffe0f045119101f915bd50b710",
         "7d3b224449b44ff0aada549c45cb1b63",
-        "e05ae57f0eb547eaac0ae383f020cecf"
+        "e05ae57f0eb547eaac0ae383f020cecf",
+        "dd4bb5f49d294368bb0803727130a005",
+        "5d481f595e7644c097da99a1e85274d0",
+        "33d0120dd7f4425f880ab1355d359a1a",
+        "3befcbd1fdb78b3546dd60e98a0d1ac0",
+        "a0cc7832bee145008eb068d9b4f84bf1",
+        "3703e9ecf834418da2879264724af6c4",
+        "4c4171a4525b435781f1ce18beaff752",
+        "b14073259ae14d22842769d527e36252",
+        "d4b6928172ae4203b8d3193ddcbbf741"
       ],
       "interests": [],
       "details": [
@@ -890,7 +1043,9 @@
         "88751ec34a7b4681b4f452ac63075452",
         "4555f0f0d55b413487ac447c5d1742fa",
         "4e99122ad9024cddbd96b5b2c9c1d2b7",
-        "4e0bb3791bb24f82bd7e963c6430523b"
+        "4e0bb3791bb24f82bd7e963c6430523b",
+        "a7b9f41caf2d421d9a7291c1442ca8cf",
+        "867251f986024963b11b062a63b348d3"
       ],
       "interests": [],
       "details": [
@@ -913,11 +1068,17 @@
         "dd4bb5f49d294368bb0803727130a005",
         "a0cc7832bee145008eb068d9b4f84bf1",
         "034b920f1fdd422b87d5d6582bc315ce",
-        "867251f986024963b11b062a63b348d3"
+        "867251f986024963b11b062a63b348d3",
+        "037ffa9a4499271ebf54c7aae5180839",
+        "efcf84608b8e896feaf53af4c0b939d3",
+        "06e15b4659eb4677ab1b3990661e3eb8",
+        "e49026b7fe624c78bfb8b45221a1074b",
+        "91d7c03f7eaa4e20954488eee6560c63",
+        "aaad9e9bdf23421b8278bc2b9fa5ea3a"
       ],
       "interests": [],
       "details": [
-        "Seeking placement 2027\u201328"
+        "Seeking placement 2027–28"
       ],
       "logo": null
     }
