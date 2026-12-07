@@ -52,16 +52,17 @@
       <div class="container" data-aos="fade-up">
         
   <div class="section-title"><h2>Formula Student Autonomous 2027</h2>
-  <p>LiDAR cone centres in the vehicle frame, a shared origin for the stack, and a new fusion path — colour from camera, geometry from LiDAR.</p></div>
+  <p>Rebuild the perception foundation so planning can trust cone positions — LiDAR centres in a shared vehicle frame, then colour from camera fused on top.</p></div>
+  <p><strong>My role:</strong> Software Lead for the autonomy stack. Set the perception priorities after 2026, own the LiDAR pipeline and frame conventions, and design the new camera–LiDAR fusion path the team will ship instead of the old depth-viewer approach.</p>
   <span class="badge badge--ok">Base pipeline working in sim</span>
   <h3>LiDAR cone detection</h3>
-  <p>VLP-16 → FOV crop → sector/bin ground (skip far bins) → DBSCAN → size filter → mid-ring + <code>r(h)</code> centres on <code>/lidar/cones</code> in <code>base_footprint</code>.</p>
+  <p>VLP-16 cloud → FOV crop → sector/bin ground removal (skip far bins) → DBSCAN → size filter → mid-ring + <code>r(h)</code> centres. Centres publish on <code>/lidar/cones</code> already transformed into <code>base_footprint</code> so every downstream node shares one origin.</p>
   <span class="badge badge--ok">Canonical origin locked</span>
   <h3>Vehicle frames</h3>
-  <p><code>base_footprint</code> = mid-wheelbase on the ground. <code>Fr1A</code> is CarMaker rear-body ground, not the stack origin. Real car still needs static TF bring-up.</p>
+  <p><code>base_footprint</code> = mid-wheelbase on the ground plane — that is the stack origin. CarMaker’s <code>Fr1A</code> is rear-body ground and is <em>not</em> treated as the autonomy origin. Real-car bring-up still needs a static TF tree matching this convention.</p>
   <span class="badge badge--warn">New design · not reusing old fusion</span>
   <h3>Sensor fusion (in progress)</h3>
-  <p>Not continuing <code>depth_viewer</code> / box-averaged raw cloud as the main path. YOLO for colour; match to <code>/lidar/cones</code> for XYZ; publish fused <code>/cones</code> in <code>base_footprint</code>.</p>
+  <p>Not continuing <code>depth_viewer</code> / box-averaged raw cloud as the main path. Plan: YOLO for cone colour, associate detections to <code>/lidar/cones</code> for XYZ, publish fused <code>/cones</code> in <code>base_footprint</code>. Next after that: LiDAR + IMU localization and the full FS-AI mission set.</p>
   <ul class="tags"><li>ROS 2 Humble</li><li>VLP-16</li><li>DBSCAN</li><li>tf2</li><li>CarMaker + EUFS</li><li>Docker</li></ul>
   
       </div>

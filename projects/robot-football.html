@@ -52,10 +52,11 @@
       <div class="container" data-aos="fade-up">
         
   <div class="section-title"><h2>STRIDE</h2>
-  <p>Perception and localization for humanoid robots — tracking robots and the ball, and working out where our robot is on the pitch.</p></div>
+  <p>University of Hertfordshire humanoid football research — give an OP3 a reliable view of teammates, opponents, the ball, and its own pose on the pitch.</p></div>
+  <p><strong>My role:</strong> robotics engineer on perception &amp; localization. Built and demoed the multi-object tracker and the odometry-based localizer in ROS&nbsp;2 — Webots for closed-loop sim, OAK-D + RViz for the real field.</p>
   <span class="badge badge--ok">Phase 1</span>
   <h3>Multi-object tracking</h3>
-  <p>Ground-truth tracking with stable IDs in field coordinates — sim via Webots supervisor; real field on OAK-D.</p>
+  <p>Track robots and the ball with stable IDs in field coordinates. Simulation uses the Webots supervisor for ground-truth associations; the real pitch runs detections from an OAK-D depth camera with RViz overlays for debugging.</p>
   <div class="media-grid">
     <figure class="media-card"><p class="caption-top">Tracking sim</p><video controls playsinline preload="metadata"><source src="/videos/stride-tracking-sim.mp4" type="video/mp4"></video></figure>
     <figure class="media-card"><p class="caption-top">OAK-D</p><img src="/images/stride-tracking-oak-d.jpg" alt="OAK-D detections" loading="lazy"></figure>
@@ -63,7 +64,7 @@
   </div>
   <span class="badge badge--ok">Phase 2</span>
   <h3>Odometry-based localization</h3>
-  <p>Localises on goalpost anchors with IMU heading; ball stays at last-seen pose when lost.</p>
+  <p>Estimate where <em>our</em> robot is on the pitch by fusing wheel odometry with visual goalpost anchors and IMU heading. When the ball drops out of view, the tracker holds the last-seen pose instead of inventing motion — enough for short-horizon behaviour until vision recovers.</p>
   <div class="media-grid">
     <figure class="media-card"><p class="caption-top">Localization sim</p><video controls playsinline preload="metadata"><source src="/videos/stride-localization-sim.mp4" type="video/mp4"></video></figure>
   </div>

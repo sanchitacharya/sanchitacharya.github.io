@@ -45,7 +45,8 @@
   </header>
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
 <div class="section-title"><h2>PID Line Follower</h2>
-<p>Thymio II coursework — PID steering on ground sensors, obstacle stop, and recovery when the line is lost. Tuned over 15+ runs.</p></div>
+<p>Introduction to Robotics coursework on a Thymio&nbsp;II — follow a black line smoothly, stop for obstacles, and recover when the track disappears.</p></div>
+<p><strong>My role:</strong> solo build end-to-end. Designed the event loop (buttons → sensors → PID / stop / spin), implemented PD steering in Aseba (Ki left at 0 — no floats and integral wind-up made turns laggy), and tuned gains across 15+ hardware runs.</p>
 <div class="media-grid">
   <figure class="media-card"><p class="cap">Hardware test</p><img src="/images/coursework/line-follower/thymio-obstacle.jpg" alt="Thymio on black line facing an obstacle"><figcaption>Thymio on the line with a front obstacle — proximity sensors stop the motors.</figcaption></figure>
   <figure class="media-card"><p class="cap">Control flow</p><img src="/images/coursework/line-follower/flowchart.png" alt="Line follower flowchart"><figcaption>Event loop: buttons arm the robot; sensors choose stop, spin-to-find-line, or PID.</figcaption></figure>

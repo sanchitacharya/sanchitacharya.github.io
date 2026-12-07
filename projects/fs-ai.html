@@ -52,17 +52,18 @@
       <div class="container" data-aos="fade-up">
         
   <div class="section-title"><h2>Formula Student Autonomous 2026</h2>
-  <p>Planning and control — first UHRA acceleration point, skidpad lessons, and the sensing gap that became 2027.</p></div>
+  <p>UH Racing Autonomous competition year — get a ROS&nbsp;2 stack on a real Formula Student car that can finish acceleration and attempt skidpad.</p></div>
+  <p><strong>My role:</strong> planning &amp; control engineer on the software team. Owned acceleration corridor behaviour (sim → track), helped integrate the Docker/ROS&nbsp;2 bring-up, and drove the skidpad rush-build that made the sensing gap impossible to ignore.</p>
   <span class="badge badge--ok">UHRA · first acceleration point</span>
   <h3>Acceleration planning &amp; control</h3>
-  <p>Keep the car in the cone corridor, correct gently, stop cleanly. After real-car runs we softened steering in sim. UHRA scored its first acceleration point — completed, if not quick.</p>
+  <p>Goal: stay inside the cone corridor, correct gently when the car drifts, and stop cleanly at the end. After real-car runs we softened steering gains in sim so the model matched what we felt on track. UHRA scored its first acceleration point — completed, if not quick.</p>
   <div class="media-grid">
     <figure class="media-card"><p class="caption-top">Simulation</p><video controls playsinline preload="metadata"><source src="/videos/acceleration-sim.mp4" type="video/mp4"></video><figcaption>Updated after real-car lessons.</figcaption></figure>
     <figure class="media-card"><p class="caption-top">Real car</p><video controls playsinline preload="metadata"><source src="/videos/acceleration-real.mp4" type="video/mp4"></video><figcaption>First UHRA acceleration point.</figcaption></figure>
   </div>
   <span class="badge badge--warn">Built in ~6 hours</span>
   <h3>Skidpad attempt</h3>
-  <p>Figure-eight rush build without lidar / full localization. Concept in sim; real cone layout diverged and the track was not completed on the day.</p>
+  <p>Figure-eight rush build (~6&nbsp;hours) without LiDAR or full localization — pure planning assumptions on a guessed layout. The concept worked in Gazebo; on the day the real cone layout diverged and the track was not completed. That failure wrote the brief for 2027.</p>
   <div class="media-grid">
     <figure class="media-card"><p class="caption-top">Skidpad sim</p><video controls playsinline preload="metadata"><source src="/videos/skidpad-sim.mp4" type="video/mp4"></video><figcaption>Six-hour skidpad attempt in simulation.</figcaption></figure>
   </div>
