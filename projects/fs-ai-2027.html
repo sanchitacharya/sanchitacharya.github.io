@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formula Student Autonomous 2027 — Sanchit Acharya</title>
+  <meta name="description" content="UHRA Formula Student Autonomous 2027 — LiDAR cone detection, vehicle frames, and a new sensor-fusion path." />
+  <meta property="og:title" content="Formula Student Autonomous 2027 — Sanchit Acharya" />
+  <meta property="og:url" content="https://sanchitacharya.github.io/projects/fs-ai-2027.html" />
+  <meta property="og:image" content="https://sanchitacharya.github.io/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=1" />
+</head>
+<body>
+  <button class="menu-toggle" type="button" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <div class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <aside class="sidebar">
+    <div class="sidebar__avatar" aria-hidden="true">SA</div>
+    <p class="sidebar__name"><a href="/">Sanchit Acharya</a></p>
+    <div class="sidebar__social">
+      <a href="mailto:sanchit.acharya2063@gmail.com" aria-label="Email"><svg viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-.5a.5.5 0 0 0-.5.5v.217l6.5 3.9 6.5-3.9V4a.5.5 0 0 0-.5-.5H2Zm13 1.383-5.858 3.515L15 12.652V4.883ZM14.441 13.5 9.03 9.65 8 10.268l-1.03-.618L1.559 13.5A.5.5 0 0 0 2 13.5h12a.5.5 0 0 0 .441 0ZM1 12.652l5.858-4.254L1 4.883v7.769Z"/></svg></a>
+      <a href="https://www.linkedin.com/in/acharyasanchit/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.015zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg></a>
+      <a href="https://github.com/sanchitacharya" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </div>
+    <ul class="sidebar__nav">
+      <li><a href="/">Home</a></li>
+      <li><a href="#lidar">LiDAR cones</a></li>
+      <li><a href="#frames">Frames</a></li>
+      <li><a href="#fusion">Fusion</a></li>
+      <li><a href="/projects/fs-ai.html">Autonomous 2026</a></li>
+    </ul>
+    <a class="sidebar__cv" href="/Sanchit_Acharya_CV.pdf" download>Download CV</a>
+  </aside>
+
+  <div class="page">
+    <div class="page__inner">
+      <header class="page-hero">
+        <p class="eyebrow">Project · UHRA Software Lead · Season 2027</p>
+        <h1>Formula Student Autonomous 2027</h1>
+        <p>
+          Closing the sensing gap from last season — LiDAR cone centres in the
+          vehicle frame, a shared origin for the whole stack, and a new fusion
+          path that keeps colour on the camera and geometry on the LiDAR.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href="#lidar">LiDAR cone detection</a>
+          <a class="btn" href="#fusion">Sensor fusion</a>
+          <a class="btn btn--ghost" href="/projects/fs-ai.html">Autonomous 2026</a>
+        </div>
+      </header>
+
+      <section id="context" class="section">
+        <h2 class="section__title">Why a separate 2027 page</h2>
+        <div class="section__rule"></div>
+        <div class="card prose">
+          <p>
+            <a href="/projects/fs-ai.html">Formula Student Autonomous 2026</a> was
+            planning and control under weak sensing — acceleration scored;
+            skidpad showed how far mission logic goes without reliable perception
+            and localization.
+          </p>
+          <p>
+            Formula Student Autonomous 2027 (competition July 2027) is the rebuild
+            of that foundation: perceive cones from LiDAR, agree on one vehicle
+            origin, then fuse camera colour onto those centres — without leaning
+            on the old camera-depth stack as the main design.
+          </p>
+        </div>
+      </section>
+
+      <section id="lidar" class="section">
+        <span class="badge badge--ok">Base pipeline working in sim</span>
+        <h2 class="section__title">LiDAR cone detection</h2>
+        <div class="section__rule"></div>
+        <div class="card prose">
+          <p>
+            Input is a Velodyne VLP-16 point cloud. The node crops a forward FOV,
+            removes ground in near range with polar sectors and range bins
+            (skipping ground removal in far bins so distant cones are not wiped
+            out), clusters object points with DBSCAN in XY, filters clusters by
+            size, then estimates each cone centre from mid-height ring hits and
+            an <code>r(h)</code> arc model of the cone silhouette.
+          </p>
+          <p>
+            Centres publish as a PointCloud2 on <code>/lidar/cones</code> in
+            <code>base_footprint</code> — not decorative markers — so RViz and
+            downstream fusion see the same geometry the planner will use.
+          </p>
+          <p>
+            Sparse returns can under-push the centre slightly toward the sensor;
+            that is preferred over over-pushing past the cone for collision
+            safety. Confidence / covariance masking is the planned next polish.
+          </p>
+        </div>
+        <ul class="points" style="margin-top:1rem">
+          <li>In: <code>/velodyne_points</code> · Out: <code>/lidar/cones</code>, <code>/lidar_cone_points</code>.</li>
+          <li>Pipeline: FOV crop → sector/bin ground → DBSCAN → size filter → mid-ring + <code>r(h)</code> centre.</li>
+          <li>Far bins keep all points (no ground pass) so sparse distant cones survive.</li>
+          <li>Loc-agnostic: detection does not depend on the old EKF / SLAM stack.</li>
+        </ul>
+      </section>
+
+      <section id="frames" class="section">
+        <span class="badge badge--ok">Canonical origin locked</span>
+        <h2 class="section__title">Vehicle frames</h2>
+        <div class="section__rule"></div>
+        <div class="card prose">
+          <p>
+            For 2027 the stack origin is fixed:
+            <strong><code>base_footprint</code> = mid-wheelbase, on the ground</strong>
+            (between front and rear axles, z = 0 on the road).
+          </p>
+          <p>
+            CarMaker’s body mount (<code>Fr1A</code>) stays a static child on the
+            ground at the rear of the body — useful for the simulator, not the
+            planning origin. EUFS and CarMaker configs were aligned so sensors
+            and cone centres transform into the same ego frame.
+          </p>
+          <p>
+            On the real car, the VCU does not publish TF; a static
+            <code>base_footprint</code> ↔ <code>velodyne</code> link still has to
+            ship with bring-up.
+          </p>
+        </div>
+        <ul class="points" style="margin-top:1rem">
+          <li><code>base_footprint</code> — ego origin for cones, pose, planning, control.</li>
+          <li><code>Fr1A</code> — CarMaker rear-body ground frame; not the stack origin.</li>
+          <li>Sensors (<code>velodyne</code>, cameras, IMU) hang off that TF tree.</li>
+        </ul>
+      </section>
+
+      <section id="fusion" class="section">
+        <span class="badge badge--warn">New design · not reusing old fusion</span>
+        <h2 class="section__title">Sensor fusion (in progress)</h2>
+        <div class="section__rule"></div>
+        <div class="card prose">
+          <p>
+            The previous season’s live perception path was camera-only depth:
+            YOLO boxes plus ZED registered depth (<code>depth_viewer</code>).
+            A separate <code>cam_lidar_fusion</code> package existed but was not
+            what autonomous launch used.
+          </p>
+          <p>
+            Neither is the 2027 design. The intended split:
+            <strong>camera YOLO for colour / class</strong>, matched to
+            <strong><code>/lidar/cones</code> centres for XYZ</strong>, published
+            as fused <code>/cones</code> in <code>base_footprint</code>.
+          </p>
+        </div>
+        <ul class="points" style="margin-top:1rem">
+          <li>Do not rebuild on <code>depth_viewer</code> or box-averaged raw cloud as the main path.</li>
+          <li>Match image detections to LiDAR centres; keep geometry metric and colour semantic.</li>
+          <li>Downstream consumers all speak <code>base_footprint</code>.</li>
+        </ul>
+      </section>
+
+      <section id="next" class="section">
+        <h2 class="section__title">What’s next for 2027</h2>
+        <div class="section__rule"></div>
+        <div class="card prose">
+          <p>
+            Finish fusion onto LiDAR centres, harden detection with density /
+            shape / confidence filters, bring a trusted lidar + IMU localization
+            online, then drive the full mission set.
+          </p>
+        </div>
+        <ul class="points" style="margin-top:1rem">
+          <li>Fusion: YOLO colour ↔ <code>/lidar/cones</code> → fused <code>/cones</code>.</li>
+          <li>Localization: lidar + IMU (Fast-LIO-class approaches as a starting point).</li>
+          <li>Missions: carry forward 2026 control lessons onto a sensing stack that holds on asphalt.</li>
+          <li>Real-car: static TF bring-up and Class 1 VLP-16 validation.</li>
+        </ul>
+      </section>
+
+      <section id="stack" class="section">
+        <h2 class="section__title">Stack (high level)</h2>
+        <div class="section__rule"></div>
+        <div class="card prose">
+          <p>
+            ROS 2 Humble autonomy stack, Velodyne VLP-16, ZED for vision colour,
+            CarMaker / EUFS for simulation, Docker for the team workspace.
+            Proprietary team source is not published here.
+          </p>
+        </div>
+        <ul class="tags">
+          <li>ROS 2 Humble</li>
+          <li>VLP-16 PointCloud2</li>
+          <li>DBSCAN</li>
+          <li>tf2 · base_footprint</li>
+          <li>CarMaker + EUFS</li>
+          <li>Docker</li>
+        </ul>
+      </section>
+
+      <footer class="footer">
+        <p>Portfolio write-up only — no proprietary Formula Student team code.</p>
+      </footer>
+    </div>
+  </div>
+  <script src="/site.js"></script>
+</body>
+</html>
