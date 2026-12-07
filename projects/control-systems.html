@@ -68,7 +68,7 @@
   <div class="pj-brief">
   <article><h3>What it is</h3><p>Two Simulink tasks: a hydraulic accumulator pressure plant held by bang-bang logic, and a parallel-PI plant that could not track its setpoint.</p></article>
   <article><h3>Problem / task</h3><p>Explain why bang-bang is a poor industrial controller and propose a better architecture; then diagnose the PI bugs (actuator limits, 0.8 sensor scale, integral wind-up) and leave a working PID system with before/after scopes.</p></article>
-  <article><h3>What I did &amp; result</h3><p>Documented bang-bang defects and proposed a dual-loop pressure/RPM PID with optional Kalman sensing. For Task 2 I kept the original PI diagram, rebuilt the loop (limits, unity feedback, anti-windup, slider setpoint), and show previous vs new scope responses.</p></article>
+  <article><h3>What I did &amp; result</h3><p>Documented bang-bang defects and proposed a dual-loop pressure/RPM PID with optional Kalman sensing. For Task 2 I walked the report fixes in order — original response stuck at 1, raise actuator limits, remove 0.8 sensor scale, add anti-windup, then the cleaned PID + tuned scope.</p></article>
 </div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=c5a0c0n7r0l5y573m5a5519n"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
@@ -116,39 +116,63 @@
 
 <div class="pj-work">
   <span class="pj-work-label">Task 2</span>
-  <h3>PI plant — original vs new implementation</h3>
-  <p>Started from the given parallel-PI model, then rebuilt the loop so the plant could actually track the command.</p>
+  <h3>PI plant — bugs fixed step by step</h3>
+  <p>Same sequence as the write-up: start from the given PI model, fix each bug, and show the scope after that change.</p>
   <div class="media-grid">
-    <figure class="media-card"><p class="cap">Original system</p>
-      <a href="/images/coursework/control-systems/original-pi-system.png" class="glightbox" data-gallery="cs2" data-title="Original Simulink PI: step command → Error → P=12 / I=8 → Actuator_Limit → Plant → Extra_Gain_1, with Sensor_Scale 0.8 in feedback.">
+    <figure class="media-card"><p class="cap">1 · Original system</p>
+      <a href="/images/coursework/control-systems/original-pi-system.png" class="glightbox" data-gallery="cs2" data-title="Original Simulink PI: Command_Start/Reset → Error → P=12 / I=8 → Actuator_Limit → Plant → Extra_Gain_1, Sensor_Scale 0.8 feedback.">
       <img src="/images/coursework/control-systems/original-pi-system.png" alt="Original PI Simulink system" loading="lazy"></a>
       <figcaption>
-        <strong>What it is:</strong> the original exercise model — <code>Command_Start</code>/<code>Command_Reset</code> → parallel PI (<code>Proportional_Path</code> = 12, <code>Integral_Gain</code> = 8) → <code>Actuator_Limit</code> → Plant → <code>Extra_Gain_1</code>, with <code>Sensor_Scale</code> = 0.8 in the feedback path.<br>
-        <span class="pj-change"><strong>Problem:</strong> actuator saturation vs command size, the 0.8 sensor scale, and integrator wind-up stopped the output from tracking the step cleanly.</span>
+        <strong>What it is:</strong> the given exercise model — step command → parallel PI (P=12, I=8) → <code>Actuator_Limit</code> → Plant → <code>Extra_Gain_1</code>, with <code>Sensor_Scale</code> = 0.8 in feedback.<br>
+        <span class="pj-change"><strong>At this point:</strong> three bugs block tracking — actuator capped at ±1 vs target 10, the 0.8 sensor scale, and integral wind-up.</span>
       </figcaption>
     </figure>
-    <figure class="media-card"><p class="cap">New implemented system</p>
-      <a href="/images/coursework/control-systems/final-pid-system.png" class="glightbox" data-gallery="cs2" data-title="New Simulink PID: slider setpoint → Error → PID(s) → Actuator_Limit → Plant → Scope, unity feedback.">
+    <figure class="media-card"><p class="cap">2 · Original response (reaches 1)</p>
+      <a href="/images/coursework/control-systems/scope-sensor-scale.png" class="glightbox" data-gallery="cs2" data-title="Original scope: Extra_Gain_1 only climbs to 1 because Actuator_Limit is ±1 while the command is 10.">
+      <img src="/images/coursework/control-systems/scope-sensor-scale.png" alt="Original scope reaches 1" loading="lazy"></a>
+      <figcaption>
+        <strong>What the graph is:</strong> <code>Extra_Gain_1</code> on the untouched model.<br>
+        <span class="pj-change"><strong>At this point:</strong> output only goes to <strong>1</strong> — plant ≈ input, but the actuator saturates at ±1, so the PI can never hit command 10.</span>
+      </figcaption>
+    </figure>
+    <figure class="media-card"><p class="cap">3 · After raising actuator limits</p>
+      <a href="/images/coursework/control-systems/scope-before-antiwindup.png" class="glightbox" data-gallery="cs2" data-title="After Actuator_Limit ±20: output can move, but Sensor_Scale 0.8 makes it settle near 12.5 instead of 10.">
+      <img src="/images/coursework/control-systems/scope-before-antiwindup.png" alt="Scope after raising actuator limits" loading="lazy"></a>
+      <figcaption>
+        <strong>What changed:</strong> set <code>Actuator_Limit</code> to ±20 (and stop time 20) so the plant is no longer hardware-blocked at 1.<br>
+        <span class="pj-change"><strong>At this point:</strong> it still settles near <strong>12.5</strong> not 10 — feedback is multiplied by 0.8, so the loop keeps driving until plant ≈ 10/0.8.</span>
+      </figcaption>
+    </figure>
+    <figure class="media-card"><p class="cap">4 · Before anti-windup</p>
+      <a href="/images/coursework/control-systems/scope-after-antiwindup.png" class="glightbox" data-gallery="cs2" data-title="Sensor scale removed: integral wind-up pushes the rise to almost 15 before settling near 10.">
+      <img src="/images/coursework/control-systems/scope-after-antiwindup.png" alt="Scope before anti-windup" loading="lazy"></a>
+      <figcaption>
+        <strong>What changed:</strong> removed <code>Sensor_Scale</code> 0.8 (unity feedback) so the target matches the plant units.<br>
+        <span class="pj-change"><strong>At this point:</strong> wind-up — the integrator keeps stacking while the actuator is saturated, so the rise overshoots to almost <strong>15</strong> before settling near 10.</span>
+      </figcaption>
+    </figure>
+    <figure class="media-card"><p class="cap">5 · After clamping anti-windup</p>
+      <a href="/images/coursework/control-systems/scope-pi-response.png" class="glightbox" data-gallery="cs2" data-title="After clamping anti-windup: peak overshoot drops versus the previous graph.">
+      <img src="/images/coursework/control-systems/scope-pi-response.png" alt="Scope after anti-windup" loading="lazy"></a>
+      <figcaption>
+        <strong>What changed:</strong> added clamping anti-windup on the integrator so it stops accumulating while the actuator is saturated.<br>
+        <span class="pj-change"><strong>At this point:</strong> same command profile, but the peak is clearly lower than the graph above — wind-up is under control.</span>
+      </figcaption>
+    </figure>
+    <figure class="media-card"><p class="cap">6 · New implemented system</p>
+      <a href="/images/coursework/control-systems/final-pid-system.png" class="glightbox" data-gallery="cs2" data-title="Cleaned model: slider setpoint → Error → PID(s) → Actuator_Limit → Plant → Scope, unity feedback.">
       <img src="/images/coursework/control-systems/final-pid-system.png" alt="New PID Simulink system" loading="lazy"></a>
       <figcaption>
-        <strong>What it is:</strong> rebuilt closed loop — slider setpoint (here 15) → error → <code>PID(s)</code> → <code>Actuator_Limit</code> → Plant → Scope, with unity <code>plant_output</code> feedback.<br>
-        <span class="pj-change"><strong>What changed:</strong> matched actuator limits to the command range, removed the 0.8 sensor scale, added anti-windup on the integrator, and replaced the fixed steps with a tunable slider setpoint.</span>
+        <strong>What changed:</strong> swapped manual PI for a <code>PID(s)</code> block, dropped the useless ×1 gain / log block, used a square summer, added signal labels, and replaced the step commands with a slider setpoint.<br>
+        <span class="pj-change"><strong>At this point:</strong> layout is readable and the gains can be auto-tuned inside the PID block.</span>
       </figcaption>
     </figure>
-    <figure class="media-card"><p class="cap">Previous response</p>
-      <a href="/images/coursework/control-systems/scope-pi-response.png" class="glightbox" data-gallery="cs2" data-title="Original Extra_Gain_1 scope: overshoot to ~11.5, settles near 10, then undershoots hard on the reset step.">
-      <img src="/images/coursework/control-systems/scope-pi-response.png" alt="Original PI scope response" loading="lazy"></a>
+    <figure class="media-card"><p class="cap">7 · After PID tune (final)</p>
+      <a href="/images/coursework/control-systems/scope-tuned-pid.png" class="glightbox" data-gallery="cs2" data-title="Final plant_output after PID auto-tune: smooth rise to slider setpoint 15.">
+      <img src="/images/coursework/control-systems/scope-tuned-pid.png" alt="Final tuned PID scope" loading="lazy"></a>
       <figcaption>
-        <strong>What the graph is:</strong> scope of <code>Extra_Gain_1</code> on the original PI plant (step up, then reset at t≈10).<br>
-        <span class="pj-change"><strong>What it shows:</strong> overshoot / ringing on the rise, then a deep undershoot past zero when the command resets — the broken baseline.</span>
-      </figcaption>
-    </figure>
-    <figure class="media-card"><p class="cap">New implemented response</p>
-      <a href="/images/coursework/control-systems/scope-tuned-pid.png" class="glightbox" data-gallery="cs2" data-title="New plant_output scope: smooth rise toward slider setpoint 15 with only mild overshoot.">
-      <img src="/images/coursework/control-systems/scope-tuned-pid.png" alt="Tuned PID scope response" loading="lazy"></a>
-      <figcaption>
-        <strong>What the graph is:</strong> scope of <code>plant_output</code> on the new PID loop with the slider at 15.<br>
-        <span class="pj-change"><strong>What changed:</strong> smooth rise that settles near the setpoint with only mild overshoot — no hard undershoot collapse like the original reset response.</span>
+        <strong>What the graph is:</strong> <code>plant_output</code> after the layout cleanup + PID auto-tune, slider at 15.<br>
+        <span class="pj-change"><strong>Result:</strong> smooth rise that settles on the setpoint — rise time / overshoot can be tuned further from here.</span>
       </figcaption>
     </figure>
   </div>
