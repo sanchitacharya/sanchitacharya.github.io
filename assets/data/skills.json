@@ -834,4 +834,224 @@
     ],
     "experience": [
      {
-      "id": "b8e069f6eb4a4f758
+      "id": "b8e069f6eb4a4f758df108a4b19b8dba",
+      "name": "Software Lead",
+      "blurb": "Leading UHRA software toward FS-AI 2027.",
+      "organization": "UH Racing Autonomous (UHRA)",
+      "start": "2026-02-01",
+      "end": null,
+      "kind": "work",
+      "role": "Software Lead",
+      "location": "Hatfield, UK",
+      "skills": [
+       "a5748c1c35a24a73b32e400f24f1e332",
+       "2df505fd965347ca9ca62dfa81c43dac",
+       "d3fcbb6b6b1a4260b52816fe4007cc33",
+       "35ccc0fdadec41b4b39ba4d097fbe63d",
+       "dd4bb5f49d294368bb0803727130a005",
+       "a0cc7832bee145008eb068d9b4f84bf1",
+       "5fc365ccec5c47e4b0f83298de4c6f5e",
+       "c8d25914ccba4d54a75f9c97c8494ecc",
+       "6c2b59be3d2e42329f4aeb7c6370e5e7",
+       "91d7c03f7eaa4e20954488eee6560c63",
+       "960767928632471fae75774f12efd0d6",
+       "94ee9aa873404b78b35d4a8b4cdf41a4",
+       "ec7847cf28ce450f8199cd8b619cc0ac",
+       "037ffa9a4499271ebf54c7aae5180839",
+       "034b920f1fdd422b87d5d6582bc315ce",
+       "3703e9ecf834418da2879264724af6c4",
+       "4c4171a4525b435781f1ce18beaff752",
+       "73f9f9cb3bfc4627b65618b6cc91bd08",
+       "d3c6b5404158479c8c6235234dad6e6e",
+       "b2199a4c6877443e5e59704853c6f336",
+       "5d481f595e7644c097da99a1e85274d0",
+       "83546b09289e427485a72a3c5d79a43b",
+       "e30ca854c4bfeb32504fc5a1e0d2c426"
+      ],
+      "interests": [],
+      "details": [
+       "First UHRA acceleration point",
+       "LiDAR cone detection in base_footprint",
+       "Software Lead since Sept 2026"
+      ],
+      "logo": null
+     },
+     {
+      "id": "4d89abaffdd94bc89fd357ddd6efe66e",
+      "name": "Robotics Engineer",
+      "blurb": "Tracking and localization for humanoid football research.",
+      "organization": "STRIDE",
+      "start": "2025-11-01",
+      "end": null,
+      "kind": "work",
+      "role": "Robotics Engineer",
+      "location": "Hatfield, UK",
+      "skills": [
+       "4e88496f2e0241dc90da5e895794207b",
+       "c9705d4e680d4985adb7e35fe1872099",
+       "4b6f1de4eaba41c8a69a9f3b5c051f4a",
+       "034b920f1fdd422b87d5d6582bc315ce",
+       "208621ffe0f045119101f915bd50b710",
+       "7d3b224449b44ff0aada549c45cb1b63",
+       "e05ae57f0eb547eaac0ae383f020cecf",
+       "dd4bb5f49d294368bb0803727130a005",
+       "5d481f595e7644c097da99a1e85274d0",
+       "3befcbd1fdb78b3546dd60e98a0d1ac0",
+       "a0cc7832bee145008eb068d9b4f84bf1",
+       "3703e9ecf834418da2879264724af6c4",
+       "4c4171a4525b435781f1ce18beaff752",
+       "d4b6928172ae4203b8d3193ddcbbf741"
+      ],
+      "interests": [],
+      "details": [
+       "Multi-object tracking on OAK-D",
+       "Odometry-based localization in Webots"
+      ],
+      "logo": null
+     },
+     {
+      "id": "24ede260b12343ca947213af6141153f",
+      "name": "SPECS Proctor (Engineering)",
+      "blurb": "Lab and lecture support for engineering students.",
+      "organization": "University of Hertfordshire",
+      "start": "2026-05-01",
+      "end": null,
+      "kind": "work",
+      "role": "SPECS Proctor (Engineering)",
+      "location": "Hatfield, UK",
+      "skills": [
+       "4555f0f0d55b413487ac447c5d1742fa",
+       "4e0bb3791bb24f82bd7e963c6430523b",
+       "d3c6b5404158479c8c6235234dad6e6e",
+       "aaad9e9bdf23421b8278bc2b9fa5ea3a",
+       "867251f986024963b11b062a63b348d3"
+      ],
+      "interests": [],
+      "details": [
+       "Assist academics in engineering labs and lectures",
+       "Help students with technical coursework",
+       "Support Open Days"
+      ],
+      "logo": null
+     },
+     {
+      "id": "61eaeb9425da4ecdbd355590f98b321c",
+      "name": "Team Leader (Shift Manager)",
+      "blurb": "Lead retail shifts alongside full-time study.",
+      "organization": "Co-op Food",
+      "start": "2025-10-01",
+      "end": null,
+      "kind": "work",
+      "role": "Team Leader (Shift Manager)",
+      "location": "Hatfield, UK",
+      "skills": [
+       "73f9f9cb3bfc4627b65618b6cc91bd08",
+       "d3c6b5404158479c8c6235234dad6e6e",
+       "4e0bb3791bb24f82bd7e963c6430523b"
+      ],
+      "interests": [],
+      "details": [
+       "Lead the shift team and allocate tasks",
+       "Handle customer issues on shift",
+       "Run shifts alongside full-time study"
+      ],
+      "logo": null
+     },
+     {
+      "id": "af10010953084896bff2ced41fec7987",
+      "name": "R&D Intern",
+      "blurb": "Robotics and applied AI projects plus outreach.",
+      "organization": "Robotics Association of Nepal",
+      "start": "2024-06-01",
+      "end": "2025-02-01",
+      "kind": "work",
+      "role": "R&D Intern",
+      "location": "Lalitpur, Nepal",
+      "skills": [
+       "88751ec34a7b4681b4f452ac63075452",
+       "4555f0f0d55b413487ac447c5d1742fa",
+       "4e99122ad9024cddbd96b5b2c9c1d2b7",
+       "4e0bb3791bb24f82bd7e963c6430523b",
+       "a7b9f41caf2d421d9a7291c1442ca8cf",
+       "867251f986024963b11b062a63b348d3"
+      ],
+      "interests": [],
+      "details": [
+       "Drone afforestation and object detection",
+       "Workshops and Girls in Robotics & AI"
+      ],
+      "logo": null
+     },
+     {
+      "id": "bfef797a1ccf4d0fac371d1acd3227f3",
+      "name": "BEng Robotics and AI",
+      "blurb": "University of Hertfordshire.",
+      "organization": "University of Hertfordshire",
+      "start": "2025-09-01",
+      "end": "2028-06-01",
+      "kind": "education",
+      "role": "BEng (Hons)",
+      "location": "Hatfield, UK",
+      "skills": [
+       "dd4bb5f49d294368bb0803727130a005",
+       "a0cc7832bee145008eb068d9b4f84bf1",
+       "034b920f1fdd422b87d5d6582bc315ce",
+       "867251f986024963b11b062a63b348d3",
+       "037ffa9a4499271ebf54c7aae5180839",
+       "efcf84608b8e896feaf53af4c0b939d3",
+       "06e15b4659eb4677ab1b3990661e3eb8",
+       "e49026b7fe624c78bfb8b45221a1074b",
+       "91d7c03f7eaa4e20954488eee6560c63",
+       "aaad9e9bdf23421b8278bc2b9fa5ea3a"
+      ],
+      "interests": [],
+      "details": [
+       "Seeking placement 2027–28"
+      ],
+      "logo": null
+     }
+    ],
+    "interests": [
+     {
+      "id": "cb758149234345fb80277e6473ccc066",
+      "name": "Autonomous racing",
+      "blurb": "Formula Student driverless missions.",
+      "skills": [
+       "a5748c1c35a24a73b32e400f24f1e332",
+       "2df505fd965347ca9ca62dfa81c43dac",
+       "d3fcbb6b6b1a4260b52816fe4007cc33"
+      ],
+      "projects": [
+       "18e6b26fc47041deb09e471e0dabdc61",
+       "e072732fc1f84a259de763023a14700c"
+      ]
+     },
+     {
+      "id": "5f3374c997214d50b87b26ca1ca59ada",
+      "name": "Humanoid robotics",
+      "blurb": "Perception and localization for OP3.",
+      "skills": [
+       "4e88496f2e0241dc90da5e895794207b",
+       "c9705d4e680d4985adb7e35fe1872099",
+       "4b6f1de4eaba41c8a69a9f3b5c051f4a",
+       "034b920f1fdd422b87d5d6582bc315ce",
+       "208621ffe0f045119101f915bd50b710",
+       "7d3b224449b44ff0aada549c45cb1b63",
+       "e05ae57f0eb547eaac0ae383f020cecf"
+      ],
+      "projects": [
+       "6fad761112774cf3abca4eb100613a2b"
+      ]
+     },
+     {
+      "id": "9e2b29a6a9274f37aa2d700929c05bb7",
+      "name": "Drones",
+      "blurb": "Build, configure, and fly.",
+      "skills": [
+       "88751ec34a7b4681b4f452ac63075452",
+       "a7b9f41caf2d421d9a7291c1442ca8cf"
+      ],
+      "projects": []
+     }
+    ]
+   }
