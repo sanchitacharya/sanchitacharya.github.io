@@ -204,7 +204,7 @@
      },
      {
       "id": "4b6f1de4eaba41c8a69a9f3b5c051f4a",
-      "name": "Kalman filtering",
+      "name": "Sensor fusion and state estimation",
       "parent": "5d481f595e7644c097da99a1e85274d0",
       "rating": 3,
       "target": null,
@@ -212,7 +212,7 @@
      },
      {
       "id": "93c2e6bca7cf4d6ca453821e72e10f4d",
-      "name": "SLAM / LiDAR-inertial",
+      "name": "Mapping and SLAM",
       "parent": "5d481f595e7644c097da99a1e85274d0",
       "rating": 2.5,
       "target": null,
