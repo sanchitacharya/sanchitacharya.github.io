@@ -92,9 +92,34 @@
     <a class="rs-chip" href="/skills.html#skill=7d3b224449b44ff0aada549c45cb1b63"><span class="rs-dot rs-soft"></span>RViz</a>
     <a class="rs-chip" href="/skills.html#skill=034b920f1fdd422b87d5d6582bc315ce"><span class="rs-dot rs-soft"></span>C++</a>
   </div></div>
+
 <span class="badge badge--ok">Base pipeline working in sim</span>
 <h3>LiDAR cone detection</h3>
 <p>VLP-16 cloud → FOV crop → sector/bin ground removal → DBSCAN → size filter → mid-ring + <code>r(h)</code> centres, published on <code>/lidar/cones</code> in <code>base_footprint</code>.</p>
+
+<div class="media-grid">
+  <figure class="media-card">
+    <a href="/images/Lidar_cone_detection/LIdar_raw_points.png" class="glightbox" data-gallery="lidar-gallery">
+      <img src="/images/Lidar_cone_detection/LIdar_raw_points.png" alt="Raw LiDAR Point Cloud" loading="lazy">
+    </a>
+    <figcaption>Raw Points</figcaption>
+  </figure>
+
+  <figure class="media-card">
+    <a href="/images/Lidar_cone_detection/Lidar_raw_points_1.png" class="glightbox" data-gallery="lidar-gallery">
+      <img src="/images/Lidar_cone_detection/Lidar_raw_points_1.png" alt="LiDAR Point Cloud After Filtering" loading="lazy">
+    </a>
+    <figcaption>After Filtering</figcaption>
+  </figure>
+
+  <figure class="media-card">
+    <a href="/images/Lidar_cone_detection/Lidar_cone_points_skipad.png" class="glightbox" data-gallery="lidar-gallery">
+      <img src="/images/Lidar_cone_detection/Lidar_cone_points_skipad.png" alt="LiDAR Cone Detection Result on Skidpad" loading="lazy">
+    </a>
+    <figcaption>Result on Skidpad</figcaption>
+  </figure>
+</div>
+
 <span class="badge badge--ok">Canonical origin locked</span>
 <h3>Vehicle frames</h3>
 <p><code>base_footprint</code> = mid-wheelbase on the ground plane. CarMaker’s <code>Fr1A</code> is rear-body ground and is not the autonomy origin.</p>
