@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-08 11:23 UTC",
+    "updated": "2026-12-08 11:30 UTC",
     "source": "portfolio",
     "skills": [
      {
@@ -8,7 +8,7 @@
       "parent": null,
       "rating": null,
       "target": null,
-      "blurb": "Code that runs robots and tools — ROS, Python, C++, perception and planning."
+      "blurb": "Code that runs robots and tools — ROS, Python, C++, perception and control."
      },
      {
       "id": "14ed897d8b8b47f88064d2d42cbb7c75",
@@ -44,18 +44,19 @@
      },
      {
       "id": "dd4bb5f49d294368bb0803727130a005",
-      "name": "ROS 2",
+      "name": "Robotics Middleware & Architecture",
       "parent": "250f77dca2414016ac776ef4294cd691",
       "rating": 4,
       "target": null,
-      "blurb": "Humble/Jazzy nodes, TF, launch, and package structure for autonomy stacks."
+      "blurb": "ROS 2 nodes, TF coordinate trees, launch files, and package structure."
      },
      {
       "id": "037ffa9a4499271ebf54c7aae5180839",
-      "name": "Programming Languages",
+      "name": "Software Engineering & Tooling",
       "parent": "250f77dca2414016ac776ef4294cd691",
       "rating": 3.5,
-      "blurb": "Languages I use for robots, tooling, and coursework — Python first, then C++/C and MATLAB."
+      "target": null,
+      "blurb": "Core languages, simulation environments, containers, and Linux workflows."
      },
      {
       "id": "a0cc7832bee145008eb068d9b4f84bf1",
@@ -91,11 +92,11 @@
      },
      {
       "id": "d4b6928172ae4203b8d3193ddcbbf741",
-      "name": "Perception / Computer Vision",
+      "name": "Perception & Computer Vision",
       "parent": "250f77dca2414016ac776ef4294cd691",
       "rating": 3.5,
       "target": null,
-      "blurb": "Cone detection, tracking, and camera–LiDAR fusion design."
+      "blurb": "Cone detection, multi-object tracking, and camera–LiDAR fusion."
      },
      {
       "id": "a5748c1c35a24a73b32e400f24f1e332",
@@ -147,11 +148,11 @@
      },
      {
       "id": "91d7c03f7eaa4e20954488eee6560c63",
-      "name": "Planning & Control",
+      "name": "Control Systems & Dynamics",
       "parent": "250f77dca2414016ac776ef4294cd691",
       "rating": 4,
       "target": null,
-      "blurb": "Mission trajectories and Ackermann-style control for FS-AI."
+      "blurb": "Feedback control, state machines, and Ackermann vehicle dynamics for FS-AI."
      },
      {
       "id": "4764d4e4e8724e3a938cce1d5b81cd4d",
@@ -187,11 +188,11 @@
      },
      {
       "id": "5d481f595e7644c097da99a1e85274d0",
-      "name": "Localization",
+      "name": "Localization & State Estimation",
       "parent": "250f77dca2414016ac776ef4294cd691",
       "rating": 3,
       "target": null,
-      "blurb": "Ego pose for racing and humanoids; lidar+IMU next."
+      "blurb": "Kalman filtering, landmark-based odometry, and SLAM."
      },
      {
       "id": "c9705d4e680d4985adb7e35fe1872099",
@@ -220,7 +221,7 @@
      {
       "id": "83546b09289e427485a72a3c5d79a43b",
       "name": "Simulation",
-      "parent": "250f77dca2414016ac776ef4294cd691",
+      "parent": "037ffa9a4499271ebf54c7aae5180839",
       "rating": 3.5,
       "target": null,
       "blurb": "Iterate missions and perception before the real car/robot."
@@ -260,7 +261,7 @@
      {
       "id": "e30ca854c4bfeb32504fc5a1e0d2c426",
       "name": "DevOps & Build",
-      "parent": "250f77dca2414016ac776ef4294cd691",
+      "parent": "037ffa9a4499271ebf54c7aae5180839",
       "rating": 3.5,
       "target": null,
       "blurb": "Containers, version control, and reproducible robotics workspaces."
