@@ -556,19 +556,11 @@
      },
      {
       "id": "20565ad9ba9d49689ee11cc1565e35af",
-      "name": "Motors",
+      "name": "Motor Control & Actuation",
       "parent": "fcdb1d46b3b34c6d9194762b79af1fa7",
       "rating": 2.5,
       "target": null,
       "blurb": "Actuators and drive — servos and related motor I/O on robot builds."
-     },
-     {
-      "id": "1f4771c22690fa56d798965fe7d2b83f",
-      "name": "Servos",
-      "parent": "20565ad9ba9d49689ee11cc1565e35af",
-      "rating": 2.5,
-      "target": null,
-      "blurb": "Hobby servo mounts and pan/tilt scanning on microcontroller Python."
      },
      {
       "id": "88751ec34a7b4681b4f452ac63075452",
