@@ -6,4 +6,3 @@ Personal portfolio — **Sanchit Acharya**.
 
 Old links under `sanchitacharya.github.io/FS-AI-Portfolio/` redirect here.
 
-This repository does not contain team source code.
