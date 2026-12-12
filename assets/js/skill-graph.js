@@ -193,7 +193,7 @@
     treeEl.innerHTML = `
       <div class="sg-win-title"><span>SKILL</span><span class="sg-win-x" aria-hidden="true">×</span></div>
       <div class="sg-char">
-        <div class="sg-portrait"><img src="assets/img/profile/photo_of_me.webp" alt="Sanchit Acharya" width="600" height="600"></div>
+        <div class="sg-portrait"><img src="assets/img/profile/photo_of_me.webp?v=2" alt="Sanchit Acharya" width="600" height="600"></div>
         <dl class="sg-char-stats">
           <div><dt>Name</dt><dd>Sanchit Acharya</dd></div>
           <div><dt>Job</dt><dd>Robotics Engineering Student</dd></div>

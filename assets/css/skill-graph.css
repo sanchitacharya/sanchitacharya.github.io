@@ -131,7 +131,7 @@
 #skill-graph .sg-char { display: flex; gap: 14px; align-items: center; background: #fff; border: 1px solid var(--mw-line); border-radius: 8px; padding: 10px; }
 #skill-graph .sg-portrait { flex: none; width: 96px; height: 120px; border-radius: 6px; overflow: hidden; border: 1px solid var(--mw-frame); background: linear-gradient(180deg, #bfe0ff 0%, #e8f4ff 70%, #cfe8c2 70%, #b5d9a3 100%); }
 /* multiply drops the sprite's white background onto the little sky-and-grass scene */
-#skill-graph .sg-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; transform: scale(1.25); mix-blend-mode: multiply; }
+#skill-graph .sg-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
 #skill-graph .sg-char-stats { display: grid; grid-template-columns: repeat(2, minmax(0, auto)); gap: 6px 22px; margin: 0; }
 #skill-graph .sg-char-stats div { display: flex; flex-direction: column; }
 #skill-graph .sg-char-stats dt { font-family: var(--sg-mono); font-size: 10.5px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--sg-muted); }
