@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>PID Line Follower | Sanchit Acharya</title>
-  <meta name="description" content="Thymio PD line follower with obstacle stop and recovery.">
+  <meta name="description" content="Thymio PD line follower that stops for obstacles and finds the line again when it loses it.">
   <link href="/favicon.png" rel="icon">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -36,12 +36,7 @@
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
 
 <div class="section-title"><h2>PID Line Follower</h2>
-<p>Introduction to Robotics on a Thymio&nbsp;II — smooth line following with obstacle stop and line recovery.</p></div>
-<div class="pj-brief">
-  <article><h3>What it is</h3><p>A Thymio II robot programmed in Aseba to follow a black line, stop for front obstacles, and spin to reacquire the track when both ground sensors see white.</p></article>
-  <article><h3>Problem / task</h3><p>Build an end-to-end behaviour: arm with buttons, read ground + proximity sensors, steer smoothly (not twitchy bang-bang), and handle line-lost / obstacle cases without locking up.</p></article>
-  <article><h3>What I did &amp; result</h3><p>Designed the event loop and implemented <strong>PD</strong> steering (Ki = 0 — integral wind-up made turns laggy on integer Aseba maths). Tuned gains over 15+ hardware runs. Result: stable following, clean obstacle stops, and reliable spin-to-find-line recovery.</p></article>
-</div>
+<p>Thymio&nbsp;II line follower in Aseba — smooth PD steering, obstacle stop, and line recovery.</p></div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=33d713fbb11c4cadb4f0758f683a8595"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
 </div>
@@ -54,17 +49,19 @@
     <a class="rs-chip" href="/skills.html#skill=d3c6b5404158479c8c6235234dad6e6e"><span class="rs-dot rs-sys"></span>Technical Communication</a>
     <a class="rs-chip" href="/skills.html#skill=aaad9e9bdf23421b8278bc2b9fa5ea3a"><span class="rs-dot rs-elec"></span>Embedded / microcontrollers</a>
   </div></div>
-<h3>Hardware</h3>
+<h3>Hardware &amp; behaviour</h3>
+<p>The Thymio sits on a black line. Ground sensors see how far left or right it is; front proximity sensors see obstacles. Buttons arm the robot. The flowchart is the event loop: if something is in front → stop; if both ground sensors see white (line lost) → spin to find the line; otherwise → PD steering. Photo: obstacle stop on the real robot.</p>
 <div class="media-grid">
-  <figure class="media-card"><p class="cap">Obstacle stop</p><a href="/images/coursework/line-follower/thymio-obstacle.jpg" class="glightbox" data-gallery="lf" data-title="Thymio on the line with a front obstacle — proximity sensors stop the motors."><img src="/images/coursework/line-follower/thymio-obstacle.jpg" alt="Obstacle stop" loading="lazy"></a><figcaption>Thymio on the line with a front obstacle — proximity sensors stop the motors.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Control flow</p><a href="/images/coursework/line-follower/flowchart.png" class="glightbox" data-gallery="lf" data-title="Event loop: buttons arm the robot; sensors choose stop, spin-to-find-line, or PD."><img src="/images/coursework/line-follower/flowchart.png" alt="Control flow" loading="lazy"></a><figcaption>Event loop: buttons arm the robot; sensors choose stop, spin-to-find-line, or PD.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Obstacle stop</p><a href="/images/coursework/line-follower/thymio-obstacle.jpg" class="glightbox" data-gallery="lf" data-title="Thymio on the line with a front obstacle — proximity sensors stop the motors."><img src="/images/coursework/line-follower/thymio-obstacle.jpg" alt="Obstacle stop" loading="lazy"></a><figcaption>Front obstacle — proximity sensors stop the motors.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Control flow</p><a href="/images/coursework/line-follower/flowchart.png" class="glightbox" data-gallery="lf" data-title="Event loop: buttons arm the robot; sensors choose stop, spin-to-find-line, or PD."><img src="/images/coursework/line-follower/flowchart.png" alt="Control flow" loading="lazy"></a><figcaption>Event loop: stop, spin-to-find-line, or PD steer.</figcaption></figure>
 </div>
 <h3>Aseba control code</h3>
+<p>PD steering takes the left/right ground-sensor difference as error. Proportional gain sets how hard to turn; derivative damps twitchiness. Integral is zero (Ki = 0) because wind-up made turns laggy with integer Aseba maths. Motor outputs are clamped. Separate event code handles obstacles and line-lost before calling the steering loop. The reactive baseline uses fixed turn speeds — useful for comparison, but jittery.</p>
 <div class="media-grid">
-  <figure class="media-card"><p class="cap">PD steering</p><a href="/images/coursework/line-follower/pid-code.png" class="glightbox" data-gallery="lf" data-title="Error from left/right ground delta; P/D → differential motor targets with clamps (Ki = 0)."><img src="/images/coursework/line-follower/pid-code.png" alt="PD steering" loading="lazy"></a><figcaption>Error from left/right ground delta; P/D → differential motor targets with clamps (Ki = 0).</figcaption></figure>
-  <figure class="media-card"><p class="cap">Motor / events</p><a href="/images/coursework/line-follower/motor-code.png" class="glightbox" data-gallery="lf" data-title="Obstacle / line-lost handling before calling the steering loop."><img src="/images/coursework/line-follower/motor-code.png" alt="Motor / events" loading="lazy"></a><figcaption>Obstacle / line-lost handling before calling the steering loop.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Variables</p><a href="/images/coursework/line-follower/vars-code.png" class="glightbox" data-gallery="lf" data-title="Buttons arm/disarm; timer + LED helpers."><img src="/images/coursework/line-follower/vars-code.png" alt="Variables" loading="lazy"></a><figcaption>Buttons arm/disarm; timer + LED helpers.</figcaption></figure>
-  <figure class="media-card"><p class="cap">Reactive baseline</p><a href="/images/coursework/line-follower/reactive-code.png" class="glightbox" data-gallery="lf" data-title="Non-PID reactive approach used for comparison (fixed turn speeds → jitter)."><img src="/images/coursework/line-follower/reactive-code.png" alt="Reactive baseline" loading="lazy"></a><figcaption>Non-PID reactive approach used for comparison (fixed turn speeds → jitter).</figcaption></figure>
+  <figure class="media-card"><p class="cap">PD steering</p><a href="/images/coursework/line-follower/pid-code.png" class="glightbox" data-gallery="lf" data-title="Error from left/right ground delta; P/D → differential motor targets with clamps (Ki = 0)."><img src="/images/coursework/line-follower/pid-code.png" alt="PD steering" loading="lazy"></a><figcaption>Error → P/D → left/right motor targets (Ki = 0).</figcaption></figure>
+  <figure class="media-card"><p class="cap">Motor / events</p><a href="/images/coursework/line-follower/motor-code.png" class="glightbox" data-gallery="lf" data-title="Obstacle / line-lost handling before calling the steering loop."><img src="/images/coursework/line-follower/motor-code.png" alt="Motor / events" loading="lazy"></a><figcaption>Obstacle and line-lost handling before PD.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Variables</p><a href="/images/coursework/line-follower/vars-code.png" class="glightbox" data-gallery="lf" data-title="Buttons arm/disarm; timer + LED helpers."><img src="/images/coursework/line-follower/vars-code.png" alt="Variables" loading="lazy"></a><figcaption>Buttons arm/disarm; timer and LED helpers.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Reactive baseline</p><a href="/images/coursework/line-follower/reactive-code.png" class="glightbox" data-gallery="lf" data-title="Non-PID reactive approach used for comparison (fixed turn speeds → jitter)."><img src="/images/coursework/line-follower/reactive-code.png" alt="Reactive baseline" loading="lazy"></a><figcaption>Non-PID baseline — fixed turns, more jitter.</figcaption></figure>
 </div>
 <p><a href="https://github.com/sanchitacharya/pid_line_follower" target="_blank" rel="noopener">Code on GitHub →</a>
  · <a href="/coursework/line-follower/main.txt">Coursework main listing</a></p>

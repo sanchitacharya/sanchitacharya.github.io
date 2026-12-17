@@ -5,7 +5,7 @@
   <!-- de-v3: STM32/PCB first -->
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Digital Electronics | Sanchit Acharya</title>
-  <meta name="description" content="STM32 schematic + PCB layout, then logic-gate labs.">
+  <meta name="description" content="Logic gates and Arduino labs, plus a full STM32 schematic and PCB with sensors.">
   <link href="/favicon.png" rel="icon">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -37,12 +37,7 @@
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
 
 <div class="section-title"><h2>Digital Electronics</h2>
-<p>Main deliverable first: STM32 schematic + PCB, then the breadboard gate labs and Arduino exercises.</p></div>
-<div class="pj-brief">
-  <article><h3>What it is</h3><p>University digital electronics module: a DesignSpark STM32 system schematic with matching PCB layout, plus breadboard 74-series gate labs and Arduino sensor/LED exercises.</p></article>
-  <article><h3>Problem / task</h3><p>Design a coherent MCU system (STM32F411, UART XBee, I²C sensors) including a PCB layout — not only a schematic — and prove gate / embedded I/O behaviour on the bench.</p></article>
-  <article><h3>What I did &amp; result</h3><p>Delivered the STM32F411RET6 schematic and PCB layout in DesignSpark. Also built and photographed clean NOT/AND/NAND/NOR/XOR gate circuits, plus Arduino traffic-light and ultrasonic→LED labs.</p></article>
-</div>
+<p>STM32 schematic and PCB, plus breadboard logic-gate and Arduino labs.</p></div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=ef45fd408df14e799add86089015062d"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
 </div>
@@ -64,7 +59,7 @@
 <div class="pj-work" id="stm32-pcb">
   <span class="pj-work-label">Work 1 · main deliverable</span>
   <h3>STM32 system schematic &amp; PCB layout</h3>
-  <p>Main DesignSpark deliverable — schematic and board layout for the STM32F411 system with wireless + I²C sensors.</p>
+  <p>Main deliverable: a full STM32F411 system in DesignSpark. The schematic ties the MCU to an XBee radio over UART and to pressure, temperature, and light sensors over I²C. The PCB layout places footprints and copper tracks for that same system — not only a wiring diagram, but a board you could send for manufacture.</p>
   <div class="media-grid">
     <figure class="media-card"><p class="cap">System schematic</p><a href="/images/coursework/digital-electronics/stm32-schematic.png" class="glightbox" data-gallery="de-pcb" data-title="STM32F411RET6 with XBee (UART) plus pressure, temperature, and light sensors on I²C."><img src="/images/coursework/digital-electronics/stm32-schematic.png" alt="System schematic" loading="lazy"></a><figcaption>STM32F411RET6 with XBee (UART) plus pressure, temperature, and light sensors on I²C.</figcaption></figure>
     <figure class="media-card"><p class="cap">PCB layout</p><a href="/images/coursework/digital-electronics/board-photo.png" class="glightbox" data-gallery="de-pcb" data-title="DesignSpark PCB layout — copper tracks and footprints for the STM32 system."><img src="/images/coursework/digital-electronics/board-photo.png" alt="PCB layout" loading="lazy"></a><figcaption>DesignSpark PCB layout — copper tracks and footprints for the STM32 system.</figcaption></figure>
@@ -74,7 +69,7 @@
 <div class="pj-work" id="logic-gates">
   <span class="pj-work-label">Work 2 · labs</span>
   <h3>Logic gates (breadboard)</h3>
-  <p>One clean photo per gate type — no finger-in-frame shots.</p>
+  <p>74-series chips on a breadboard implement basic Boolean gates (NOT, AND, NAND, NOR, XOR). A switch sets the inputs; an LED shows the output — so you can check the truth table on real hardware, not only on paper.</p>
   <div class="media-grid">
     <figure class="media-card"><p class="cap">74HC04 NOT</p><a href="/images/coursework/digital-electronics/lab-photo-01.png" class="glightbox" data-gallery="de-gates" data-title="SN74HC04N hex inverter with switch input and lit LED."><img src="/images/coursework/digital-electronics/lab-photo-01.png" alt="74HC04 NOT" loading="lazy"></a><figcaption>SN74HC04N hex inverter with switch input and lit LED.</figcaption></figure>
     <figure class="media-card"><p class="cap">74HC08 AND</p><a href="/images/coursework/digital-electronics/lab-photo-06.png" class="glightbox" data-gallery="de-gates" data-title="CD74HC08E quad AND gate on a clear breadboard."><img src="/images/coursework/digital-electronics/lab-photo-06.png" alt="74HC08 AND" loading="lazy"></a><figcaption>CD74HC08E quad AND gate on a clear breadboard.</figcaption></figure>
@@ -88,7 +83,7 @@
 <div class="pj-work" id="arduino-labs">
   <span class="pj-work-label">Work 2b · labs</span>
   <h3>Arduino labs</h3>
-  <p>Traffic-light timing and ultrasonic distance → LED.</p>
+  <p>Two small embedded exercises on an Arduino Uno. Traffic-light: timed red / amber / green LEDs. Ultrasonic: an HC-SR04 measures distance and turns an LED on when something is close — simple sensor → decision → actuator.</p>
   <div class="media-grid">
     <figure class="media-card"><p class="cap">Traffic-light LEDs</p><a href="/images/coursework/digital-electronics/lab-traffic-leds.png" class="glightbox" data-gallery="de-arduino" data-title="Arduino Uno + 3× LED traffic-light build."><img src="/images/coursework/digital-electronics/lab-traffic-leds.png" alt="Traffic-light LEDs" loading="lazy"></a><figcaption>Arduino Uno + 3× LED traffic-light build.</figcaption></figure>
     <figure class="media-card"><p class="cap">Ultrasonic → LED</p><a href="/images/coursework/digital-electronics/lab-photo-02.png" class="glightbox" data-gallery="de-arduino" data-title="Arduino + HC-SR04 with a distance-triggered LED."><img src="/images/coursework/digital-electronics/lab-photo-02.png" alt="Ultrasonic → LED" loading="lazy"></a><figcaption>Arduino + HC-SR04 with a distance-triggered LED.</figcaption></figure>

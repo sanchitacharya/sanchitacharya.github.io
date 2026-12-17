@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Control Systems | Sanchit Acharya</title>
-  <meta name="description" content="Hydraulic redesign plus original PI vs cleaned PID Simulink and scope responses.">
+  <meta name="description" content="Why bang-bang thrashing fails, and fixing a PI plant that couldn’t hit its setpoint.">
   <link href="/favicon.png" rel="icon">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -36,17 +36,11 @@
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
 
 <div class="section-title"><h2>Control Systems Assignment</h2>
-<p>Critique a bang-bang hydraulic plant, propose cascaded PID, then fix a broken PI plant and show original vs new response.</p></div>
-  <div class="pj-brief">
-  <article><h3>What it is</h3><p>Two Simulink tasks: a hydraulic accumulator pressure plant held by bang-bang logic, and a parallel-PI plant that could not track its setpoint.</p></article>
-  <article><h3>Problem / task</h3><p>Explain why bang-bang is a poor industrial controller and propose a better architecture; then diagnose the PI bugs (actuator limits, 0.8 sensor scale, integral wind-up) and leave a working PID system with before/after scopes.</p></article>
-  <article><h3>What I did &amp; result</h3><p>Documented bang-bang defects and proposed a dual-loop pressure/RPM PID with optional Kalman sensing. For Task 2 I walked the report fixes in order — original response stuck at 1, raise actuator limits, remove 0.8 sensor scale, add anti-windup, then the cleaned PID + tuned scope.</p></article>
-</div>
+<p>Simulink: redesign a bang-bang hydraulic plant, then fix a broken PI loop step by step.</p></div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=c5a0c0n7r0l5y573m5a5519n"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
 </div>
 <div class="pj-skills" style="margin-bottom:1.25rem"><p class="pj-skills-t">Skills used</p><div class="rs-skills">
-    <a class="rs-chip" href="/skills.html#skill=06e15b4659eb4677ab1b3990661e3eb8"><span class="rs-dot rs-soft"></span>MATLAB / Simulink</a>
     <a class="rs-chip" href="/skills.html#skill=06e15b4659eb4677ab1b3990661e3eb8"><span class="rs-dot rs-soft"></span>MATLAB / Simulink</a>
     <a class="rs-chip" href="/skills.html#skill=4764d4e4e8724e3a938cce1d5b81cd4d"><span class="rs-dot rs-soft"></span>PID control</a>
     <a class="rs-chip" href="/skills.html#skill=91d7c03f7eaa4e20954488eee6560c63"><span class="rs-dot rs-soft"></span>Control Systems &amp; Dynamics</a>
@@ -59,7 +53,7 @@
 <div class="pj-work">
   <span class="pj-work-label">Task 1</span>
   <h3>Hydraulic plant — critique &amp; redesign</h3>
-  <p>Given bang-bang keeps accumulator pressure in a band. I treated it as a prototype only, then proposed a cascaded PID architecture.</p>
+  <p>The given plant holds accumulator pressure with bang-bang (full on / full off). That thrashing overshoots and wears actuators. The redesign uses two nested PID loops: outer pressure commands RPM, inner RPM commands current, with actuator limits so valves don’t slam. A later phase adds Kalman filtering so noisy pressure taps don’t feed the loops raw. Diagrams below: plant → dual-loop PID → dual-loop + Kalman.</p>
   <div class="media-grid">
     <figure class="media-card"><p class="cap">Plant schematic</p>
       <a href="/images/coursework/control-systems/hydraulic-circuit.png" class="glightbox" data-gallery="cs1" data-title="Hydraulic layout — pump/accumulator, 4-way valve, cylinder ports, pressure taps.">
@@ -85,7 +79,7 @@
 <div class="pj-work">
   <span class="pj-work-label">Task 2</span>
   <h3>PI plant — bugs fixed step by step</h3>
-  <p>Same sequence as the write-up: start from the given PI model, fix each bug, and show the scope after that change.</p>
+  <p>A Simulink PI plant was supposed to track setpoint&nbsp;10 but only reached about&nbsp;1. Each step below fixes one bug and shows the scope after that change: raise the actuator limit, remove a 0.8 sensor scale that aimed at the wrong value, add anti-windup so the integrator stops stacking while saturated, then clean up to a tuned PID that settles on the setpoint.</p>
   <div class="media-grid">
     <figure class="media-card"><p class="cap">1 · Original system</p>
       <a href="/images/coursework/control-systems/original-pi-system.png" class="glightbox" data-gallery="cs2" data-title="Original Simulink PI: Command_Start/Reset → Error → P=12 / I=8 → Actuator_Limit → Plant → Extra_Gain_1, Sensor_Scale 0.8 feedback.">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Mechanical Design Coursework | Sanchit Acharya</title>
-  <meta name="description" content="CAD drawings, swarm chassis, MicroPython ranging.">
+  <meta name="description" content="Manufacture-ready CAD parts and a 4WD chassis with drive and ranging bring-up.">
   <link href="/favicon.png" rel="icon">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -36,12 +36,7 @@
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
 
 <div class="section-title"><h2>Mechanical Design Coursework</h2>
-<p>CAD drawings, swarm 4WD chassis, and MicroPython drive/ranging — design evidence only.</p></div>
-<div class="pj-brief">
-  <article><h3>What it is</h3><p>Robot Design &amp; Build drawings plus a Swarm 4WD chassis with servo/ultrasonic mounts and MicroPython firmware on a Pico.</p></article>
-  <article><h3>Problem / task</h3><p>Produce manufacture-ready part drawings and a chassis that meets course clearances (bridge / boulder / rock), then bring up basic drive and ranging.</p></article>
-  <article><h3>What I did &amp; result</h3><p>Modelled wheels, mounts, battery brackets, and the 4WD plate; printed mounts; wrote MicroPython motor + IR/ultrasonic loops. Result: a coherent CAD pack and a working chassis bring-up path.</p></article>
-</div>
+<p>CAD drawings, a 4WD swarm chassis, and firmware for drive and ranging.</p></div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=3d5872303bde4595a6733517cab75513"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
 </div>
@@ -60,7 +55,7 @@
 <div class="pj-work">
   <span class="pj-work-label">Work 1</span>
   <h3>Robot Design &amp; Build — drawings</h3>
-  <p>Dimensioned sheets for the driven parts and mounts.</p>
+  <p>These are manufacture-ready sheets for the driven parts: wheels, motor holders, battery brackets, and a gear-motor reference. Each drawing has dimensions and hole tables so the part could be printed or machined — not just a pretty render.</p>
   <div class="media-grid">
     <figure class="media-card"><p class="cap">Back wheels</p><a href="/images/coursework/mechanical/wheel-drawing.png" class="glightbox" data-gallery="mech-draw" data-title="Back_Wheels drawing — Ø50, D-shaft hub, patterned tread."><img src="/images/coursework/mechanical/wheel-drawing.png" alt="Back wheels drawing" loading="lazy"></a><figcaption>Title-block <code>Back_Wheels</code> — Ø50, D-shaft hub, patterned tread.</figcaption></figure>
     <figure class="media-card"><p class="cap">Motor holder</p><a href="/images/coursework/mechanical/motor-holder.png" class="glightbox" data-gallery="mech-draw" data-title="Motor_Holder drawing — U-bracket with hole table."><img src="/images/coursework/mechanical/motor-holder.png" alt="Motor holder drawing" loading="lazy"></a><figcaption>Title-block <code>Motor_Holder</code> — U-bracket aligned to chassis edge holes.</figcaption></figure>
@@ -73,7 +68,7 @@
 <div class="pj-work">
   <span class="pj-work-label">Work 2</span>
   <h3>Swarm robot — CAD</h3>
-  <p>Chassis plate, motor mounts, ultrasonic/servo holder, and Pico envelope — design views only.</p>
+  <p>Full chassis layout in Fusion&nbsp;360: a plate with four gear motors, battery space, a front ultrasonic on a servo for scanning, and room for the microcontroller. Weight is centred for the course bridge; clearances cover boulder / rock obstacles. Views below are CAD only.</p>
   <div class="media-grid">
     <figure class="media-card"><p class="cap">4WD chassis</p><a href="/images/coursework/swarm/chassis-cad.png" class="glightbox" data-gallery="mech-cad" data-title="Four DC gear motors on the chassis — weight centred for the suspension bridge."><img src="/images/coursework/swarm/chassis-cad.png" alt="4WD chassis CAD" loading="lazy"></a><figcaption>Four DC gear motors on the chassis — weight centred for the suspension bridge.</figcaption></figure>
     <figure class="media-card"><p class="cap">Motor layout on plate</p><a href="/images/coursework/swarm/servos-mount-cad.png" class="glightbox" data-gallery="mech-cad" data-title="Four DC gear motors mounted on the chassis plate (not servos)."><img src="/images/coursework/swarm/servos-mount-cad.png" alt="Four gear motors on chassis plate" loading="lazy"></a><figcaption>Four DC gear motors on the plate — drive layout before wheels are shown.</figcaption></figure>
@@ -86,7 +81,7 @@
 <div class="pj-work">
   <span class="pj-work-label">Work 3</span>
   <h3>Built robot</h3>
-  <p>Hardware photo of the 4WD chassis with breadboard electronics — no track / obstacle set pieces.</p>
+  <p>The physical 4WD chassis after assembly: motors on the plate, breadboard controller, wiring, and the front sensor/driver module. This is the hardware that the firmware below drives.</p>
   <div class="media-grid" style="grid-template-columns:minmax(0,420px)">
     <figure class="media-card"><p class="cap">Assembled 4WD chassis</p><a href="/images/coursework/swarm/build-photo-2.png" class="glightbox" data-gallery="mech-build" data-title="Physical 4WD chassis with breadboard, Arduino Nano, wiring, and front module."><img src="/images/coursework/swarm/build-photo-2.png" alt="Assembled 4WD chassis with breadboard" loading="lazy"></a><figcaption>Physical 4WD chassis with breadboard controller (Arduino Nano), jumper wiring, and front sensor/driver module.</figcaption></figure>
   </div>
@@ -94,8 +89,8 @@
 
 <div class="pj-work">
   <span class="pj-work-label">Work 4</span>
-  <h3>Firmware &amp; ranging (MicroPython)</h3>
-  <p>Motor drive helpers, IR obstacle states, ultrasonic scan, and the main drive/range loop.</p>
+  <h3>Firmware &amp; ranging</h3>
+  <p>Software on the microcontroller: PWM helpers set left/right motor speed and direction; an IR state machine chooses forward / reverse / turn when sensors trip; the ultrasonic on a servo sweeps and measures distance. Together that is a basic drive-and-range bring-up for the chassis.</p>
   <div class="media-grid">
     <figure class="media-card"><p class="cap">Motor drive helpers</p><a href="/images/coursework/mechanical/drawing-extra-3.png" class="glightbox" data-gallery="mech-fw" data-title="set_motor / drive / halt — PWM + direction for dual motors."><img src="/images/coursework/mechanical/drawing-extra-3.png" alt="Motor drive MicroPython helpers" loading="lazy"></a><figcaption><code>set_motor</code> / <code>drive</code> / <code>halt</code> — PWM + direction pins for the dual H-bridge.</figcaption></figure>
     <figure class="media-card"><p class="cap">IR obstacle state machine</p><a href="/images/coursework/mechanical/drawing-extra-5.png" class="glightbox" data-gallery="mech-fw" data-title="Forward / backward / turn-left states driven by four IR sensors."><img src="/images/coursework/mechanical/drawing-extra-5.png" alt="IR obstacle avoidance state machine" loading="lazy"></a><figcaption>Forward → reverse → turn-left states driven by four IR sensors.</figcaption></figure>

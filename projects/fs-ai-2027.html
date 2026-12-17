@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Formula Student Autonomous 2027 | Sanchit Acharya</title>
-  <meta name="description" content="LiDAR cone centres, frames, camera–LiDAR fusion design.">
+  <meta name="description" content="How the FS car finds cones: LiDAR centres in a shared frame, colour from camera–LiDAR fusion.">
   <link href="/favicon.png" rel="icon">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -36,12 +36,7 @@
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
 
 <div class="section-title"><h2>Formula Student Autonomous 2027</h2>
-<p>Rebuild perception so planning can trust cone positions — LiDAR centres in a shared vehicle frame, then colour from camera.</p></div>
-<div class="pj-brief">
-  <article><h3>What it is</h3><p>UHRA Software Lead work for the next FS-AI year: a LiDAR cone-centre pipeline in <code>base_footprint</code>, locked vehicle frames, and a new camera–LiDAR fusion path (not the old depth-viewer approach).</p></article>
-  <article><h3>Problem / task</h3><p>2026 showed that planning without trusted cone XYZ fails on skidpad. Need cone centres the whole stack can share, plus a fusion design that attaches colour/class without inventing positions from raw depth boxes.</p></article>
-  <article><h3>What I did &amp; result</h3><p>Set perception priorities, implemented VLP-16 → FOV crop → ground removal → DBSCAN → size filter → mid-ring <code>r(h)</code> centres on <code>/lidar/cones</code> already in <code>base_footprint</code>, and designed YOLO↔LiDAR association for fused <code>/cones</code>. <strong>Result:</strong> base pipeline working in sim; fusion and LiDAR+IMU localization are the next milestones.</p></article>
-</div>
+<p>Perception rebuild for UH Racing Autonomous — find cones with LiDAR, then add colour from the camera.</p></div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=18e6b26fc47041deb09e471e0dabdc61"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
 </div>
@@ -68,31 +63,40 @@
 
 <span class="badge badge--ok">Base pipeline working in sim</span>
 <h3>LiDAR cone detection</h3>
-<p>VLP-16 cloud → FOV crop → sector/bin ground removal → DBSCAN → size filter → mid-ring + <code>r(h)</code> centres, published on <code>/lidar/cones</code> in <code>base_footprint</code>.</p>
+<p>This is how the car finds cones in 3D. The VLP-16 LiDAR returns a cloud of points. The node crops to the useful field of view, removes ground returns, then clusters leftover points into cone-sized blobs with DBSCAN. Each cluster is size-checked and turned into a centre point (mid-ring + <code>r(h)</code>). Those centres are published on <code>/lidar/cones</code> already in the vehicle frame. The photos below show raw cloud → after filtering → centres on a skidpad layout.</p>
 
 <div class="media-grid">
   <figure class="media-card">
-    <img src="/images/Lidar_cone_detection/LIdar_raw_points.png" alt="Raw LiDAR Point Cloud" loading="lazy">
-    <figcaption>Raw Points</figcaption>
+    <p class="cap">Raw Points</p>
+    <a href="/images/Lidar_cone_detection/LIdar_raw_points.png" class="glightbox" data-gallery="fs27-lidar" data-title="Raw LiDAR cloud before filtering.">
+      <img src="/images/Lidar_cone_detection/LIdar_raw_points.png" alt="Raw LiDAR Point Cloud" loading="lazy">
+    </a>
+    <figcaption>Full LiDAR cloud before filtering.</figcaption>
   </figure>
 
   <figure class="media-card">
-    <img src="/images/Lidar_cone_detection/filter_lidar_points.png?v=2" alt="LiDAR point cloud after ground removal and filtering" loading="lazy">
-    <figcaption>After Filtering</figcaption>
+    <p class="cap">After Filtering</p>
+    <a href="/images/Lidar_cone_detection/filter_lidar_points.png?v=2" class="glightbox" data-gallery="fs27-lidar" data-title="After ground removal — object points left for clustering.">
+      <img src="/images/Lidar_cone_detection/filter_lidar_points.png?v=2" alt="LiDAR point cloud after ground removal and filtering" loading="lazy">
+    </a>
+    <figcaption>Ground gone; object points left for clustering.</figcaption>
   </figure>
 
   <figure class="media-card">
-    <img src="/images/Lidar_cone_detection/Lidar_cone_points_skipad.png" alt="LiDAR Cone Detection Result on Skidpad" loading="lazy">
-    <figcaption>Result on Skidpad</figcaption>
+    <p class="cap">Result on Skidpad</p>
+    <a href="/images/Lidar_cone_detection/Lidar_cone_points_skipad.png" class="glightbox" data-gallery="fs27-lidar" data-title="Estimated cone centres on a skidpad layout.">
+      <img src="/images/Lidar_cone_detection/Lidar_cone_points_skipad.png" alt="LiDAR Cone Detection Result on Skidpad" loading="lazy">
+    </a>
+    <figcaption>Estimated cone centres the planner can use.</figcaption>
   </figure>
 </div>
 
 <span class="badge badge--ok">Canonical origin locked</span>
 <h3>Vehicle frames</h3>
-<p><code>base_footprint</code> = mid-wheelbase on the ground plane. CarMaker’s <code>Fr1A</code> is rear-body ground and is not the autonomy origin.</p>
+<p>Everyone on the stack needs the same meaning of “in front of the car.” We use <code>base_footprint</code>: midpoint of the wheelbase, on the ground plane. That is the origin for cone positions. CarMaker’s <code>Fr1A</code> sits at the rear body on the ground — useful in sim, but not the autonomy origin, so we do not treat them as the same frame.</p>
 <span class="badge badge--warn">New design · not reusing old fusion</span>
 <h3>Sensor fusion (in progress)</h3>
-<p>YOLO for cone colour, associate to <code>/lidar/cones</code> for XYZ, publish fused <code>/cones</code>. Next: LiDAR + IMU localization and the full mission set.</p>
+<p>LiDAR is strong at <em>where</em> a cone is; the camera is strong at <em>what colour</em> it is. Fusion runs YOLO on the camera for class/colour, then matches each detection to a nearby LiDAR centre so XYZ stays from LiDAR. Matched cones go out on fused <code>/cones</code>. Still in progress — next are finishing that association, LiDAR+IMU localization, and the full mission set.</p>
 <ul class="tags"><li>ROS 2</li><li>VLP-16</li><li>DBSCAN clustering</li><li>Gazebo / EUFS</li><li>CarMaker / IPG</li><li>Docker</li></ul>
 
 </div></section></main>

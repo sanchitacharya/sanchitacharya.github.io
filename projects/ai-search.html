@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>AI Search Coursework | Sanchit Acharya</title>
-  <meta name="description" content="BFS vs A* maze search — our method vs collections queues.">
+  <meta name="description" content="BFS vs A* on mazes — and how a slow queue can hide A*’s real advantage.">
   <link href="/favicon.png" rel="icon">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -36,12 +36,7 @@
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
 
 <div class="section-title"><h2>AI Principles — Search Coursework</h2>
-<p>Classical search on mazes: BFS vs A*, and why the queue implementation changes the story.</p></div>
-<div class="pj-brief">
-  <article><h3>What it is</h3><p>An AI Principles coursework experiment comparing breadth-first search and A* on generated mazes — single-path vs multipath layouts, measuring nodes expanded and runtime as maze size grows.</p></article>
-  <article><h3>Problem / task</h3><p>Implement maze knowledge representation and two searchers in Python, then show fairly when informed search actually beats blind search. A second question: does a naive queue (<code>list.pop(0)</code> / <code>list.sort</code>, no <code>collections</code>) hide A*’s advantage compared with <code>deque</code> + <code>heapq</code>?</p></article>
-  <article><h3>What I did &amp; result</h3><p>Built the maze generator, neighbour model, BFS, and A* (Manhattan heuristic). Ran paired experiments: <strong>our method</strong> (no collections imports) vs <strong>fast queues</strong> (importing <code>collections.deque</code> / <code>heapq</code>). Result: on multipath mazes A* expands far fewer nodes either way; on time, the naive queues often make BFS look competitive until the fast structures are used.</p></article>
-</div>
+<p>BFS vs A* on generated mazes — nodes expanded, runtime, and how the queue changes the story.</p></div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=0823b86a88c843fbbbacd8dbad23c928"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
 </div>
@@ -54,13 +49,14 @@
   </div></div>
 
 <h3>Example paths</h3>
+<p>Same maze, two searchers. BFS explores layer by layer with no sense of the goal. A* uses Manhattan distance as a heuristic so it expands toward the goal first. Both find a valid path; A* usually expands fewer cells when there are many routes.</p>
 <div class="media-grid">
-  <figure class="media-card"><p class="cap">A* path</p><a href="/images/coursework/ai-search/astar_path.png" class="glightbox" data-gallery="ai-paths" data-title="A* path on a generated maze (Manhattan heuristic)."><img src="/images/coursework/ai-search/astar_path.png" alt="A* path" loading="lazy"></a><figcaption>A* path on a generated maze (Manhattan heuristic).</figcaption></figure>
-  <figure class="media-card"><p class="cap">BFS path</p><a href="/images/coursework/ai-search/bfs_path.png" class="glightbox" data-gallery="ai-paths" data-title="BFS explores broadly; still finds an optimal path on unweighted grids."><img src="/images/coursework/ai-search/bfs_path.png" alt="BFS path" loading="lazy"></a><figcaption>BFS explores broadly; still finds an optimal path on unweighted grids.</figcaption></figure>
+  <figure class="media-card"><p class="cap">A* path</p><a href="/images/coursework/ai-search/astar_path.png" class="glightbox" data-gallery="ai-paths" data-title="A* path on a generated maze (Manhattan heuristic)."><img src="/images/coursework/ai-search/astar_path.png" alt="A* path" loading="lazy"></a><figcaption>A* path (Manhattan heuristic).</figcaption></figure>
+  <figure class="media-card"><p class="cap">BFS path</p><a href="/images/coursework/ai-search/bfs_path.png" class="glightbox" data-gallery="ai-paths" data-title="BFS explores broadly; still finds an optimal path on unweighted grids."><img src="/images/coursework/ai-search/bfs_path.png" alt="BFS path" loading="lazy"></a><figcaption>BFS path — explores broadly, still optimal on unweighted grids.</figcaption></figure>
 </div>
 
 <h3>Our method — no <code>collections</code> import</h3>
-<p>Queues built with plain lists (<code>pop(0)</code> for BFS, <code>list.sort</code> for A*). Correct, but queue cost grows with maze size — A* multipath can look <em>slower</em> in time even when it expands fewer nodes.</p>
+<p>Here the queues are plain Python lists: <code>pop(0)</code> for BFS and <code>list.sort</code> for A*. The algorithms are correct, but queue cost grows with maze size. On multipath mazes A* still expands fewer nodes; on wall-clock time it can look <em>slower</em> than BFS because the priority queue is expensive.</p>
 <div class="media-grid">
   <figure class="media-card"><p class="cap">Nodes · our method</p><a href="/images/coursework/ai-search/image2.png" class="glightbox" data-gallery="ai-our" data-title="Nodes explored vs size (our method, 27.2% loops, 5-run mean)."><img src="/images/coursework/ai-search/image2.png" alt="Nodes · our method" loading="lazy"></a><figcaption>Nodes explored vs size — our method (5-run mean). A* multi stays lowest.</figcaption></figure>
   <figure class="media-card"><p class="cap">Time · our method</p><a href="/images/coursework/ai-search/image3.png" class="glightbox" data-gallery="ai-our" data-title="Runtime vs size (our method, 27.2% loops, 5-run mean)."><img src="/images/coursework/ai-search/image3.png" alt="Time · our method" loading="lazy"></a><figcaption>Runtime vs size — our method. List queues make A* multi spike as mazes grow.</figcaption></figure>
@@ -69,7 +65,7 @@
 </div>
 
 <h3>Importing collections — fast queues (<code>deque</code> / <code>heapq</code>)</h3>
-<p>Same algorithms and mazes, but BFS uses <code>collections.deque</code> and A* uses <code>heapq</code>. Node counts stay similar; <strong>time</strong> now shows A* multi clearly ahead once the queues are cheap.</p>
+<p>Same mazes and algorithms, but BFS uses <code>collections.deque</code> and A* uses <code>heapq</code>. Node counts stay about the same as “our method.” Time changes: once the queues are cheap, A* on multipath mazes wins on wall-clock as well as nodes.</p>
 <div class="media-grid">
   <figure class="media-card"><p class="cap">Nodes · fast queues</p><a href="/images/coursework/ai-search/image1.png" class="glightbox" data-gallery="ai-fast" data-title="Nodes explored vs size (fast queues, 27.2% loops, 5-run mean)."><img src="/images/coursework/ai-search/image1.png" alt="Nodes · fast queues" loading="lazy"></a><figcaption>Nodes explored vs size — fast queues (5-run mean).</figcaption></figure>
   <figure class="media-card"><p class="cap">Time · fast queues</p><a href="/images/coursework/ai-search/image4.png" class="glightbox" data-gallery="ai-fast" data-title="Runtime vs size (fast queues, 27.2% loops, 5-run mean)."><img src="/images/coursework/ai-search/image4.png" alt="Time · fast queues" loading="lazy"></a><figcaption>Runtime vs size — fast queues. A* multi stays under ~0.15&nbsp;s even at size 500.</figcaption></figure>
@@ -80,7 +76,7 @@
 </div>
 
 <h3>Single-path vs multipath detail (our method)</h3>
-<p>These plots use our list-based queues. Node counts can favour A* on multipath, but <strong>wall-clock time still shows A* slower</strong> — and on single-path mazes A* loses on time because the heuristic barely saves nodes while the priority-queue work costs more.</p>
+<p>Zoomed plots with list queues. On single-path mazes the heuristic barely helps, so A* can lose on time. On multipath mazes A* expands fewer nodes but can still be slower in wall-clock time until you switch to proper queues.</p>
 <div class="media-grid">
   <figure class="media-card"><p class="cap">Single-path nodes</p><a href="/images/coursework/ai-search/graph_nodes_single.png" class="glightbox" data-gallery="ai-detail" data-title="Single-path nodes (our method): heuristic barely helps — curves stay close."><img src="/images/coursework/ai-search/graph_nodes_single.png" alt="Single-path nodes" loading="lazy"></a><figcaption>Single-path nodes (our method): heuristic barely helps — BFS and A* stay close.</figcaption></figure>
   <figure class="media-card"><p class="cap">Multipath nodes</p><a href="/images/coursework/ai-search/graph_nodes_multi.png" class="glightbox" data-gallery="ai-detail" data-title="Multipath nodes (our method): A* expands fewer nodes as branching grows."><img src="/images/coursework/ai-search/graph_nodes_multi.png" alt="Multipath nodes" loading="lazy"></a><figcaption>Multipath nodes (our method): A* expands fewer nodes as branching grows.</figcaption></figure>
