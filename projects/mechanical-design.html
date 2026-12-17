@@ -36,7 +36,7 @@
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
 
 <div class="section-title"><h2>Mechanical Design Coursework</h2>
-<p>CAD drawings, a 4WD swarm chassis, and firmware for drive and ranging.</p></div>
+<p>Fusion&nbsp;360 drawings and a 4WD swarm chassis with PWM drive, IR avoidance, and ultrasonic scan on a servo.</p></div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=3d5872303bde4595a6733517cab75513"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
 </div>
@@ -55,7 +55,7 @@
 <div class="pj-work">
   <span class="pj-work-label">Work 1</span>
   <h3>Robot Design &amp; Build — drawings</h3>
-  <p>These are manufacture-ready sheets for the driven parts: wheels, motor holders, battery brackets, and a gear-motor reference. Each drawing has dimensions and hole tables so the part could be printed or machined — not just a pretty render.</p>
+  <p>Dimensioned drawings for the driven parts — Ø50 wheels, motor holders, battery brackets, DC gear-motor reference — with hole tables so they can be printed or machined, not only rendered.</p>
   <div class="media-grid">
     <figure class="media-card"><p class="cap">Back wheels</p><a href="/images/coursework/mechanical/wheel-drawing.png" class="glightbox" data-gallery="mech-draw" data-title="Back_Wheels drawing — Ø50, D-shaft hub, patterned tread."><img src="/images/coursework/mechanical/wheel-drawing.png" alt="Back wheels drawing" loading="lazy"></a><figcaption>Title-block <code>Back_Wheels</code> — Ø50, D-shaft hub, patterned tread.</figcaption></figure>
     <figure class="media-card"><p class="cap">Motor holder</p><a href="/images/coursework/mechanical/motor-holder.png" class="glightbox" data-gallery="mech-draw" data-title="Motor_Holder drawing — U-bracket with hole table."><img src="/images/coursework/mechanical/motor-holder.png" alt="Motor holder drawing" loading="lazy"></a><figcaption>Title-block <code>Motor_Holder</code> — U-bracket aligned to chassis edge holes.</figcaption></figure>
@@ -68,7 +68,7 @@
 <div class="pj-work">
   <span class="pj-work-label">Work 2</span>
   <h3>Swarm robot — CAD</h3>
-  <p>Full chassis layout in Fusion&nbsp;360: a plate with four gear motors, battery space, a front ultrasonic on a servo for scanning, and room for the microcontroller. Weight is centred for the course bridge; clearances cover boulder / rock obstacles. Views below are CAD only.</p>
+  <p>Fusion&nbsp;360 chassis: four gear motors on one plate, battery mounts, HC-SR04 on a micro-servo for a 45°–135° scan, and space for the MCU. Mass is centred for the suspension bridge; clearances cover boulder/rock. CAD views only below.</p>
   <div class="media-grid">
     <figure class="media-card"><p class="cap">4WD chassis</p><a href="/images/coursework/swarm/chassis-cad.png" class="glightbox" data-gallery="mech-cad" data-title="Four DC gear motors on the chassis — weight centred for the suspension bridge."><img src="/images/coursework/swarm/chassis-cad.png" alt="4WD chassis CAD" loading="lazy"></a><figcaption>Four DC gear motors on the chassis — weight centred for the suspension bridge.</figcaption></figure>
     <figure class="media-card"><p class="cap">Motor layout on plate</p><a href="/images/coursework/swarm/servos-mount-cad.png" class="glightbox" data-gallery="mech-cad" data-title="Four DC gear motors mounted on the chassis plate (not servos)."><img src="/images/coursework/swarm/servos-mount-cad.png" alt="Four gear motors on chassis plate" loading="lazy"></a><figcaption>Four DC gear motors on the plate — drive layout before wheels are shown.</figcaption></figure>
@@ -81,7 +81,7 @@
 <div class="pj-work">
   <span class="pj-work-label">Work 3</span>
   <h3>Built robot</h3>
-  <p>The physical 4WD chassis after assembly: motors on the plate, breadboard controller, wiring, and the front sensor/driver module. This is the hardware that the firmware below drives.</p>
+  <p>Assembled 4WD: gear motors on the plate, breadboard controller, wiring, and front sensor/driver module — the platform the firmware below drives.</p>
   <div class="media-grid" style="grid-template-columns:minmax(0,420px)">
     <figure class="media-card"><p class="cap">Assembled 4WD chassis</p><a href="/images/coursework/swarm/build-photo-2.png" class="glightbox" data-gallery="mech-build" data-title="Physical 4WD chassis with breadboard, Arduino Nano, wiring, and front module."><img src="/images/coursework/swarm/build-photo-2.png" alt="Assembled 4WD chassis with breadboard" loading="lazy"></a><figcaption>Physical 4WD chassis with breadboard controller (Arduino Nano), jumper wiring, and front sensor/driver module.</figcaption></figure>
   </div>
@@ -90,7 +90,7 @@
 <div class="pj-work">
   <span class="pj-work-label">Work 4</span>
   <h3>Firmware &amp; ranging</h3>
-  <p>Software on the microcontroller: PWM helpers set left/right motor speed and direction; an IR state machine chooses forward / reverse / turn when sensors trip; the ultrasonic on a servo sweeps and measures distance. Together that is a basic drive-and-range bring-up for the chassis.</p>
+  <p>Firmware bring-up: PWM <code>drive</code>/<code>halt</code> for the H-bridge; an IR state machine (forward → reverse → turn) on four sensors; servo sweep with <code>measure_distance()</code>. A 20-run edge test clustered around ~1.5&nbsp;cm — enough to prove drive and ranging on the chassis.</p>
   <div class="media-grid">
     <figure class="media-card"><p class="cap">Motor drive helpers</p><a href="/images/coursework/mechanical/drawing-extra-3.png" class="glightbox" data-gallery="mech-fw" data-title="set_motor / drive / halt — PWM + direction for dual motors."><img src="/images/coursework/mechanical/drawing-extra-3.png" alt="Motor drive MicroPython helpers" loading="lazy"></a><figcaption><code>set_motor</code> / <code>drive</code> / <code>halt</code> — PWM + direction pins for the dual H-bridge.</figcaption></figure>
     <figure class="media-card"><p class="cap">IR obstacle state machine</p><a href="/images/coursework/mechanical/drawing-extra-5.png" class="glightbox" data-gallery="mech-fw" data-title="Forward / backward / turn-left states driven by four IR sensors."><img src="/images/coursework/mechanical/drawing-extra-5.png" alt="IR obstacle avoidance state machine" loading="lazy"></a><figcaption>Forward → reverse → turn-left states driven by four IR sensors.</figcaption></figure>

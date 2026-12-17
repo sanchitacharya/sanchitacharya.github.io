@@ -36,7 +36,7 @@
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
 
 <div class="section-title"><h2>Formula Student Autonomous 2027</h2>
-<p>Perception rebuild for UH Racing Autonomous — find cones with LiDAR, then add colour from the camera.</p></div>
+<p>UHRA Software Lead work: turn a VLP-16 point cloud into cone centres the planner can trust, then fuse colour from the camera.</p></div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=18e6b26fc47041deb09e471e0dabdc61"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
 </div>
@@ -63,7 +63,7 @@
 
 <span class="badge badge--ok">Base pipeline working in sim</span>
 <h3>LiDAR cone detection</h3>
-<p>This is how the car finds cones in 3D. The VLP-16 LiDAR returns a cloud of points. The node crops to the useful field of view, removes ground returns, then clusters leftover points into cone-sized blobs with DBSCAN. Each cluster is size-checked and turned into a centre point (mid-ring + <code>r(h)</code>). Those centres are published on <code>/lidar/cones</code> already in the vehicle frame. The photos below show raw cloud → after filtering → centres on a skidpad layout.</p>
+<p>The car needs XYZ for every cone, not a raw point cloud. A ROS&nbsp;2 node takes the VLP-16 scan, crops the FOV, strips the ground, and runs DBSCAN so nearby points become cone-sized clusters. Each cluster is size-filtered, then a mid-ring <code>r(h)</code> estimate gives one centre. Centres publish on <code>/lidar/cones</code> in <code>base_footprint</code>. Below: raw cloud → filtered points → centres on a skidpad layout in sim.</p>
 
 <div class="media-grid">
   <figure class="media-card">
@@ -93,10 +93,10 @@
 
 <span class="badge badge--ok">Canonical origin locked</span>
 <h3>Vehicle frames</h3>
-<p>Everyone on the stack needs the same meaning of “in front of the car.” We use <code>base_footprint</code>: midpoint of the wheelbase, on the ground plane. That is the origin for cone positions. CarMaker’s <code>Fr1A</code> sits at the rear body on the ground — useful in sim, but not the autonomy origin, so we do not treat them as the same frame.</p>
+<p>If planning and perception disagree on “where is zero?”, cone positions go wrong. We locked <code>base_footprint</code> as mid-wheelbase on the ground plane — that is the autonomy origin. CarMaker’s <code>Fr1A</code> is rear-body ground; we keep it for sim transforms but never treat it as the same frame as <code>base_footprint</code>.</p>
 <span class="badge badge--warn">New design · not reusing old fusion</span>
 <h3>Sensor fusion (in progress)</h3>
-<p>LiDAR is strong at <em>where</em> a cone is; the camera is strong at <em>what colour</em> it is. Fusion runs YOLO on the camera for class/colour, then matches each detection to a nearby LiDAR centre so XYZ stays from LiDAR. Matched cones go out on fused <code>/cones</code>. Still in progress — next are finishing that association, LiDAR+IMU localization, and the full mission set.</p>
+<p>LiDAR gives position; the camera gives colour (blue / yellow / orange). YOLO (ONNX) detects cones in the image; each detection is associated to a nearby LiDAR centre so XYZ stays from LiDAR, not from depth boxes. Fused cones go to <code>/cones</code>. Association is still in progress; next are LiDAR+IMU localization and the full FS mission set.</p>
 <ul class="tags"><li>ROS 2</li><li>VLP-16</li><li>DBSCAN clustering</li><li>Gazebo / EUFS</li><li>CarMaker / IPG</li><li>Docker</li></ul>
 
 </div></section></main>

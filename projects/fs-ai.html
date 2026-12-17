@@ -36,7 +36,7 @@
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
 
 <div class="section-title"><h2>Formula Student Autonomous 2026</h2>
-<p>ROS&nbsp;2 planning and control on a real Formula Student car — acceleration first, then a skidpad attempt.</p></div>
+<p>ROS&nbsp;2 stack on UHRA’s Formula Student car: acceleration corridor control that scored the team’s first point, then a skidpad attempt in simulation.</p></div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=e072732fc1f84a259de763023a14700c"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
 </div>
@@ -58,16 +58,16 @@
   </div></div>
 <span class="badge badge--ok">UHRA · first acceleration point</span>
 <h3>Acceleration planning &amp; control</h3>
-<p>Acceleration is a straight corridor of cones. The planner keeps the car centred: if it drifts left or right, steering corrects gently through the Ackermann interface; at the end it slows for a clean stop. We built and tuned this in Gazebo / CarMaker, then ran the same ROS&nbsp;2 stack on asphalt. After real-car runs we softened the sim steering gains so the model behaved more like the track. Videos below: sim after that update, and the real-car run that scored UHRA’s first acceleration point.</p>
+<p>Acceleration is a straight cone corridor. The planner holds the car in the lane with Ackermann steering/speed commands — soft corrections when it drifts, then a controlled stop at the end. Developed in Gazebo / CarMaker, then the same ROS&nbsp;2 nodes ran on asphalt. After track runs we lowered sim steering gains so the model matched the real car. Result: UHRA’s first-ever acceleration competition point. Videos: updated sim, then the real run.</p>
 <div class="media-grid">
   <figure class="media-card"><p class="cap">Simulation</p><video controls playsinline preload="metadata"><source src="/videos/acceleration-sim.mp4" type="video/mp4"></video><figcaption>Sim run updated after real-car lessons.</figcaption></figure>
   <figure class="media-card"><p class="cap">Real car</p><video controls playsinline preload="metadata"><source src="/videos/acceleration-real.mp4" type="video/mp4"></video><figcaption>First UHRA acceleration point on asphalt.</figcaption></figure>
 </div>
-<span class="badge badge--warn">Built in ~6 hours</span>
+<span class="badge badge--warn">Simulation first</span>
 <h3>Skidpad attempt</h3>
-<p>Skidpad is a figure-eight of cones. We did not yet have LiDAR cone detection or full localization, so this was a rush build that planned on an assumed layout. The idea worked in Gazebo; on the day the real cone positions did not match those assumptions and the run diverged. That gap is why <a href="/projects/fs-ai-2027.html">2027</a> focuses on trusted cone perception.</p>
+<p>Skidpad is a figure-eight. With no LiDAR cones or full localization yet, we built a mission that assumed a cone layout and ran it in simulation. It tracked the figure-eight in Gazebo; on the real track the cones didn’t match that map and the run diverged. That failure set the brief for <a href="/projects/fs-ai-2027.html">2027 perception</a>.</p>
 <div class="media-grid">
-  <figure class="media-card"><p class="cap">Skidpad sim</p><video controls playsinline preload="metadata"><source src="/videos/skidpad-sim.mp4" type="video/mp4"></video><figcaption>Six-hour skidpad attempt in simulation.</figcaption></figure>
+  <figure class="media-card"><p class="cap">Skidpad sim</p><video controls playsinline preload="metadata"><source src="/videos/skidpad-sim.mp4" type="video/mp4"></video><figcaption>Skidpad attempt in simulation.</figcaption></figure>
 </div>
 <ul class="tags"><li>ROS 2</li><li>Control Systems &amp; Dynamics</li><li>Ackermann interface</li><li>Gazebo / EUFS</li><li>Docker</li></ul>
 

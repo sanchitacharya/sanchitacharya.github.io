@@ -36,7 +36,7 @@
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
 
 <div class="section-title"><h2>STRIDE</h2>
-<p>Perception and localization for a ROBOTIS OP3 humanoid on a football pitch (sim + real camera).</p></div>
+<p>STRIDE lab: track robots and the ball with stable IDs, then estimate the OP3’s pitch pose from odometry + landmarks (Webots and OAK-D).</p></div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=6fad761112774cf3abca4eb100613a2b"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
 </div>
@@ -58,7 +58,7 @@
   </div></div>
 <span class="badge badge--ok">Phase 1</span>
 <h3>Multi-object tracking</h3>
-<p>This keeps a stable ID on every robot and the ball in field coordinates — so “robot&nbsp;3” stays robot&nbsp;3 as they move. In Webots we test against supervisor ground truth; on the real pitch an OAK-D camera provides detections and RViz draws the overlays for debug. If the ball leaves the camera view, the tracker holds the last seen pose instead of inventing motion.</p>
+<p>Behaviours need “who is who” on the pitch, not flickering detections. The tracker assigns stable IDs to robots and the ball in field coordinates. In Webots we validate against supervisor ground truth; on hardware an OAK-D feeds detections and RViz shows the map overlay. When the ball leaves the camera FOV, we hold the last pose instead of guessing motion.</p>
 <div class="media-grid">
   <figure class="media-card"><p class="cap">Tracking sim</p><video controls playsinline preload="metadata"><source src="/videos/stride-tracking-sim.mp4" type="video/mp4"></video><figcaption>Tracker running in Webots with stable IDs.</figcaption></figure>
   <figure class="media-card"><p class="cap">Field Lines Tracking</p><a href="/images/stride_tracking_with_field_lines.png" class="glightbox" data-gallery="stride" data-title="Stride tracking with field lines overlay."><img src="/images/stride_tracking_with_field_lines.png" alt="Stride Tracking with Field Lines" loading="lazy"></a><figcaption>Tracked objects overlaid with field lines.</figcaption></figure>
@@ -67,7 +67,7 @@
 </div>
 <span class="badge badge--ok">Phase 2</span>
 <h3>Odometry-based localization</h3>
-<p>This estimates where the robot itself stands on the pitch. Wheel odometry drifts over time, so we fuse it with visual goalpost landmarks and IMU heading. The result is a pitch pose that short-horizon behaviours can trust. Demo below is the localizer running in simulation.</p>
+<p>Wheel odometry alone drifts. The localizer fuses odometry with goalpost landmarks from vision and IMU heading so the OP3 knows its pitch pose. That pose is what short-horizon behaviours act on. Demo below is the pipeline in Webots.</p>
 <div class="media-grid">
   <figure class="media-card"><p class="cap">Localization sim</p><video controls playsinline preload="metadata"><source src="/videos/stride-localization-sim.mp4" type="video/mp4"></video><figcaption>Odometry + landmark localization in Webots.</figcaption></figure>
 </div>

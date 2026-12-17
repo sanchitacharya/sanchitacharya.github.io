@@ -36,7 +36,7 @@
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
 
 <div class="section-title"><h2>PID Line Follower</h2>
-<p>Thymio&nbsp;II line follower in Aseba — smooth PD steering, obstacle stop, and line recovery.</p></div>
+<p>Thymio&nbsp;II in Aseba: PD line following with obstacle stop and spin-to-recover, tuned over 15+ hardware runs.</p></div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=33d713fbb11c4cadb4f0758f683a8595"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
 </div>
@@ -50,13 +50,13 @@
     <a class="rs-chip" href="/skills.html#skill=aaad9e9bdf23421b8278bc2b9fa5ea3a"><span class="rs-dot rs-elec"></span>Embedded / microcontrollers</a>
   </div></div>
 <h3>Hardware &amp; behaviour</h3>
-<p>The Thymio sits on a black line. Ground sensors see how far left or right it is; front proximity sensors see obstacles. Buttons arm the robot. The flowchart is the event loop: if something is in front → stop; if both ground sensors see white (line lost) → spin to find the line; otherwise → PD steering. Photo: obstacle stop on the real robot.</p>
+<p>Ground sensors measure left/right error on the line; front proximity sensors catch obstacles; buttons arm the robot. The event loop picks a mode: obstacle → stop motors; both grounds white (line lost) → spin until black is seen; else → PD steer. Photo shows a real obstacle stop.</p>
 <div class="media-grid">
   <figure class="media-card"><p class="cap">Obstacle stop</p><a href="/images/coursework/line-follower/thymio-obstacle.jpg" class="glightbox" data-gallery="lf" data-title="Thymio on the line with a front obstacle — proximity sensors stop the motors."><img src="/images/coursework/line-follower/thymio-obstacle.jpg" alt="Obstacle stop" loading="lazy"></a><figcaption>Front obstacle — proximity sensors stop the motors.</figcaption></figure>
   <figure class="media-card"><p class="cap">Control flow</p><a href="/images/coursework/line-follower/flowchart.png" class="glightbox" data-gallery="lf" data-title="Event loop: buttons arm the robot; sensors choose stop, spin-to-find-line, or PD."><img src="/images/coursework/line-follower/flowchart.png" alt="Control flow" loading="lazy"></a><figcaption>Event loop: stop, spin-to-find-line, or PD steer.</figcaption></figure>
 </div>
 <h3>Aseba control code</h3>
-<p>PD steering takes the left/right ground-sensor difference as error. Proportional gain sets how hard to turn; derivative damps twitchiness. Integral is zero (Ki = 0) because wind-up made turns laggy with integer Aseba maths. Motor outputs are clamped. Separate event code handles obstacles and line-lost before calling the steering loop. The reactive baseline uses fixed turn speeds — useful for comparison, but jittery.</p>
+<p>Error is left−right ground reflectance. P sets turn strength; D damps oscillation. Ki stays 0 — integral wind-up made corners laggy on Aseba’s integer maths. Motor targets are clamped. Vs a reactive baseline (fixed turn speeds), PD cut motion jitter by ~20% and smoothed corners by ~30% after 15+ tuning runs.</p>
 <div class="media-grid">
   <figure class="media-card"><p class="cap">PD steering</p><a href="/images/coursework/line-follower/pid-code.png" class="glightbox" data-gallery="lf" data-title="Error from left/right ground delta; P/D → differential motor targets with clamps (Ki = 0)."><img src="/images/coursework/line-follower/pid-code.png" alt="PD steering" loading="lazy"></a><figcaption>Error → P/D → left/right motor targets (Ki = 0).</figcaption></figure>
   <figure class="media-card"><p class="cap">Motor / events</p><a href="/images/coursework/line-follower/motor-code.png" class="glightbox" data-gallery="lf" data-title="Obstacle / line-lost handling before calling the steering loop."><img src="/images/coursework/line-follower/motor-code.png" alt="Motor / events" loading="lazy"></a><figcaption>Obstacle and line-lost handling before PD.</figcaption></figure>
