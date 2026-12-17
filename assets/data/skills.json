@@ -927,29 +927,6 @@
       "logo": null
      },
      {
-      "id": "61eaeb9425da4ecdbd355590f98b321c",
-      "name": "Team Leader (Shift Manager)",
-      "blurb": "Lead retail shifts alongside full-time study.",
-      "organization": "Co-op Food",
-      "start": "2025-10-01",
-      "end": null,
-      "kind": "work",
-      "role": "Team Leader (Shift Manager)",
-      "location": "Hatfield, UK",
-      "skills": [
-       "73f9f9cb3bfc4627b65618b6cc91bd08",
-       "d3c6b5404158479c8c6235234dad6e6e",
-       "4e0bb3791bb24f82bd7e963c6430523b"
-      ],
-      "interests": [],
-      "details": [
-       "Lead the shift team and allocate tasks",
-       "Handle customer issues on shift",
-       "Run shifts alongside full-time study"
-      ],
-      "logo": null
-     },
-     {
       "id": "af10010953084896bff2ced41fec7987",
       "name": "R&D Intern",
       "blurb": "Robotics and applied AI projects plus outreach.",
