@@ -9,34 +9,11 @@
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="/assets/css/main.css" rel="stylesheet">
-  <link href="/assets/css/topnav.css" rel="stylesheet">
+  <link href="/assets/css/site.css" rel="stylesheet">
   <link href="/assets/css/skill-graph.css" rel="stylesheet">
-  <link href="/assets/css/projects.css" rel="stylesheet">
-  <link href="/assets/css/site-data.css" rel="stylesheet">
 
   <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <style>
-    .cw .media-grid,.project-page .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
-    .cw .media-card,.project-page .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
-    .cw .media-card .cap,.project-page .media-card .cap,.project-page .media-card .caption-top{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
-    .cw .media-card img,.project-page .media-card img,.project-page .media-card video{width:100%;display:block;background:#111}
-    .cw .media-card a.glightbox,.project-page .media-card a.glightbox{display:block;cursor:zoom-in}
-    .cw .media-card figcaption,.project-page .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
-    .cw .tags,.project-page .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
-    .cw .tags li,.project-page .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
-    .pj-brief{display:grid;gap:1rem;margin:1.1rem 0 1.4rem}
-    .pj-brief article{background:color-mix(in srgb,var(--accent-color),transparent 95%);border:1px solid color-mix(in srgb,var(--accent-color),transparent 86%);border-radius:12px;padding:1rem 1.15rem}
-    .pj-brief h3{margin:0 0 .45rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--default-color),transparent 35%)}
-    .pj-brief p{margin:0;line-height:1.65}
-    .pj-brief p+p{margin-top:.55rem}
-    .project-page .badge{display:inline-block;padding:.2rem .65rem;border-radius:999px;font-size:.78rem;font-weight:700;margin-bottom:.55rem}
-    .project-page .badge--ok{background:rgba(25,135,84,.12);color:#198754}
-    .project-page .badge--warn{background:rgba(200,138,0,.14);color:#9a6b00}
-    .project-page .section{padding-top:20px}
-  </style>
 </head>
 <body class="project-page">
   <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("pj-embed");</script>
@@ -71,20 +48,18 @@
 <div class="pj-skills" style="margin-bottom:1.25rem"><p class="pj-skills-t">Skills used</p><div class="rs-skills">
     <a class="rs-chip" href="/skills.html#skill=4e88496f2e0241dc90da5e895794207b"><span class="rs-dot rs-soft"></span>Multi-object tracking</a>
     <a class="rs-chip" href="/skills.html#skill=c9705d4e680d4985adb7e35fe1872099"><span class="rs-dot rs-soft"></span>Odometry + landmarks</a>
-    <a class="rs-chip" href="/skills.html#skill=4b6f1de4eaba41c8a69a9f3b5c051f4a"><span class="rs-dot rs-soft"></span>Kalman filtering</a>
+    <a class="rs-chip" href="/skills.html#skill=4b6f1de4eaba41c8a69a9f3b5c051f4a"><span class="rs-dot rs-soft"></span>Sensor fusion and state estimation</a>
     <a class="rs-chip" href="/skills.html#skill=034b920f1fdd422b87d5d6582bc315ce"><span class="rs-dot rs-soft"></span>C++</a>
     <a class="rs-chip" href="/skills.html#skill=208621ffe0f045119101f915bd50b710"><span class="rs-dot rs-soft"></span>Webots</a>
     <a class="rs-chip" href="/skills.html#skill=7d3b224449b44ff0aada549c45cb1b63"><span class="rs-dot rs-soft"></span>RViz</a>
     <a class="rs-chip" href="/skills.html#skill=e05ae57f0eb547eaac0ae383f020cecf"><span class="rs-dot rs-elec"></span>Sensors (LiDAR / camera / IMU)</a>
     <a class="rs-chip" href="/skills.html#skill=dd4bb5f49d294368bb0803727130a005"><span class="rs-dot rs-soft"></span>ROS 2</a>
-    <a class="rs-chip" href="/skills.html#skill=5d481f595e7644c097da99a1e85274d0"><span class="rs-dot rs-soft"></span>Localization</a>
-    <a class="rs-chip" href="/skills.html#skill=33d0120dd7f4425f880ab1355d359a1a"><span class="rs-dot rs-soft"></span>Eigen</a>
+    <a class="rs-chip" href="/skills.html#skill=5d481f595e7644c097da99a1e85274d0"><span class="rs-dot rs-soft"></span>Localization &amp; State Estimation</a>
     <a class="rs-chip" href="/skills.html#skill=3befcbd1fdb78b3546dd60e98a0d1ac0"><span class="rs-dot rs-elec"></span>OAK-D</a>
     <a class="rs-chip" href="/skills.html#skill=a0cc7832bee145008eb068d9b4f84bf1"><span class="rs-dot rs-soft"></span>Python</a>
     <a class="rs-chip" href="/skills.html#skill=3703e9ecf834418da2879264724af6c4"><span class="rs-dot rs-soft"></span>Linux</a>
     <a class="rs-chip" href="/skills.html#skill=4c4171a4525b435781f1ce18beaff752"><span class="rs-dot rs-soft"></span>Git</a>
-    <a class="rs-chip" href="/skills.html#skill=b14073259ae14d22842769d527e36252"><span class="rs-dot rs-soft"></span>tf2 / frames</a>
-    <a class="rs-chip" href="/skills.html#skill=d4b6928172ae4203b8d3193ddcbbf741"><span class="rs-dot rs-soft"></span>Perception / Computer Vision</a>
+    <a class="rs-chip" href="/skills.html#skill=d4b6928172ae4203b8d3193ddcbbf741"><span class="rs-dot rs-soft"></span>Perception &amp; Computer Vision</a>
   </div></div>
 <span class="badge badge--ok">Phase 1</span>
 <h3>Multi-object tracking</h3>
@@ -100,11 +75,10 @@
 <div class="media-grid">
   <figure class="media-card"><p class="cap">Localization sim</p><video controls playsinline preload="metadata"><source src="/videos/stride-localization-sim.mp4" type="video/mp4"></video></figure>
 </div>
-<ul class="tags"><li>ROS 2</li><li>C++</li><li>Kalman filtering</li><li>OAK-D</li><li>Webots</li><li>RViz</li></ul>
+<ul class="tags"><li>ROS 2</li><li>C++</li><li>Sensor fusion and state estimation</li><li>OAK-D</li><li>Webots</li><li>RViz</li></ul>
 
 </div></section></main>
   <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University / team write-up — designs and results, not full reports or proprietary code.</p></div></div></footer>
-  <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="/assets/vendor/glightbox/js/glightbox.min.js"></script>
   <script src="/assets/js/main.js"></script>
   <script src="/assets/js/site-popups.js"></script>

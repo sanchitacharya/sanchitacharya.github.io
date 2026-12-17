@@ -1,0 +1,25 @@
+{
+  "name": "sanchitacharya.github.io",
+  "version": "1.0.0",
+  "description": "Personal portfolio — **Sanchit Acharya**.",
+  "main": "site.js",
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./assets/css/site-tw.css --minify && cat ./assets/css/site-tw.css ./src/components.css > ./assets/css/site.css",
+    "watch:css": "npx @tailwindcss/cli -i ./src/input.css -o ./assets/css/site-tw.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sanchitacharya/sanchitacharya.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/sanchitacharya/sanchitacharya.github.io/issues"
+  },
+  "homepage": "https://github.com/sanchitacharya/sanchitacharya.github.io#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

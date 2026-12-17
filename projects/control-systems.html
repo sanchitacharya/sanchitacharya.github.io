@@ -9,39 +9,11 @@
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="/assets/css/main.css" rel="stylesheet">
-  <link href="/assets/css/topnav.css" rel="stylesheet">
+  <link href="/assets/css/site.css" rel="stylesheet">
   <link href="/assets/css/skill-graph.css" rel="stylesheet">
-  <link href="/assets/css/projects.css" rel="stylesheet">
-  <link href="/assets/css/site-data.css" rel="stylesheet">
 
   <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <style>
-    .cw .media-grid,.project-page .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.5rem}
-    .cw .media-card,.project-page .media-card{margin:0;background:var(--surface-color);border:1px solid color-mix(in srgb,var(--default-color),transparent 90%);border-radius:12px;overflow:hidden}
-    .cw .media-card .cap,.project-page .media-card .cap{margin:0;padding:.75rem 1rem 0;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-color)}
-    .cw .media-card img,.project-page .media-card img,.project-page .media-card video{width:100%;display:block;background:#111}
-    .cw .media-card a.glightbox,.project-page .media-card a.glightbox{display:block;cursor:zoom-in}
-    .cw .media-card figcaption,.project-page .media-card figcaption{padding:.75rem 1rem 1rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:.9rem}
-    .cw .tags,.project-page .tags{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
-    .cw .tags li,.project-page .tags li{background:color-mix(in srgb,var(--accent-color),transparent 90%);color:var(--heading-color);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
-    .pj-brief{display:grid;gap:1rem;margin:1.1rem 0 1.4rem}
-    .pj-brief article{background:color-mix(in srgb,var(--accent-color),transparent 95%);border:1px solid color-mix(in srgb,var(--accent-color),transparent 86%);border-radius:12px;padding:1rem 1.15rem}
-    .pj-brief h3{margin:0 0 .45rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--default-color),transparent 35%)}
-    .pj-brief p{margin:0;line-height:1.65}
-    .pj-work{margin:2.25rem 0 1rem;padding-top:1.25rem;border-top:1px solid color-mix(in srgb,var(--default-color),transparent 88%)}
-    .pj-work:first-of-type{border-top:0;padding-top:0;margin-top:1.25rem}
-    .pj-work-label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-color);margin-bottom:.35rem}
-    .pj-work h3{margin:.1rem 0 .55rem}
-    .pj-work > p{margin:0 0 1rem;color:color-mix(in srgb,var(--default-color),transparent 15%);max-width:72ch}
-    .pj-change{margin:.35rem 0 0;font-size:.88rem;color:color-mix(in srgb,var(--default-color),transparent 20%)}
-    .project-page .badge{display:inline-block;padding:.2rem .65rem;border-radius:999px;font-size:.78rem;font-weight:700;margin-bottom:.55rem}
-    .project-page .badge--ok{background:rgba(25,135,84,.12);color:#198754}
-    .project-page .badge--warn{background:rgba(200,138,0,.14);color:#9a6b00}
-    .project-page .section{padding-top:20px}
-  </style>
 </head>
 <body class="cw">
   <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("pj-embed");</script>
@@ -75,17 +47,13 @@
 </div>
 <div class="pj-skills" style="margin-bottom:1.25rem"><p class="pj-skills-t">Skills used</p><div class="rs-skills">
     <a class="rs-chip" href="/skills.html#skill=06e15b4659eb4677ab1b3990661e3eb8"><span class="rs-dot rs-soft"></span>MATLAB / Simulink</a>
-    <a class="rs-chip" href="/skills.html#skill=a8961b916f3742d09e69de52e45a5b71"><span class="rs-dot rs-soft"></span>Cascaded PID</a>
-    <a class="rs-chip" href="/skills.html#skill=9b3c49ee406443538f48ae56f4aaa45d"><span class="rs-dot rs-soft"></span>Anti-windup</a>
-    <a class="rs-chip" href="/skills.html#skill=26739721623d474a8302b1df213937e1"><span class="rs-dot rs-soft"></span>Bang-bang / FSM control</a>
+    <a class="rs-chip" href="/skills.html#skill=06e15b4659eb4677ab1b3990661e3eb8"><span class="rs-dot rs-soft"></span>MATLAB / Simulink</a>
     <a class="rs-chip" href="/skills.html#skill=4764d4e4e8724e3a938cce1d5b81cd4d"><span class="rs-dot rs-soft"></span>PID control</a>
-    <a class="rs-chip" href="/skills.html#skill=91d7c03f7eaa4e20954488eee6560c63"><span class="rs-dot rs-soft"></span>Planning &amp; Control</a>
-    <a class="rs-chip" href="/skills.html#skill=4b6f1de4eaba41c8a69a9f3b5c051f4a"><span class="rs-dot rs-soft"></span>Kalman filtering</a>
+    <a class="rs-chip" href="/skills.html#skill=91d7c03f7eaa4e20954488eee6560c63"><span class="rs-dot rs-soft"></span>Control Systems &amp; Dynamics</a>
+    <a class="rs-chip" href="/skills.html#skill=4b6f1de4eaba41c8a69a9f3b5c051f4a"><span class="rs-dot rs-soft"></span>Sensor fusion and state estimation</a>
+    <a class="rs-chip" href="/skills.html#skill=e5a025c198d6ab88e0a0eaf7dd390d07"><span class="rs-dot rs-soft"></span>Event-driven control</a>
     <a class="rs-chip" href="/skills.html#skill=15240683937b4f4aa6a15d5ea4791654"><span class="rs-dot rs-sys"></span>Experiment design</a>
     <a class="rs-chip" href="/skills.html#skill=d3c6b5404158479c8c6235234dad6e6e"><span class="rs-dot rs-sys"></span>Technical Communication</a>
-    <a class="rs-chip" href="/skills.html#skill=038622a4093d6ee73b31d3caa7379167"><span class="rs-dot rs-soft"></span>Low-pass derivative filter</a>
-    <a class="rs-chip" href="/skills.html#skill=132d02ebbccdf6327b57d02becd3c7f5"><span class="rs-dot rs-soft"></span>Output clamping</a>
-    <a class="rs-chip" href="/skills.html#skill=e391f367bd4b15c1d9ed0cd6c21d2eae"><span class="rs-dot rs-soft"></span>Gain tuning</a>
   </div></div>
 
 <div class="pj-work">
@@ -178,11 +146,10 @@
   </div>
 </div>
 
-<ul class="tags"><li>MATLAB / Simulink</li><li>Cascaded PID</li><li>Anti-windup</li><li>Actuator limits</li><li>Kalman (proposed)</li></ul>
+<ul class="tags"><li>MATLAB / Simulink</li><li>PID control</li><li>Control Systems &amp; Dynamics</li><li>Sensor fusion and state estimation</li><li>Experiment design</li></ul>
 
 </div></section></main>
   <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University / team write-up — designs and results, not full reports or proprietary code.</p></div></div></footer>
-  <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="/assets/vendor/glightbox/js/glightbox.min.js"></script>
   <script src="/assets/js/main.js"></script>
   <script src="/assets/js/site-popups.js"></script>
