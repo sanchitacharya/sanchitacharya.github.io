@@ -267,6 +267,166 @@
     color: color-mix(in srgb, var(--default-color), transparent 35%);
     margin: 0 0 0.5rem;
   }
+
+  /* README-style metrics tables + chart cards on project pages */
+  .project-page .pj-toc {
+    margin: 0 0 1.25rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--accent-color), transparent 96%);
+  }
+  .project-page .pj-toc p {
+    margin: 0 0 0.45rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--default-color), transparent 35%);
+  }
+  .project-page .pj-toc ol {
+    margin: 0;
+    padding-left: 1.2rem;
+    columns: 2;
+    gap: 1.5rem;
+  }
+  .project-page .pj-toc li { margin: 0.15rem 0; font-size: 0.92rem; }
+  .project-page .pj-toc a { text-decoration: none; }
+  @media (max-width: 640px) {
+    .project-page .pj-toc ol { columns: 1; }
+  }
+
+  .project-page .pj-arch {
+    list-style: none;
+    margin: 0.75rem 0 1.25rem;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .project-page .pj-arch li {
+    padding: 0.55rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+    background: var(--surface-color);
+    font-size: 0.95rem;
+  }
+  .project-page .pj-arch strong { color: var(--heading-color); }
+
+  .project-page .pj-table-wrap {
+    overflow-x: auto;
+    margin: 0.85rem 0 1.35rem;
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 78%);
+    border-radius: 10px;
+    background: var(--surface-color);
+  }
+  .project-page .pj-table {
+    width: 100%;
+    min-width: 420px;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .project-page .pj-table thead th {
+    background: color-mix(in srgb, var(--heading-color), #fff 90%);
+    color: var(--heading-color);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    padding: 0.7rem 0.9rem;
+    text-align: right;
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 78%);
+  }
+  .project-page .pj-table thead th:first-child { text-align: left; }
+  .project-page .pj-table tbody th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--heading-color);
+    white-space: nowrap;
+    background: color-mix(in srgb, var(--accent-color), transparent 96%);
+    padding: 0.65rem 0.9rem;
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 78%);
+  }
+  .project-page .pj-table td {
+    padding: 0.65rem 0.9rem;
+    text-align: right;
+    color: var(--default-color);
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 78%);
+  }
+  .project-page .pj-table tbody tr:nth-child(even) td,
+  .project-page .pj-table tbody tr:nth-child(even) th {
+    background: color-mix(in srgb, var(--default-color), transparent 97%);
+  }
+  .project-page .pj-table tbody tr:hover td,
+  .project-page .pj-table tbody tr:hover th {
+    background: color-mix(in srgb, var(--accent-color), transparent 90%);
+  }
+  .project-page .pj-note {
+    margin: -0.5rem 0 1.25rem;
+    font-size: 0.88rem;
+    color: color-mix(in srgb, var(--default-color), transparent 25%);
+  }
+
+  .project-page .media-card--chart img {
+    background: #fff;
+    padding: 0.5rem;
+    object-fit: contain;
+    max-height: 320px;
+    margin-inline: auto;
+  }
+  .project-page .media-card .cap {
+    margin: 0;
+    padding: 0.65rem 1rem 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--default-color), transparent 35%);
+  }
+
+  body.project-page h3,
+  .project-page .container > h3,
+  .project-page h3 {
+    margin: 1.75rem 0 0.75rem !important;
+    font-size: 1.65rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em;
+    color: var(--heading-color);
+    font-family: var(--heading-font);
+  }
+  body.project-page h4,
+  .project-page h4 {
+    margin: 1.35rem 0 0.55rem !important;
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+  }
+  .project-page .pj-sum {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.75rem;
+    margin: 0.85rem 0 1.35rem;
+  }
+  .project-page .pj-sum div {
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    background: color-mix(in srgb, var(--accent-color), transparent 96%);
+  }
+  .project-page .pj-sum dt {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--default-color), transparent 35%);
+  }
+  .project-page .pj-sum dd {
+    margin: 0.25rem 0 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--heading-color);
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 /* Site components are concatenated after the Tailwind build (see npm run build:css). */

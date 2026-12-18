@@ -158,8 +158,8 @@
                 <ul class="achievements">
                   <li><strong>Role:</strong> set software priorities with the team, review integration, and keep the autonomy stack testable in Gazebo/CarMaker before it hits the track.</li>
                   <li><strong>2026:</strong> acceleration corridor planning &amp; control — UHRA’s first acceleration point; skidpad attempt in simulation that exposed the sensing gap.</li>
-                  <li><strong>2027:</strong> LiDAR cone centres on <code>/lidar/cones</code> in <code>base_footprint</code>, locked vehicle frame conventions, and a new camera–LiDAR fusion design (colour from YOLO, XYZ from LiDAR).</li>
-                  <li><strong>Next:</strong> finish fusion, LiDAR + IMU localization, and the full FS-AI mission set.</li>
+                  <li><strong>2027:</strong> LiDAR cone pipeline (FOV crop → sector/bin ground → DBSCAN → <code>r(h)</code> centres on <code>/lidar/cones</code> in <code>base_footprint</code>), CarMaker GT evaluation (~15–20&nbsp;cm still; motion smear when moving), locked frames, and a new camera–LiDAR fusion design (colour from YOLO, XYZ from LiDAR).</li>
+                  <li><strong>Next:</strong> IMU deskew before clustering, finish fusion, LiDAR + IMU localization, and the full FS-AI mission set.</li>
                 </ul>
               </div>
             </div>
@@ -304,7 +304,7 @@
               <span class="pj-card-body">
                 <span class="pj-card-meta">2026</span>
                 <h3>Formula Student Autonomous 2027</h3>
-                <p>VLP-16 → DBSCAN cone centres in base_footprint, then YOLO colour fusion.</p>
+                <p>VLP-16 cone centres with CarMaker GT metrics (~15 cm still; deskew next) and YOLO colour fusion.</p>
                 <span class="pj-tags"><span><i class="rs-dot rs-soft"></i>LiDAR cone detection</span><span><i class="rs-dot rs-soft"></i>DBSCAN clustering</span><span><i class="rs-dot rs-soft"></i>Camera–LiDAR fusion</span><span><i class="rs-dot rs-soft"></i>YOLO / ONNX</span><span class="pj-more">+14</span></span>
               </span>
             </a>

@@ -104,7 +104,7 @@
       "parent": "d4b6928172ae4203b8d3193ddcbbf741",
       "rating": 4,
       "target": null,
-      "blurb": "FOV crop, sector/bin ground, DBSCAN, r(h) centre estimation on VLP-16."
+      "blurb": "VLP-16 → FOV crop, sector/bin ground, DBSCAN, r(h) centres in base_footprint; GT-checked in CarMaker."
      },
      {
       "id": "2df505fd965347ca9ca62dfa81c43dac",
@@ -591,7 +591,7 @@
      {
       "id": "18e6b26fc47041deb09e471e0dabdc61",
       "name": "Formula Student Autonomous 2027",
-      "blurb": "LiDAR cone centres, shared vehicle frames, and a new camera–LiDAR fusion design.",
+      "blurb": "VLP-16 cone centres (DBSCAN + r(h)) with CarMaker GT tables/charts, shared frames, and camera–LiDAR colour fusion.",
       "organization": "UHRA",
       "start": "2026-09-01",
       "end": null,
