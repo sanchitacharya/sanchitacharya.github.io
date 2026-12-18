@@ -165,6 +165,8 @@
     const a = e.target.closest("a[href]");
     if (!a || a.target === "_blank" || !plainClick(e)) return;
     const r = route(a.href);
+    // Projects always navigate to the real page (popup iframes were serving stale HTML).
+    if (r && r.kind === "project") return;
     if (!r || !POPUPS[r.kind]) return;
     e.preventDefault();
     open(r);
