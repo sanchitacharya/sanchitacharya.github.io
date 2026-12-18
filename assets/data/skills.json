@@ -590,8 +590,8 @@
     "projects": [
      {
       "id": "18e6b26fc47041deb09e471e0dabdc61",
-      "name": "Formula Student Autonomous",
-      "blurb": "UHRA perception: LiDAR cone detection and camera–LiDAR sensor fusion as separate workstreams.",
+      "name": "LiDAR cone detection",
+      "blurb": "Formula Student / UHRA: VLP-16 cone centres (DBSCAN + r(h)) with CarMaker GT metrics.",
       "organization": "UHRA",
       "start": "2026-09-01",
       "end": null,
