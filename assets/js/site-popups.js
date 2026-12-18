@@ -82,6 +82,9 @@
     return f;
   }
 
+  // Bump when project HTML changes so the homepage pop-up iframe does not keep a stale copy.
+  const EMBED_VER = "5";
+
   function load(r) {
     if (r.kind === "skills") {
       const known = frames.skills;
@@ -90,13 +93,18 @@
       if (known && r.hash) f.contentWindow.location.hash = r.hash.slice(1);
       return;
     }
-    const url = new URL(`projects/${r.slug}.html`, ROOT).href;
-    POPUPS.project.querySelector(".sg-drawer-full").href = url;
-    if (frames.project && project !== r.slug) {
+    const page = new URL(`projects/${r.slug}.html`, ROOT);
+    POPUPS.project.querySelector(".sg-drawer-full").href = page.href;
+    const embed = new URL(page.href);
+    embed.searchParams.set("embed", "1");
+    embed.searchParams.set("v", EMBED_VER);
+    if (frames.project) {
       POPUPS.project.classList.remove("loaded");
-      frames.project.contentWindow.location.replace(url + "?embed=1");  // replace: no extra Back step
+      // Always replace so reopen after a deploy does not keep the old document.
+      frames.project.contentWindow.location.replace(embed.href);
+    } else {
+      frame("project", embed.href);
     }
-    frame("project", url + "?embed=1");
     project = r.slug;
   }
 
