@@ -83,7 +83,11 @@
   }
 
   // Bump when project HTML changes so the homepage pop-up iframe does not keep a stale copy.
-  const EMBED_VER = "5";
+  const EMBED_VER = "6";
+
+  function projectPageUrl(slug) {
+    return new URL(`projects/${slug}.html`, ROOT).href;
+  }
 
   function load(r) {
     if (r.kind === "skills") {
@@ -93,11 +97,12 @@
       if (known && r.hash) f.contentWindow.location.hash = r.hash.slice(1);
       return;
     }
-    const page = new URL(`projects/${r.slug}.html`, ROOT);
-    POPUPS.project.querySelector(".sg-drawer-full").href = page.href;
-    const embed = new URL(page.href);
+    const page = projectPageUrl(r.slug);
+    POPUPS.project.querySelector(".sg-drawer-full").href = page;
+    const embed = new URL(page);
     embed.searchParams.set("embed", "1");
-    embed.searchParams.set("v", EMBED_VER);
+    // Version + time so GitHub Pages / browser cache cannot keep an old embed.
+    embed.searchParams.set("v", EMBED_VER + "-" + Date.now());
     if (frames.project) {
       POPUPS.project.classList.remove("loaded");
       // Always replace so reopen after a deploy does not keep the old document.
@@ -193,12 +198,16 @@
     }
   });
 
-  // Opened from a shared link: #skill-graph or #project=<x>.
+  // Shared #project=<x> links go to the real project page (avoids stale popup iframe cache).
   const m = location.hash.match(/^#project=([a-z0-9-]+)$/);
-  const first = location.hash === "#skill-graph" ? { kind: "skills" } : m ? { kind: "project", slug: m[1] } : null;
-  if (first && POPUPS[first.kind]) {
-    load(first);
-    render([first.kind]);
+  if (m) {
+    location.replace(projectPageUrl(m[1]));
+    return;
+  }
+  // Opened from a shared link: #skill-graph.
+  if (location.hash === "#skill-graph" && POPUPS.skills) {
+    load({ kind: "skills" });
+    render(["skills"]);
     history.replaceState(state(0), "", address());
   }
 })();
