@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Formula Student Autonomous 2027 | Sanchit Acharya</title>
-  <meta name="description" content="LiDAR cone detection for UHRA: VLP-16 → DBSCAN + r(h) centres in base_footprint, CarMaker GT metrics, camera–LiDAR fusion.">
+  <title>Formula Student Autonomous | Sanchit Acharya</title>
+  <meta name="description" content="UHRA Formula Student Autonomous: LiDAR cone detection and camera–LiDAR sensor fusion.">
   <link href="/favicon.png" rel="icon">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="/assets/css/site.css?v=5" rel="stylesheet">
+  <link href="/assets/css/site.css?v=8" rel="stylesheet">
   <link href="/assets/css/skill-graph.css" rel="stylesheet">
   <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
 </head>
@@ -34,8 +34,8 @@
   </header>
   <main class="main"><section class="section"><div class="container" data-aos="fade-up">
 
-<div class="section-title"><h2>Formula Student Autonomous 2027</h2>
-<p>LiDAR cone centres for UH Racing Autonomous — geometry from VLP-16, colour from camera fusion.</p></div>
+<div class="section-title"><h2>Formula Student Autonomous</h2>
+<p>UH Racing Autonomous perception — LiDAR cone detection and camera–LiDAR sensor fusion, kept as separate workstreams.</p></div>
 <div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
   <a class="pj-btn pj-btn-ghost" href="/skills.html#item=18e6b26fc47041deb09e471e0dabdc61"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
 </div>
@@ -63,7 +63,7 @@
 <nav class="pj-toc" aria-label="On this page">
   <p>On this page</p>
   <ol>
-    <li><a href="#overview">Overview</a></li>
+    <li><a href="#lidar">LiDAR cone detection</a></li>
     <li><a href="#architecture">System architecture</a></li>
     <li><a href="#pipeline">Detection pipeline</a></li>
     <li><a href="#frames">Coordinate frames</a></li>
@@ -76,7 +76,7 @@
 </nav>
 
 <span class="badge badge--ok">Pipeline working · GT-checked in CarMaker</span>
-<h3 id="overview">Overview</h3>
+<h3 id="lidar">LiDAR cone detection</h3>
 <p>This is the LiDAR perception module for UH Racing Autonomous (UHRA). A ROS&nbsp;2 node turns a Velodyne VLP-16 point cloud into a short list of estimated cone centres for planning, control, and camera fusion. It is <strong>geometry only</strong> — colour (blue / yellow / orange) is left to YOLO + fusion.</p>
 <p>Small FS cones (~325&nbsp;mm) only get a handful of VLP-16 returns, so centres are sensitive to noise and motion smear. CarMaker bag evaluation shows ~15–20&nbsp;cm mean error when still, rising to ~0.7–1.0&nbsp;m while moving without IMU deskew.</p>
 

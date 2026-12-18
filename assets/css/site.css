@@ -850,6 +850,42 @@ section,
 .pj-card-meta { font-size: 0.78rem; color: color-mix(in srgb, var(--default-color), transparent 35%); }
 .pj-card h3 { font-size: 1.15rem; margin: 0; }
 .pj-card p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: color-mix(in srgb, var(--default-color), transparent 15%); }
+.pj-card--stack { color: var(--default-color); }
+.pj-card--stack:hover { color: var(--default-color); }
+.pj-stack-list {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.pj-stack-list a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  transition: border-color .15s ease, background .15s ease;
+}
+.pj-stack-list a:hover {
+  border-color: color-mix(in srgb, var(--accent-color), transparent 45%);
+  background: color-mix(in srgb, var(--accent-color), transparent 94%);
+  color: inherit;
+}
+.pj-stack-title {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+.pj-stack-desc {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+}
 .pj-tags { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: auto; padding-top: 8px; font-size: 0.76rem; color: color-mix(in srgb, var(--default-color), transparent 25%); }
 .pj-tags span { display: inline-flex; align-items: center; gap: 5px; }
 .pj-tags .rs-dot { width: 7px; height: 7px; }
