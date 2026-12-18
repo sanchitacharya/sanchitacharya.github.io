@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>LiDAR cone detection | Sanchit Acharya</title>
+  <meta name="description" content="LiDAR cone detection: VLP-16 → DBSCAN + r(h) centres in base_footprint, CarMaker GT metrics.">
+  <link href="/favicon.png" rel="icon">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assets/css/site.css?v=8" rel="stylesheet">
+  <link href="/assets/css/skill-graph.css" rel="stylesheet">
+  <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+</head>
+<body class="project-page">
+  <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("pj-embed");</script>
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+      <a href="/index.html" class="logo d-flex align-items-center"></a>
+      <nav id="navmenu" class="navmenu">
+        <a href="/index.html" class="logo d-flex align-items-center justify-content-center"><h1 class="sitename">Sanchit Acharya</h1></a>
+        <ul>
+          <li><a href="/index.html#about">About</a></li>
+          <li><a href="/index.html#skills">Skills</a></li>
+          <li><a href="/skills.html">Skill Graph</a></li>
+          <li><a href="/index.html#projects">Projects</a></li>
+          <li><a href="/index.html#projects">Projects</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+    </div>
+  </header>
+  <main class="main"><section class="section"><div class="container" data-aos="fade-up">
+
+<div class="section-title"><h2>LiDAR cone detection</h2>
+<p>VLP-16 point clouds to cone centres in <code>base_footprint</code> — geometry only, for the UHRA stack.</p></div>
+<div class="pj-actions" style="margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem">
+  <a class="pj-btn pj-btn-ghost" href="/skills.html#item=18e6b26fc47041deb09e471e0dabdc61"><i class="bi bi-diagram-3"></i> Skills in the skill graph</a>
+</div>
+<div class="pj-skills" style="margin-bottom:1.25rem"><p class="pj-skills-t">Skills used</p><div class="rs-skills">
+    <a class="rs-chip" href="/skills.html#skill=a5748c1c35a24a73b32e400f24f1e332"><span class="rs-dot rs-soft"></span>LiDAR cone detection</a>
+    <a class="rs-chip" href="/skills.html#skill=2df505fd965347ca9ca62dfa81c43dac"><span class="rs-dot rs-soft"></span>DBSCAN clustering</a>
+    <a class="rs-chip" href="/skills.html#skill=dd4bb5f49d294368bb0803727130a005"><span class="rs-dot rs-soft"></span>ROS 2</a>
+    <a class="rs-chip" href="/skills.html#skill=a0cc7832bee145008eb068d9b4f84bf1"><span class="rs-dot rs-soft"></span>Python</a>
+    <a class="rs-chip" href="/skills.html#skill=5fc365ccec5c47e4b0f83298de4c6f5e"><span class="rs-dot rs-soft"></span>CarMaker / IPG</a>
+    <a class="rs-chip" href="/skills.html#skill=c8d25914ccba4d54a75f9c97c8494ecc"><span class="rs-dot rs-soft"></span>Docker</a>
+    <a class="rs-chip" href="/skills.html#skill=6c2b59be3d2e42329f4aeb7c6370e5e7"><span class="rs-dot rs-sys"></span>Integration &amp; Bring-up</a>
+    <a class="rs-chip" href="/skills.html#skill=3703e9ecf834418da2879264724af6c4"><span class="rs-dot rs-soft"></span>Linux</a>
+    <a class="rs-chip" href="/skills.html#skill=4c4171a4525b435781f1ce18beaff752"><span class="rs-dot rs-soft"></span>Git</a>
+    <a class="rs-chip" href="/skills.html#skill=e05ae57f0eb547eaac0ae383f020cecf"><span class="rs-dot rs-elec"></span>Sensors (LiDAR / camera / IMU)</a>
+    <a class="rs-chip" href="/skills.html#skill=b2199a4c6877443e5e59704853c6f336"><span class="rs-dot rs-elec"></span>VLP-16</a>
+    <a class="rs-chip" href="/skills.html#skill=73f9f9cb3bfc4627b65618b6cc91bd08"><span class="rs-dot rs-sys"></span>Project Management</a>
+    <a class="rs-chip" href="/skills.html#skill=d3c6b5404158479c8c6235234dad6e6e"><span class="rs-dot rs-sys"></span>Technical Communication</a>
+    <a class="rs-chip" href="/skills.html#skill=5d481f595e7644c097da99a1e85274d0"><span class="rs-dot rs-soft"></span>Localization &amp; State Estimation</a>
+    <a class="rs-chip" href="/skills.html#skill=7d3b224449b44ff0aada549c45cb1b63"><span class="rs-dot rs-soft"></span>RViz</a>
+    <a class="rs-chip" href="/skills.html#skill=034b920f1fdd422b87d5d6582bc315ce"><span class="rs-dot rs-soft"></span>C++</a>
+  </div></div>
+
+<nav class="pj-toc" aria-label="On this page">
+  <p>On this page</p>
+  <ol>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#architecture">System architecture</a></li>
+    <li><a href="#pipeline">Detection pipeline</a></li>
+    <li><a href="#frames">Coordinate frames</a></li>
+    <li><a href="#evaluation">Evaluation metrics</a></li>
+    <li><a href="#motion">Motion error</a></li>
+    <li><a href="#visual">Visual results</a></li>
+    <li><a href="#future">Future work</a></li>
+  </ol>
+</nav>
+
+<span class="badge badge--ok">Pipeline working · GT-checked in CarMaker</span>
+<h3 id="overview">Overview</h3>
+<p>A ROS&nbsp;2 node turns a Velodyne VLP-16 point cloud into a short list of estimated cone centres for planning and control. Geometry only — no colour classification in this package.</p>
+<p>Small FS cones (~325&nbsp;mm) only get a handful of VLP-16 returns, so centres are sensitive to noise and motion smear. CarMaker bag evaluation shows ~15–20&nbsp;cm mean error when still, rising to ~0.7–1.0&nbsp;m while moving without IMU deskew.</p>
+
+<div class="pj-table-wrap">
+  <table class="pj-table">
+    <thead>
+      <tr>
+        <th scope="col">Metric</th>
+        <th scope="col">Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Still / slow error</th><td>~0.15–0.20 m</td></tr>
+      <tr><th scope="row">Bag-average (moving)</th><td>~0.7–1.0 m</td></tr>
+      <tr><th scope="row">Skidpad LiDAR recall</th><td>78.6%</td></tr>
+      <tr><th scope="row">Accel LiDAR precision</th><td>82.6%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 id="architecture">System architecture</h3>
+<ul class="pj-arch">
+  <li><strong>Sensor:</strong> Velodyne VLP-16 (<code>/velodyne_points</code>)</li>
+  <li><strong>Detection:</strong> FOV crop → sector/bin ground removal → DBSCAN → size filter → tapered <code>r(h)</code> centres</li>
+  <li><strong>Output:</strong> <code>/lidar/cones</code> as <code>PointCloud2</code> XYZ in <code>base_footprint</code></li>
+  <li><strong>Debug:</strong> <code>/lidar_cone_points</code> (object cloud) + optional RViz FOV/grid markers</li>
+  <li><strong>Stack:</strong> ROS&nbsp;2 Humble · <code>rclpy</code> · TF2 · CarMaker / IPG bags</li>
+</ul>
+
+<span class="badge badge--ok">Base pipeline</span>
+<h3 id="pipeline">Detection pipeline</h3>
+<p>Typical data flow:</p>
+<p><code>/velodyne_points</code> → FOV + ego crop → sector/bin ground removal → DBSCAN + size filter → Z-arcs + <code>r(h)</code> centres → TF to <code>base_footprint</code> → <code>/lidar/cones</code></p>
+<ol>
+  <li><strong>FOV + ego crop</strong> — keep a forward rectangle; drop near-car returns.</li>
+  <li><strong>Sector / bin ground removal</strong> — polar cells; far bins skip height gating so 1–3-hit cones survive.</li>
+  <li><strong>DBSCAN (XY)</strong> — cluster object points; <code>min_samples=1</code> allows lone far hits.</li>
+  <li><strong>Size filter</strong> — keep cone-sized blobs only.</li>
+  <li><strong>Arc split + <code>r(h)</code></strong> — split vertical rings; push from the near face to the cone axis using a linear taper model.</li>
+  <li><strong>TF</strong> — publish centres with <code>header.frame_id = base_footprint</code>.</li>
+</ol>
+
+<span class="badge badge--ok">Canonical origin locked</span>
+<h3 id="frames">Coordinate frames</h3>
+<ul class="pj-arch">
+  <li><strong>velodyne</strong> — LiDAR origin; almost all clustering math runs here.</li>
+  <li><strong>Fr1A</strong> — CarMaker rear-body ground mount reference (not stack ego).</li>
+  <li><strong>base_footprint</strong> — mid-wheelbase on the ground; planning and control use this (~1.33&nbsp;m ahead of Fr1A on the LTS car).</li>
+</ul>
+<p>Static chain (typical): <code>base_footprint</code> → <code>Fr1A</code> → <code>velodyne</code>.</p>
+
+<span class="badge badge--ok">CarMaker GT</span>
+<h3 id="evaluation">Evaluation metrics</h3>
+<p>Bags recorded in CarMaker (keyboard teleop) with LiDAR, cameras, IMU, TF, clock, and <code>/ground_truth/cones</code>. Match: nearest neighbour, 1:1, 3&nbsp;m gate, near GT only (<code>x ∈ [0, 20]</code>&nbsp;m, <code>|y| ≤ 5</code>&nbsp;m).</p>
+
+<h4>Live replay — camera vs LiDAR vs GT</h4>
+<div class="pj-table-wrap">
+  <table class="pj-table">
+    <thead>
+      <tr>
+        <th scope="col">Metric</th>
+        <th scope="col">Accel cam</th>
+        <th scope="col">Accel LiDAR</th>
+        <th scope="col">Skid cam</th>
+        <th scope="col">Skid LiDAR</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Precision</th><td>88.8%</td><td>82.6%</td><td>70.0%</td><td>59.1%</td></tr>
+      <tr><th scope="row">Recall</th><td>59.8%</td><td>61.1%</td><td>53.5%</td><td>78.6%</td></tr>
+      <tr><th scope="row">Mean distance</th><td>1.03 m</td><td>0.96 m</td><td>1.02 m</td><td>0.75 m</td></tr>
+      <tr><th scope="row">Median distance</th><td>0.92 m</td><td>1.02 m</td><td>0.79 m</td><td>0.53 m</td></tr>
+      <tr><th scope="row">Within 0.5 m</th><td>33%</td><td>30%</td><td>31%</td><td>45%</td></tr>
+      <tr><th scope="row">Within 1.0 m</th><td>53%</td><td>49%</td><td>59%</td><td>79%</td></tr>
+      <tr><th scope="row">Within 2.0 m</th><td>87%</td><td>98%</td><td>87%</td><td>92%</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="pj-note">Camera tends to higher precision; LiDAR higher recall / coverage on the same bags.</p>
+
+<div class="media-grid">
+  <figure class="media-card media-card--chart">
+    <p class="cap">Precision / recall</p>
+    <a href="/images/Lidar_cone_detection/eval/prec_recall_live.png" class="glightbox" data-gallery="fs27-eval" data-title="Live precision and recall vs ground truth.">
+      <img src="/images/Lidar_cone_detection/eval/prec_recall_live.png" alt="Live precision and recall: camera vs LiDAR" loading="lazy">
+    </a>
+    <figcaption>Live replay precision / recall vs GT.</figcaption>
+  </figure>
+  <figure class="media-card media-card--chart">
+    <p class="cap">Mean distance</p>
+    <a href="/images/Lidar_cone_detection/eval/mean_dist_live.png" class="glightbox" data-gallery="fs27-eval" data-title="Live mean match distance vs ground truth.">
+      <img src="/images/Lidar_cone_detection/eval/mean_dist_live.png" alt="Live mean match distance camera vs LiDAR" loading="lazy">
+    </a>
+    <figcaption>Live mean match distance vs GT (lower is better).</figcaption>
+  </figure>
+  <figure class="media-card media-card--chart">
+    <p class="cap">Skidpad within distance</p>
+    <a href="/images/Lidar_cone_detection/eval/skid_within_dist.png" class="glightbox" data-gallery="fs27-eval" data-title="Skidpad matches within 0.5 / 1.0 / 2.0 m.">
+      <img src="/images/Lidar_cone_detection/eval/skid_within_dist.png" alt="Skidpad fraction of matches within distance" loading="lazy">
+    </a>
+    <figcaption>Skidpad: fraction of matches within distance.</figcaption>
+  </figure>
+</div>
+
+<h4>Offline stamp-sync (LiDAR)</h4>
+<div class="pj-table-wrap">
+  <table class="pj-table">
+    <thead>
+      <tr>
+        <th scope="col">Metric</th>
+        <th scope="col">Acceleration</th>
+        <th scope="col">Skidpad</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Frames</th><td>157</td><td>326</td></tr>
+      <tr><th scope="row">Precision</th><td>84.3%</td><td>58.8%</td></tr>
+      <tr><th scope="row">Recall</th><td>61.0%</td><td>78.0%</td></tr>
+      <tr><th scope="row">Mean distance</th><td>0.87 m</td><td>0.68 m</td></tr>
+      <tr><th scope="row">Early (still / slow)</th><td>~0.17 m</td><td>~0.20 m</td></tr>
+      <tr><th scope="row">While moving (examples)</th><td>~0.9–1.5 m</td><td>~0.6–1.2 m</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="pj-note">Stamp-sync helps ~0.1&nbsp;m but does not remove the bag-average error — most of that is motion, not pairing jitter.</p>
+
+<div class="media-grid">
+  <figure class="media-card media-card--chart">
+    <p class="cap">Live vs offline</p>
+    <a href="/images/Lidar_cone_detection/eval/live_vs_offline.png" class="glightbox" data-gallery="fs27-eval" data-title="LiDAR mean distance: live vs offline stamp-sync.">
+      <img src="/images/Lidar_cone_detection/eval/live_vs_offline.png" alt="LiDAR live vs offline stamp-sync mean distance" loading="lazy">
+    </a>
+    <figcaption>LiDAR mean distance: live vs offline stamp-sync.</figcaption>
+  </figure>
+</div>
+
+<span class="badge badge--warn">Main error source</span>
+<h3 id="motion">Motion is the main error source</h3>
+<p>At rest (~1&nbsp;s into the accel bag): 6 matches, mean / max distance <strong>0.16 / 0.19&nbsp;m</strong>, typical |dy| bias ~0.15&nbsp;m. Mounts and clustering at rest are ~15&nbsp;cm — not ~1&nbsp;m.</p>
+<p>At ~2.5&nbsp;m/s, one ~0.1&nbsp;s LiDAR spin is already ~0.25&nbsp;m of ego travel. Points in one cloud were measured at different times; without deskew they smear. VLP-16’s 16 beams make sparse clusters worse under motion.</p>
+
+<div class="media-grid">
+  <figure class="media-card media-card--chart">
+    <p class="cap">Accel error vs time</p>
+    <a href="/images/Lidar_cone_detection/eval/accel_by_time.png" class="glightbox" data-gallery="fs27-eval" data-title="Accel LiDAR mean match distance by bag time.">
+      <img src="/images/Lidar_cone_detection/eval/accel_by_time.png" alt="Acceleration LiDAR error by time still vs moving" loading="lazy">
+    </a>
+    <figcaption>Green ≈ still / slow; red while moving.</figcaption>
+  </figure>
+  <figure class="media-card media-card--chart">
+    <p class="cap">Skidpad early vs full</p>
+    <a href="/images/Lidar_cone_detection/eval/skid_early_vs_full.png" class="glightbox" data-gallery="fs27-eval" data-title="Skidpad LiDAR early still vs full-bag mean distance.">
+      <img src="/images/Lidar_cone_detection/eval/skid_early_vs_full.png" alt="Skidpad LiDAR early vs full bag mean distance" loading="lazy">
+    </a>
+    <figcaption>Early still/slow (~0.20&nbsp;m) vs full-bag mean (~0.68&nbsp;m).</figcaption>
+  </figure>
+</div>
+
+<p><strong>Fix (planned):</strong> IMU motion deskew before clustering — same idea as LiDAR–inertial pipelines (e.g. FAST-LIO): transform every point in the spin into one common pose, then run DBSCAN.</p>
+
+<h3 id="visual">Visual results</h3>
+<div class="media-grid">
+  <figure class="media-card">
+    <p class="cap">Raw points</p>
+    <a href="/images/Lidar_cone_detection/LIdar_raw_points.png" class="glightbox" data-gallery="fs27-lidar" data-title="Raw LiDAR cloud before filtering.">
+      <img src="/images/Lidar_cone_detection/LIdar_raw_points.png" alt="Raw LiDAR Point Cloud" loading="lazy">
+    </a>
+    <figcaption>Full LiDAR cloud before filtering.</figcaption>
+  </figure>
+  <figure class="media-card">
+    <p class="cap">After filtering</p>
+    <a href="/images/Lidar_cone_detection/filter_lidar_points.png?v=2" class="glightbox" data-gallery="fs27-lidar" data-title="After ground removal — object points left for clustering.">
+      <img src="/images/Lidar_cone_detection/filter_lidar_points.png?v=2" alt="LiDAR point cloud after ground removal and filtering" loading="lazy">
+    </a>
+    <figcaption>Ground gone; object points left for clustering.</figcaption>
+  </figure>
+  <figure class="media-card">
+    <p class="cap">Result on skidpad</p>
+    <a href="/images/Lidar_cone_detection/Lidar_cone_points_skipad.png" class="glightbox" data-gallery="fs27-lidar" data-title="Estimated cone centres on a skidpad layout.">
+      <img src="/images/Lidar_cone_detection/Lidar_cone_points_skipad.png" alt="LiDAR Cone Detection Result on Skidpad" loading="lazy">
+    </a>
+    <figcaption>Estimated cone centres the planner can use.</figcaption>
+  </figure>
+</div>
+
+<h3 id="future">Future work</h3>
+<ul>
+  <li>IMU motion deskew before clustering (top priority after the GT study)</li>
+  <li>Clutter filters (cluster density, ground-grid shape, centre confidence / covariance)</li>
+  <li>Tune thresholds on real VLP-16 + real cones</li>
+</ul>
+
+<ul class="tags"><li>ROS 2</li><li>VLP-16</li><li>DBSCAN clustering</li><li>Gazebo / EUFS</li><li>CarMaker / IPG</li><li>Docker</li></ul>
+
+</div></section></main>
+  <footer id="footer" class="footer dark-background"><div class="container"><div class="copyright text-center"><p>University / team write-up — designs and results, not full reports or proprietary code. Metrics from CarMaker bag replay with simulator ground-truth cones.</p></div></div></footer>
+  <script src="/assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/site-popups.js"></script>
+</body>
+</html>

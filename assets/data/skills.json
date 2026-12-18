@@ -591,7 +591,7 @@
      {
       "id": "18e6b26fc47041deb09e471e0dabdc61",
       "name": "LiDAR cone detection",
-      "blurb": "Formula Student / UHRA: VLP-16 cone centres (DBSCAN + r(h)) with CarMaker GT metrics.",
+      "blurb": "VLP-16 cone centres (DBSCAN + r(h)) with CarMaker GT metrics.",
       "organization": "UHRA",
       "start": "2026-09-01",
       "end": null,
@@ -601,8 +601,6 @@
       "skills": [
        "a5748c1c35a24a73b32e400f24f1e332",
        "2df505fd965347ca9ca62dfa81c43dac",
-       "d3fcbb6b6b1a4260b52816fe4007cc33",
-       "35ccc0fdadec41b4b39ba4d097fbe63d",
        "dd4bb5f49d294368bb0803727130a005",
        "a0cc7832bee145008eb068d9b4f84bf1",
        "5fc365ccec5c47e4b0f83298de4c6f5e",
@@ -621,7 +619,7 @@
       "interests": [],
       "cover": null,
       "videos": 0,
-      "page": "projects/fs-ai-2027.html",
+      "page": "projects/lidar-cone-detection.html",
       "photos": 0,
       "docs": []
      },
