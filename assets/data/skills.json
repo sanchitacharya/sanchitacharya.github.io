@@ -96,7 +96,7 @@
       "parent": "250f77dca2414016ac776ef4294cd691",
       "rating": 3.5,
       "target": null,
-      "blurb": "Cone detection, multi-object tracking, and camera–LiDAR fusion."
+      "blurb": "LiDAR cone detection and multi-object tracking."
      },
      {
       "id": "a5748c1c35a24a73b32e400f24f1e332",
@@ -115,22 +115,6 @@
       "blurb": "XY clustering of object points for cone hypotheses."
      },
      {
-      "id": "35ccc0fdadec41b4b39ba4d097fbe63d",
-      "name": "YOLO / ONNX",
-      "parent": "d4b6928172ae4203b8d3193ddcbbf741",
-      "rating": 3,
-      "target": null,
-      "blurb": "Cone colour/class from camera; ONNX Runtime inference."
-     },
-     {
-      "id": "d3fcbb6b6b1a4260b52816fe4007cc33",
-      "name": "Camera–LiDAR fusion",
-      "parent": "d4b6928172ae4203b8d3193ddcbbf741",
-      "rating": 3,
-      "target": null,
-      "blurb": "Matching camera detections to LiDAR centres in base_footprint."
-     },
-     {
       "id": "4e88496f2e0241dc90da5e895794207b",
       "name": "Multi-object tracking",
       "parent": "d4b6928172ae4203b8d3193ddcbbf741",
@@ -144,7 +128,7 @@
       "parent": "d4b6928172ae4203b8d3193ddcbbf741",
       "rating": 3,
       "target": null,
-      "blurb": "Image handling and vision utilities around YOLO pipelines."
+      "blurb": "Image handling and vision utilities."
      },
      {
       "id": "91d7c03f7eaa4e20954488eee6560c63",
@@ -836,8 +820,6 @@
       "skills": [
        "a5748c1c35a24a73b32e400f24f1e332",
        "2df505fd965347ca9ca62dfa81c43dac",
-       "d3fcbb6b6b1a4260b52816fe4007cc33",
-       "35ccc0fdadec41b4b39ba4d097fbe63d",
        "dd4bb5f49d294368bb0803727130a005",
        "a0cc7832bee145008eb068d9b4f84bf1",
        "5fc365ccec5c47e4b0f83298de4c6f5e",
@@ -985,8 +967,7 @@
       "blurb": "Formula Student driverless missions.",
       "skills": [
        "a5748c1c35a24a73b32e400f24f1e332",
-       "2df505fd965347ca9ca62dfa81c43dac",
-       "d3fcbb6b6b1a4260b52816fe4007cc33"
+       "2df505fd965347ca9ca62dfa81c43dac"
       ],
       "projects": [
        "18e6b26fc47041deb09e471e0dabdc61",
